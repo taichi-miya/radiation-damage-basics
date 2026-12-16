@@ -1,0 +1,15 @@
+---
+// 論文の図（CC BY などのオープンアクセス）を載せる。画像は public/figures/papers/ に置き、出典とライセンスを必ず書く。
+import Figure from './Figure.astro';
+interface Props { src: string; alt: string; caption: string; source: string; license?: string; licenseUrl?: string; changes?: string }
+const { src, alt, caption, source, license = 'CC BY 4.0', licenseUrl = 'https://creativecommons.org/licenses/by/4.0/', changes = '図の一部を切り出して掲載' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const credit = `出典：${source}。<a href="${licenseUrl}">${license}</a>。${changes}。`;
+---
+<Figure caption={caption} source={credit} wide>
+	<img src={`${base}/figures/papers/${src}`} alt={alt} loading="lazy" class="rd-paper-img" />
+</Figure>
+
+<style>
+	.rd-paper-img { max-width: 100%; height: auto; border-radius: 0.25rem; background: #fff; }
+</style>
