@@ -1,0 +1,60 @@
+---
+// 材料ごとの照射による体積変化の大きさを、いくつかの論文の値から並べた図（自作のまとめ）。
+// 鉱物：Le Pape ら 2018, Table 1–2（中性子、最大の体積膨張）。SiC：Zhu・Jung 1994a の飽和値（陽子、f/v_r）。
+// SiC の非晶質化：Zinkle・Snead 1996。溶融シリカの縮み：Zhu・Jung 1994b（陽子、線ひずみ 1.35% を等方として体積 約 4%）。
+import Figure from './Figure.astro';
+const rows = [
+	{ n: '石英（α-SiO₂）', v: 17.8, lo: null, why: '非晶質化', src: 'Le Pape ら 2018' },
+	{ n: 'SiC（室温で非晶質化）', v: 15, lo: null, why: '非晶質化', src: 'Zinkle・Snead 1996' },
+	{ n: 'カリ長石', v: 7.7, lo: null, why: '非晶質化（内部の亀裂を含む可能性）', src: 'Le Pape ら 2018' },
+	{ n: '斜長石', v: 7.0, lo: null, why: '同上', src: 'Le Pape ら 2018' },
+	{ n: 'SiC（265 °C、飽和）', v: 2.85, lo: null, why: '点欠陥', src: 'Zhu・Jung 1994a' },
+	{ n: '輝石', v: 2.8, lo: null, why: '', src: 'Le Pape ら 2018' },
+	{ n: 'SiC（505 °C、飽和）', v: 1.48, lo: null, why: '点欠陥', src: 'Zhu・Jung 1994a' },
+	{ n: '角閃石（格子の体積）', v: 1.5, lo: null, why: '格子定数から', src: 'Le Pape ら 2018' },
+	{ n: 'かんらん石', v: 0.9, lo: 0.3, why: '', src: 'Le Pape ら 2018' },
+	{ n: '炭酸塩', v: 0.8, lo: 0.3, why: '', src: 'Le Pape ら 2018' },
+	{ n: '溶融シリカ（ガラス）', v: -4, lo: null, why: '緻密化（縮む）', src: 'Zhu・Jung 1994b' },
+];
+const L = 210, R = 600, X0 = -5, X1 = 20, H = 26, T = 24;
+const x = (v: number) => L + ((v - X0) / (X1 - X0)) * (R - L);
+const ticks = [-5, 0, 5, 10, 15, 20];
+---
+<Figure caption="照射による体積の変化の大きさを、材料ごとに並べた図。石英や長石、低い温度の SiC は、非晶質になって大きく膨らむ。結晶のままの SiC は点欠陥がたまって数 % 膨らみ、温度が高いほど飽和の値が小さい。ガラスの溶融シリカは反対に縮む。濃い色は非晶質化による膨張、薄い色は点欠陥などによる膨張、灰色は縮み。棒の中の白っぽい部分は、値に幅があることを示す。照射の粒子や条件は材料ごとに違うので、細かな大小の比較はできない。" source="Le Pape ら 2018（Table 1–2 と Eq. 11、13、中性子）、Zhu・Jung 1994a（陽子、SiC の飽和値は式の当てはめ f/v<sub>r</sub>）、Zinkle・Snead 1996（SiC の非晶質化）、Zhu・Jung 1994b（陽子、溶融シリカ）の値から作成。" wide>
+	<svg viewBox={`0 0 640 ${T + rows.length * H + 40}`} role="img" aria-label="材料ごとの体積変化の図" class="rd-sm">
+		{ticks.map((t) => (
+			<g>
+				<line x1={x(t)} x2={x(t)} y1={T - 6} y2={T + rows.length * H} class={t === 0 ? 'zero' : 'gl'} />
+				<text x={x(t)} y={T + rows.length * H + 18} class="tk">{t}</text>
+			</g>
+		))}
+		<text x={(L + R) / 2} y={T + rows.length * H + 36} class="ax">体積の変化 [%]（正が膨張）</text>
+		{rows.map((r, i) => {
+			const y = T + i * H;
+			const a = x(Math.min(0, r.v)), b = x(Math.max(0, r.v));
+			return (
+				<g>
+					<text x={L - 8} y={y + H / 2 + 4} class="nm">{r.n}</text>
+					<rect x={a} y={y + 5} width={b - a} height={H - 10} class={r.v < 0 ? 'neg' : r.why.startsWith('非晶質') ? 'am' : 'bar'} />
+					{r.lo !== null && <rect x={x(r.lo)} y={y + 5} width={x(r.v) - x(r.lo)} height={H - 10} class="range" />}
+					<text x={(r.v < 0 ? a - 4 : b + 4)} y={y + H / 2 + 4} class={`val ${r.v < 0 ? 'end' : ''}`}>{r.lo !== null ? `${r.lo}〜${r.v}` : r.v}</text>
+				</g>
+			);
+		})}
+	</svg>
+</Figure>
+
+<style>
+	.rd-sm { font-family: inherit; }
+	.gl { stroke: var(--sl-color-gray-6); stroke-width: 1; }
+	.zero { stroke: var(--sl-color-gray-3); stroke-width: 1.5; }
+	.tk { fill: var(--sl-color-gray-3); font-size: 12px; text-anchor: middle; }
+	.ax { fill: var(--sl-color-gray-2); font-size: 13px; text-anchor: middle; }
+	.nm { fill: var(--sl-color-white); font-size: 13px; text-anchor: end; }
+	.val { fill: var(--sl-color-gray-2); font-size: 12px; }
+	.val.end { text-anchor: end; }
+	.bar { fill: color-mix(in srgb, var(--sl-color-text-accent) 45%, transparent); }
+	.am { fill: var(--sl-color-text-accent); }
+	.neg { fill: var(--sl-color-gray-4); }
+	.range { fill: var(--sl-color-bg); opacity: 0.55; }
+</style>

@@ -1,0 +1,86 @@
+---
+// SiC の点欠陥による膨張の飽和：ΔV/V = f c、c = D/(1 + v_r D)（Zhu・Jung 1994a, Eq. 5–6。D は照射量 [dpa]）。
+// 当てはめた値：265 °C で f = 1.37、v_r = 48。505 °C で f = 0.95、v_r = 64（Fig. 2）。飽和値は f/v_r。
+// あわせて、高温のキャビティによる膨張（Kondo ら 2009, Table 1、中性子、CVD β-SiC）を点で示す。
+import Figure from './Figure.astro';
+const cav = [
+	{ t: 1300, d: [1.9, 5.3, 9.3], s: [5.9e-3, 9.6e-3, 1.4e-2] },
+	{ t: 1400, d: [5.6, 9.4], s: [3.3e-2, 5.6e-2] },
+	{ t: 1460, d: [1.9, 5.8, 9.6], s: [1.3e-2, 1.1e-1, 2.4e-1] },
+];
+---
+<Figure caption="SiC の体積膨張と照射量。左は陽子照射での点欠陥による膨張（式の当てはめ）。はじめは照射量に比例して増え、やがて飽和する。温度が高いほど飽和の値が小さい。実験で測ったのは 0.02 dpa までで、その先は式の外挿。dpa は NRT の式で計算した値（TRIM の値より約 2.8 倍小さい）。右は 1300 °C 以上の中性子照射で、キャビティ（空洞）による膨張を TEM で測った値。数 dpa たってから増え始め、温度が高いほど大きい。左と右で縦軸の目盛りが 10 倍違うことに注意。" source="左：Zhu・Jung 1994a, Eq. 5–6 と Fig. 2 の当てはめの値から計算。右：Kondo ら 2009, Table 1 の値から作成。" wide>
+	<div class="rd-sd">
+		<label class="sl"><span>照射量（左の図の範囲）：0〜<b data-o="dmax">–</b> dpa</span><input type="range" data-k="dmax" min="0.02" max="0.3" step="0.01" value="0.1" /></label>
+		<svg viewBox="0 0 640 300" class="plot" role="img" aria-label="SiC の体積膨張と照射量のグラフ">
+			<g data-o="left"></g>
+			<g class="right">
+				{(() => {
+					const L = 380, R = 620, T = 20, B = 250, X1 = 10, Y1 = 0.3;
+					const X = (d: number) => L + (d / X1) * (R - L), Y = (s: number) => B - (s / Y1) * (B - T);
+					const out = [];
+					for (const v of [0, 0.1, 0.2, 0.3]) out.push(<line x1={L} x2={R} y1={Y(v)} y2={Y(v)} class="gl" />, <text x={L - 6} y={Y(v) + 4} class="tk end">{v}</text>);
+					for (const d of [0, 2, 4, 6, 8, 10]) out.push(<text x={X(d)} y={B + 18} class="tk">{d}</text>);
+					cav.forEach((c, i) => {
+						out.push(<path d={c.d.map((d, k) => `${k ? 'L' : 'M'}${X(d)},${Y(c.s[k])}`).join('')} class={`cl c${i}`} />);
+						c.d.forEach((d, k) => out.push(<circle cx={X(d)} cy={Y(c.s[k])} r="4" class={`cp c${i}`} />));
+						const last = c.d.length - 1;
+						out.push(<text x={X(c.d[last]) - 6} y={Y(c.s[last]) - 8} class={`lg c${i}`} text-anchor="end">{c.t} °C</text>);
+					});
+					out.push(<text x={(L + R) / 2} y={B + 36} class="ax">照射量 [dpa]</text>);
+					out.push(<text x={(L + R) / 2} y={12} class="ax">キャビティによる膨張 [%]（中性子）</text>);
+					return out;
+				})()}
+			</g>
+		</svg>
+	</div>
+</Figure>
+
+<script>
+	const fits = [
+		{ t: '265 °C', f: 1.37, v: 48, cls: 'c0' },
+		{ t: '505 °C', f: 0.95, v: 64, cls: 'c2' },
+	];
+	const L = 60, R = 300, T = 20, B = 250, Y1 = 3;
+	for (const root of document.querySelectorAll<HTMLElement>('.rd-sd')) {
+		const inp = root.querySelector<HTMLInputElement>('[data-k="dmax"]')!;
+		const o = (k: string) => root.querySelector<SVGElement & HTMLElement>(`[data-o="${k}"]`)!;
+		const run = () => {
+			const X1 = Number(inp.value);
+			o('dmax').textContent = X1.toFixed(2);
+			const X = (d: number) => L + (d / X1) * (R - L), Y = (s: number) => B - (s / Y1) * (B - T);
+			let g = '';
+			for (const v of [0, 1, 2, 3]) g += `<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" class="gl"/><text x="${L - 6}" y="${Y(v) + 4}" class="tk end">${v}</text>`;
+			for (let k = 0; k <= 4; k++) { const d = (X1 * k) / 4; g += `<text x="${X(d)}" y="${B + 18}" class="tk">${Number(d.toPrecision(2))}</text>`; }
+			for (const fi of fits) {
+				let p = '';
+				for (let i = 0; i <= 120; i++) { const d = (X1 * i) / 120, s = (100 * fi.f * d) / (1 + fi.v * d); p += `${i ? 'L' : 'M'}${X(d).toFixed(1)},${Y(s).toFixed(1)}`; }
+				const sat = (100 * fi.f) / fi.v;
+				g += `<path d="${p}" class="cl ${fi.cls}"/><line x1="${L}" x2="${R}" y1="${Y(sat)}" y2="${Y(sat)}" class="sat ${fi.cls}"/><text x="${R - 4}" y="${Y(sat) - 6}" class="lg ${fi.cls}" text-anchor="end">${fi.t}（飽和 ${sat.toFixed(1)}%）</text>`;
+			}
+			g += `<text x="${(L + R) / 2}" y="${B + 36}" class="ax">照射量 [dpa]</text><text x="${(L + R) / 2}" y="12" class="ax">点欠陥による膨張 [%]（陽子）</text>`;
+			o('left').innerHTML = g;
+		};
+		inp.addEventListener('input', run);
+		run();
+	}
+</script>
+
+<style>
+	.rd-sd { width: 100%; max-width: 46rem; font-size: var(--sl-text-sm); }
+	.sl { display: flex; flex-direction: column; gap: 0.3rem; color: var(--sl-color-gray-2); max-width: 22rem; }
+	.sl input { accent-color: var(--sl-color-text-accent); }
+	.sl b { color: var(--sl-color-white); }
+	.plot { width: 100%; height: auto; margin-top: 0.5rem; font-family: inherit; }
+	.plot :global(.gl) { stroke: var(--sl-color-gray-6); stroke-width: 1; }
+	.plot :global(.tk) { fill: var(--sl-color-gray-3); font-size: 12px; text-anchor: middle; }
+	.plot :global(.tk.end) { text-anchor: end; }
+	.plot :global(.ax) { fill: var(--sl-color-gray-2); font-size: 12.5px; text-anchor: middle; }
+	.plot :global(.cl) { fill: none; stroke-width: 2.2; }
+	.plot :global(.sat) { stroke-width: 1; stroke-dasharray: 3 3; }
+	.plot :global(.lg) { font-size: 12px; }
+	.plot :global(.c0) { stroke: var(--sl-color-text-accent); fill: var(--sl-color-text-accent); }
+	.plot :global(.c1) { stroke: var(--sl-color-gray-2); fill: var(--sl-color-gray-2); }
+	.plot :global(.c2) { stroke: var(--sl-color-white); fill: var(--sl-color-white); }
+	.plot :global(path.cl) { fill: none; }
+</style>
