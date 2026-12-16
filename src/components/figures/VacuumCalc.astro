@@ -1,0 +1,52 @@
+---
+// 圧力から、気体の分子の数密度、N₂ の平均自由行程、表面に当たる分子の数、単分子層ができる時間の目安を計算する（室温 295 K）。
+// 数密度 n = p/kT、平均自由行程は N₂ で 1e-6 mbar のとき 60 m（Seidel 2021）で圧力に反比例、壁に当たる分子の数は n v̄/4、v̄ = √(8kT/πm)（Seidel 2021, Eq. 1）。
+// 単分子層の時間は、当たった分子がすべて付き、1 cm² あたり 1e15 個で 1 層になるとした目安。
+import Figure from './Figure.astro';
+---
+<Figure caption="真空の圧力と、気体の分子の数密度、窒素の分子の平均自由行程（ほかの分子にぶつかるまでに進む平均の距離）、表面に当たる分子の数、表面が分子の層で 1 層覆われるまでの時間の目安。室温を仮定した。単分子層の時間は、当たった分子がすべて表面に付き、1 cm² あたり 10¹⁵ 個で 1 層になるとした目安。10⁻⁶ mbar では数秒で 1 層ぶんの分子が当たるので、照射中の試料の表面は残った気体の影響を受けうる。" source="気体の式と平均自由行程の値は Seidel 2021 による。数値は計算した。" wide>
+	<div class="rd-vac">
+		<label class="sl"><span>圧力：<b data-o="p">–</b> mbar（<b data-o="pa">–</b> Pa）</span><input type="range" data-k="lp" min="-11" max="3" step="0.1" value="-6" /></label>
+		<table class="out">
+			<tr><th>分子の数密度</th><td><b data-o="n">–</b> 個/cm³</td></tr>
+			<tr><th>N₂ の平均自由行程</th><td><b data-o="l">–</b></td></tr>
+			<tr><th>表面に当たる N₂ 分子の数</th><td><b data-o="f">–</b> 個/(cm²·s)</td></tr>
+			<tr><th>1 層覆われるまでの時間の目安</th><td><b data-o="t">–</b></td></tr>
+		</table>
+	</div>
+</Figure>
+
+<script>
+	const k = 1.380649e-23, T = 295, m = 28 * 1.6605e-27;
+	const sci = (v: number) => { const e = Math.floor(Math.log10(v)); return `${(v / 10 ** e).toFixed(1)}×10^${e}`; };
+	const sup = (s: string) => s.replace(/\^(-?\d+)/, (_, d) => d.split('').map((c: string) => '⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)] ?? '⁻').join(''));
+	const len = (mtr: number) => mtr >= 1000 ? `${sup(sci(mtr / 1000))} km` : mtr >= 1 ? `${mtr.toPrecision(2)} m` : mtr >= 1e-3 ? `${(mtr * 1e3).toPrecision(2)} mm` : `${(mtr * 1e6).toPrecision(2)} µm`;
+	const tim = (s: number) => s >= 86400 ? `${(s / 86400).toPrecision(2)} 日` : s >= 3600 ? `${(s / 3600).toPrecision(2)} 時間` : s >= 60 ? `${(s / 60).toPrecision(2)} 分` : s >= 1 ? `${s.toPrecision(2)} 秒` : `${sup(sci(s))} 秒`;
+	for (const root of document.querySelectorAll<HTMLElement>('.rd-vac')) {
+		const inp = root.querySelector<HTMLInputElement>('[data-k="lp"]')!;
+		const run = () => {
+			const pm = 10 ** Number(inp.value), pa = pm * 100;
+			const n = pa / (k * T);
+			const vbar = Math.sqrt((8 * k * T) / (Math.PI * m));
+			const flux = (n * vbar) / 4 / 1e4;
+			root.querySelector('[data-o="p"]')!.textContent = sup(sci(pm));
+			root.querySelector('[data-o="pa"]')!.textContent = sup(sci(pa));
+			root.querySelector('[data-o="n"]')!.textContent = sup(sci(n / 1e6));
+			root.querySelector('[data-o="l"]')!.textContent = len(60 * (1e-6 / pm));
+			root.querySelector('[data-o="f"]')!.textContent = sup(sci(flux));
+			root.querySelector('[data-o="t"]')!.textContent = tim(1e15 / flux);
+		};
+		inp.addEventListener('input', run);
+		run();
+	}
+</script>
+
+<style>
+	.rd-vac { width: 100%; max-width: 44rem; font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); }
+	.sl { display: flex; flex-direction: column; gap: 0.3rem; }
+	.sl input { accent-color: var(--sl-color-text-accent); max-width: 22rem; }
+	.sl b, .out b { color: var(--sl-color-white); font-variant-numeric: tabular-nums; }
+	.out { margin-top: 0.8rem; border-collapse: collapse; }
+	.out th { text-align: left; font-weight: normal; padding: 0.2rem 1rem 0.2rem 0; color: var(--sl-color-gray-3); border: none; }
+	.out td { padding: 0.2rem 0; border: none; }
+</style>
