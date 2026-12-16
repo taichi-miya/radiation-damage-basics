@@ -1,0 +1,49 @@
+---
+// 電子回折図形の変化の模式図：結晶（斑点）→ 一部が非晶質（斑点＋輪）→ 完全に非晶質（輪だけ）。
+import Figure from './Figure.astro';
+const spots: [number, number][] = [];
+for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) {
+	const x = i * 22 + j * 11, y = j * 19;
+	if (Math.hypot(x, y) < 80 && !(i === 0 && j === 0)) spots.push([x, y]);
+}
+const panels = [
+	{ t: '結晶', d: '規則正しい斑点', spot: 1, ring: 0 },
+	{ t: '一部が非晶質', d: '斑点が弱まり、輪が出る', spot: 0.5, ring: 0.6 },
+	{ t: '完全に非晶質', d: '斑点が消え、輪だけになる', spot: 0, ring: 1 },
+];
+---
+<Figure caption="照射で非晶質になっていくときの電子回折図形の変化（模式図）。結晶では規則正しく並んだ斑点が見える。非晶質の部分が増えると斑点が弱まり、ぼやけた輪（ハロー）が現れる。斑点が完全に消えて輪だけになった照射量を、完全に非晶質になった照射量とする。" source="Camara ら 2019 と Zinkle・Snead 1996 の判定方法をもとに作成した模式図。" wide>
+	<svg viewBox="0 0 640 250" role="img" aria-label="電子回折図形の変化の模式図" class="rd-sadp">
+		<defs>
+			<radialGradient id="rd-halo">
+				<stop offset="0.55" stop-color="currentColor" stop-opacity="0" />
+				<stop offset="0.7" stop-color="currentColor" stop-opacity="0.55" />
+				<stop offset="0.85" stop-color="currentColor" stop-opacity="0" />
+			</radialGradient>
+		</defs>
+		{panels.map((p, k) => {
+			const cx = 110 + k * 210, cy = 105;
+			return (
+				<g>
+					<circle cx={cx} cy={cy} r="92" class="disk" />
+					{p.ring > 0 && <circle cx={cx} cy={cy} r="80" fill="url(#rd-halo)" opacity={p.ring} class="halo" />}
+					<circle cx={cx} cy={cy} r="7" class="center" />
+					{p.spot > 0 && spots.map(([x, y]) => <circle cx={cx + x} cy={cy + y} r="4" class="spot" opacity={p.spot} />)}
+					<text x={cx} y="222" class="t">{p.t}</text>
+					<text x={cx} y="242" class="d">{p.d}</text>
+					{k < 2 && <text x={cx + 105} y={cy + 5} class="arrow">→</text>}
+				</g>
+			);
+		})}
+	</svg>
+</Figure>
+
+<style>
+	.rd-sadp { font-family: inherit; color: var(--sl-color-white); }
+	.disk { fill: color-mix(in srgb, var(--sl-color-gray-6) 60%, transparent); stroke: var(--sl-color-gray-5); stroke-width: 1; }
+	.center { fill: var(--sl-color-white); }
+	.spot { fill: var(--sl-color-text-accent); }
+	.t { fill: var(--sl-color-white); font-size: 15px; font-weight: 700; text-anchor: middle; }
+	.d { fill: var(--sl-color-gray-2); font-size: 12.5px; text-anchor: middle; }
+	.arrow { fill: var(--sl-color-gray-3); font-size: 22px; text-anchor: middle; }
+</style>

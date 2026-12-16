@@ -1,0 +1,84 @@
+---
+// 臨界非晶質化線量 D_c の温度依存：ln(1 − D0/Dc) = C − Ea/kT（Wang ら 1998, Eq. 1、Weber らのモデル）。
+// T = T_c で D_c が発散することから C = Ea/kT_c、よって D_c/D_0 = 1 / [1 − exp((Ea/k)(1/T_c − 1/T))]。
+// T_c の値は Wang ら 1998（1.5 MeV Xe⁺、in situ TEM）が示したもの。
+import Figure from './Figure.astro';
+const TC = [
+	['石英（SiO₂）', 1400], ['シリマナイト', 1375], ['カイヤナイト', 1281], ['コーディエライト', 983], ['紅柱石', 982],
+	['パイロープ', 868], ['エンスタタイト', 797], ['ムライト', 595], ['フォルステライト', 497], ['α-Al₂O₃', 123],
+] as const;
+---
+<Figure caption="臨界非晶質化線量 D<sub>c</sub>（完全に非晶質になる照射量）の温度による変化。縦軸は 0 K に外挿した値 D<sub>0</sub> との比。照射の温度が臨界温度 T<sub>c</sub> に近づくと、照射中の回復が追いついて D<sub>c</sub> が急に大きくなり、T<sub>c</sub> より上では非晶質にならない。材料を選ぶと、Wang ら（1998）がまとめた T<sub>c</sub>（おもに 1.5 MeV の Xe イオンでの値）になる。活性化エネルギー E<sub>a</sub> は曲線の形を見るための値で、材料の値ではない。" source="Wang ら 1998, Eq. 1 と、同じ論文が示した T<sub>c</sub> の値から計算。" wide>
+	<div class="rd-am">
+		<div class="row">
+			<label><span>材料（T<sub>c</sub>）</span>
+				<select data-k="m">
+					{TC.map(([n, t], i) => <option value={t} selected={i === 7}>{n}（{t} K）</option>)}
+				</select>
+			</label>
+			<label class="sl"><span>E<sub>a</sub>：<b data-o="ea">–</b> eV</span><input type="range" data-k="ea" min="0.02" max="0.5" step="0.01" value="0.1" /></label>
+		</div>
+		<svg viewBox="0 0 640 320" class="plot" role="img" aria-label="臨界非晶質化線量と温度のグラフ">
+			<g data-o="grid"></g>
+			<path data-o="c" class="c" />
+			<line data-o="tc" class="tc" />
+			<text data-o="tcl" class="tcl">T_c</text>
+			<text x="345" y="312" class="ax">照射の温度 [K]</text>
+			<text x="16" y="150" class="ax" transform="rotate(-90 16 150)">D<tspan font-size="10" dy="3">c</tspan><tspan dy="-3"> / D</tspan><tspan font-size="10" dy="3">0</tspan></text>
+		</svg>
+	</div>
+</Figure>
+
+<script>
+	const KB = 8.617e-5;
+	const L = 70, R = 620, T = 10, B = 280;
+	const T0 = 0, T1 = 1500, Y0 = 0, Y1 = 2; // log10(Dc/D0): 1〜100
+	const X = (t: number) => L + ((t - T0) / (T1 - T0)) * (R - L);
+	const Y = (v: number) => B - ((Math.log10(v) - Y0) / (Y1 - Y0)) * (B - T);
+	for (const root of document.querySelectorAll<HTMLElement>('.rd-am')) {
+		const q = (k: string) => root.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-k="${k}"]`)!;
+		const o = (k: string) => root.querySelector<SVGElement & HTMLElement>(`[data-o="${k}"]`)!;
+		let g = '';
+		for (let t = 0; t <= T1; t += 250) g += `<line x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${B}" class="gl"/><text x="${X(t)}" y="${B + 18}" class="tk">${t}</text>`;
+		for (const v of [1, 2, 5, 10, 20, 50, 100]) g += `<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" class="gl"/><text x="${L - 6}" y="${Y(v) + 4}" class="tk end">${v}</text>`;
+		o('grid').innerHTML = g;
+		const run = () => {
+			const tc = Number(q('m').value), ea = Number(q('ea').value);
+			o('ea').textContent = ea.toFixed(2);
+			let d = '';
+			for (let i = 1; i <= 600; i++) {
+				const t = (tc * i) / 600;
+				const r = 1 / (1 - Math.exp((ea / KB) * (1 / tc - 1 / t)));
+				if (!Number.isFinite(r) || r > 100) { d += `L${X(t).toFixed(1)},${T}`; break; }
+				d += `${d ? 'L' : 'M'}${X(t).toFixed(1)},${Y(Math.max(r, 1)).toFixed(1)}`;
+			}
+			o('c').setAttribute('d', d);
+			const tl = o('tc');
+			tl.setAttribute('x1', String(X(tc))); tl.setAttribute('x2', String(X(tc)));
+			tl.setAttribute('y1', String(T)); tl.setAttribute('y2', String(B));
+			o('tcl').setAttribute('x', String(X(tc) + 6)); o('tcl').setAttribute('y', String(T + 30));
+			o('tcl').textContent = `T_c = ${tc} K`;
+		};
+		root.addEventListener('input', run);
+		run();
+	}
+</script>
+
+<style>
+	.rd-am { width: 100%; max-width: 44rem; font-size: var(--sl-text-sm); }
+	.row { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: end; }
+	label { display: flex; flex-direction: column; gap: 0.25rem; color: var(--sl-color-gray-2); }
+	.sl { flex: 1; min-width: 12rem; }
+	.sl input { accent-color: var(--sl-color-text-accent); }
+	.sl b { color: var(--sl-color-white); font-variant-numeric: tabular-nums; }
+	select { font: inherit; color: var(--sl-color-white); background: var(--sl-color-bg); border: 1px solid var(--sl-color-gray-5); border-radius: 0.25rem; padding: 0.3rem 0.4rem; }
+	select:focus-visible { outline: 2px solid var(--sl-color-text-accent); outline-offset: 1px; }
+	.plot { width: 100%; height: auto; margin-top: 0.75rem; font-family: inherit; }
+	.plot :global(.gl) { stroke: var(--sl-color-gray-6); stroke-width: 1; }
+	.plot :global(.tk) { fill: var(--sl-color-gray-3); font-size: 12px; text-anchor: middle; }
+	.plot :global(.tk.end) { text-anchor: end; }
+	.ax { fill: var(--sl-color-gray-2); font-size: 13px; text-anchor: middle; }
+	.c { fill: none; stroke: var(--sl-color-text-accent); stroke-width: 2.5; }
+	.tc { stroke: var(--sl-color-gray-3); stroke-width: 1.5; stroke-dasharray: 5 4; }
+	.tcl { fill: var(--sl-color-gray-2); font-size: 13px; }
+</style>

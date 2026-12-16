@@ -1,0 +1,63 @@
+---
+// 重なりモデル（Gibbons）：f_a = 1 − Σ_{k=0}^{m} (VD)^k/k! · e^{−VD}（Camara ら 2019, Eq. 1）。
+// m = 0 は直接衝突（1 個のイオンで非晶質になる）、m が大きいほど何度も重ならないと非晶質にならない。
+import Figure from './Figure.astro';
+---
+<Figure caption="重なりモデルで計算した非晶質の割合 f<sub>a</sub> と照射量の関係。横軸は、1 個のイオンが乱す体積 V と単位体積あたりのイオンの数 D の積（ある場所が平均何回イオンの通り道に入ったか）。m は、非晶質になるまでに要る重なりの回数で、m = 0 は 1 個のイオンで直接非晶質になる場合。m を大きくすると、はじめはなかなか増えず、ある照射量から急に増える S 字の形になる。実験で f<sub>a</sub> の増え方を測ると、どの機構かの手がかりになる。" source="Camara ら 2019, Eq. 1 から計算。" wide>
+	<div class="rd-af">
+		<label class="sl"><span>重なりの回数 m：<b data-o="m">–</b></span><input type="range" data-k="m" min="0" max="5" step="1" value="1" /></label>
+		<svg viewBox="0 0 640 300" class="plot" role="img" aria-label="非晶質の割合のグラフ">
+			<g data-o="grid"></g>
+			<g data-o="others"></g>
+			<path data-o="c" class="c" />
+			<text x="345" y="292" class="ax">V × D（平均の重なりの回数）</text>
+			<text x="16" y="140" class="ax" transform="rotate(-90 16 140)">非晶質の割合 f<tspan font-size="10" dy="3">a</tspan></text>
+		</svg>
+	</div>
+</Figure>
+
+<script>
+	const L = 70, R = 620, T = 10, B = 260, XMAX = 8;
+	const X = (v: number) => L + (v / XMAX) * (R - L);
+	const Y = (f: number) => B - f * (B - T);
+	const fa = (vd: number, m: number) => {
+		let s = 0, term = Math.exp(-vd);
+		for (let k = 0; k <= m; k++) { if (k > 0) term *= vd / k; s += term; }
+		return 1 - s;
+	};
+	const path = (m: number) => {
+		let d = '';
+		for (let i = 0; i <= 300; i++) { const v = (XMAX * i) / 300; d += `${i ? 'L' : 'M'}${X(v).toFixed(1)},${Y(fa(v, m)).toFixed(1)}`; }
+		return d;
+	};
+	for (const root of document.querySelectorAll<HTMLElement>('.rd-af')) {
+		const inp = root.querySelector<HTMLInputElement>('[data-k="m"]')!;
+		const o = (k: string) => root.querySelector<SVGElement & HTMLElement>(`[data-o="${k}"]`)!;
+		let g = '';
+		for (let v = 0; v <= XMAX; v += 1) g += `<line x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${B}" class="gl"/><text x="${X(v)}" y="${B + 18}" class="tk">${v}</text>`;
+		for (let f = 0; f <= 1.001; f += 0.25) g += `<line x1="${L}" x2="${R}" y1="${Y(f)}" y2="${Y(f)}" class="gl"/><text x="${L - 6}" y="${Y(f) + 4}" class="tk end">${f}</text>`;
+		o('grid').innerHTML = g;
+		o('others').innerHTML = [0, 1, 2, 3, 4, 5].map((m) => `<path d="${path(m)}" class="o"/>`).join('');
+		const run = () => {
+			const m = Number(inp.value);
+			o('m').textContent = m === 0 ? '0（直接衝突）' : String(m);
+			o('c').setAttribute('d', path(m));
+		};
+		inp.addEventListener('input', run);
+		run();
+	}
+</script>
+
+<style>
+	.rd-af { width: 100%; max-width: 44rem; font-size: var(--sl-text-sm); }
+	.sl { display: flex; flex-direction: column; gap: 0.3rem; color: var(--sl-color-gray-2); }
+	.sl input { accent-color: var(--sl-color-text-accent); }
+	.sl b { color: var(--sl-color-white); }
+	.plot { width: 100%; height: auto; margin-top: 0.75rem; font-family: inherit; }
+	.plot :global(.gl) { stroke: var(--sl-color-gray-6); stroke-width: 1; }
+	.plot :global(.tk) { fill: var(--sl-color-gray-3); font-size: 12px; text-anchor: middle; }
+	.plot :global(.tk.end) { text-anchor: end; }
+	.plot :global(.o) { fill: none; stroke: var(--sl-color-gray-5); stroke-width: 1.2; }
+	.ax { fill: var(--sl-color-gray-2); font-size: 13px; text-anchor: middle; }
+	.c { fill: none; stroke: var(--sl-color-text-accent); stroke-width: 3; }
+</style>
