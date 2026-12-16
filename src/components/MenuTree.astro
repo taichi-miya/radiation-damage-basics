@@ -1,0 +1,31 @@
+---
+// Starlight の目次（sidebar）の入れ子を、そのままリンクの一覧として書く。執筆前のページは薄く。
+interface Props { entries: any[]; depth?: number }
+const { entries, depth = 0 } = Astro.props;
+---
+
+<ul class:list={['rd-tree', `rd-d${depth}`]}>
+	{entries.map((e) =>
+		e.type === 'group' ? (
+			<li>
+				<span class="rd-group">{e.label}</span>
+				<Astro.self entries={e.entries} depth={depth + 1} />
+			</li>
+		) : (
+			<li>
+				<a href={e.href} class:list={[e.attrs?.class]}>{e.label}</a>
+			</li>
+		)
+	)}
+</ul>
+
+<style>
+	.rd-tree { list-style: none; margin: 0; padding: 0; }
+	.rd-tree :global(.rd-tree) { padding-inline-start: 0.9rem; border-inline-start: 1px solid var(--sl-color-hairline); margin: 0.2rem 0 0.5rem 0.2rem; }
+	li { margin: 0; }
+	.rd-group { display: block; font-weight: 600; font-size: 0.9rem; color: var(--sl-color-white); margin-top: 0.5rem; }
+	.rd-d0 > li:first-child > .rd-group { margin-top: 0; }
+	a { display: block; padding: 0.15rem 0; font-size: 0.88rem; color: var(--sl-color-gray-2); text-decoration: none; }
+	a:hover { color: var(--sl-color-text-accent); }
+	a.rd-stub { opacity: 0.5; }
+</style>

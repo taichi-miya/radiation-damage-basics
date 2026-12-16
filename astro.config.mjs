@@ -15,7 +15,7 @@ export default defineConfig({
 			editLink: { baseUrl: 'https://github.com/taichi-miya/radiation-damage-basics/edit/main/' },
 			defaultLocale: 'root',
 			locales: { root: { label: '日本語', lang: 'ja' } },
-			components: { Footer: './src/components/Footer.astro' },
+			components: { Footer: './src/components/Footer.astro', Header: './src/components/Header.astro' },
 			customCss: ['katex/dist/katex.min.css', '@fontsource/noto-sans-jp/400.css', '@fontsource/noto-sans-jp/700.css', './src/styles/custom.css'],
 			sidebar: [
 				{ label: 'はじめに', items: [{ autogenerate: { directory: 'intro' } }] },

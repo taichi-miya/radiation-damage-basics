@@ -1,0 +1,70 @@
+---
+// 横の目次がないページ（トップ）だけ、ヘッダーの左にハンバーガーメニューを出し、章の一覧へ飛べるようにする。
+import Default from '@astrojs/starlight/components/Header.astro';
+import { Icon } from '@astrojs/starlight/components';
+import MenuTree from './MenuTree.astro';
+const route = Astro.locals.starlightRoute;
+const showMenu = !route.hasSidebar;
+---
+
+<div class="rd-header">
+	{showMenu && (
+		<details class="rd-menu">
+			<summary aria-label="章の一覧を開く" title="章の一覧">
+				<Icon name="bars" size="1.4rem" />
+			</summary>
+			<nav class="rd-menu-panel" aria-label="章の一覧">
+				<MenuTree entries={route.sidebar} />
+			</nav>
+		</details>
+	)}
+	<div class="rd-header-default"><Default /></div>
+</div>
+
+<script>
+	// メニューの外を押す・Esc を押すと閉じる
+	const menu = document.querySelector<HTMLDetailsElement>('.rd-menu');
+	if (menu) {
+		document.addEventListener('click', (e) => {
+			if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
+		});
+		document.addEventListener('keydown', (e) => {
+			if (e.key === 'Escape' && menu.open) {
+				menu.open = false;
+				menu.querySelector('summary')?.focus();
+			}
+		});
+	}
+</script>
+
+<style>
+	.rd-header { display: flex; align-items: center; gap: 0.75rem; height: 100%; }
+	.rd-header-default { flex: 1; min-width: 0; height: 100%; }
+	.rd-menu { position: relative; }
+	.rd-menu summary {
+		list-style: none;
+		cursor: pointer;
+		display: grid;
+		place-items: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		border-radius: 0.4rem;
+		color: var(--sl-color-gray-2);
+	}
+	.rd-menu summary::-webkit-details-marker { display: none; }
+	.rd-menu summary:hover { color: var(--sl-color-white); }
+	.rd-menu[open] summary { color: var(--sl-color-text-accent); }
+	.rd-menu-panel {
+		position: absolute;
+		top: calc(100% + 0.6rem);
+		left: 0;
+		z-index: 20;
+		width: min(22rem, 90vw);
+		max-height: calc(100vh - var(--sl-nav-height) - 1rem);
+		overflow-y: auto;
+		padding: 0.8rem 1rem;
+		background: var(--sl-color-black);
+		border: 1px solid var(--sl-color-hairline);
+		border-radius: 0.4rem;
+	}
+</style>
