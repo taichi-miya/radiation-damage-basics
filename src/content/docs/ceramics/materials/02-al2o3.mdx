@@ -1,0 +1,145 @@
+---
+title: Al₂O₃（アルミナ・サファイア）｜核融合の絶縁体と光ファイバーの材料
+description: 核融合炉の絶縁体や原子炉内の光ファイバー、被覆の膜として考えられている Al₂O₃ について、結晶とはじき出しエネルギー、非晶質化しにくさ、中性子照射での異方的な膨張とボイド、色中心と光の吸収、照射のスペクトルの効果、強度、非晶質やナノ結晶の膜の照射効果の順に説明します。
+status: review
+sources:
+  - 'Petrie CM, Birri A, Blue TE. Optical transmission and dimensional stability of single-crystal sapphire after high-dose neutron irradiation at various temperatures up to 688 °C. J. Nucl. Mater. 559 (2022) 153432. doi:10.1016/j.jnucmat.2021.153432'
+  - 'Zinkle SJ, Kinoshita C. Defect production in ceramics. J. Nucl. Mater. 251 (1997) 200–217. doi:10.1016/S0022-3115(97)00224-9'
+  - 'Zinkle SJ. Effect of irradiation spectrum on the microstructural evolution in ceramic insulators. Fusion Materials Semiannual Progress Report (1995) 331–345'
+  - 'McHargue CJ, Farlow GC, Begun GM, Williams JM, White CW, Appleton BR, Sklad PS, Angelini P. Damage accumulation in ceramics during ion implantation. ORNL report CONF-8510168 (1985)'
+  - 'Dienst W. Reduction of the mechanical strength of Al2O3, AlN and SiC under neutron irradiation. J. Nucl. Mater. 191–194 (1992) 555–559'
+  - 'García Ferré F ほか. Radiation endurance in Al2O3 nanoceramics. Sci. Rep. 6 (2016) 33478. doi:10.1038/srep33478'
+  - 'Loiacono D ほか. In-situ kinetic study of irradiation induced crystallization in amorphous Al2O3. J. Nucl. Mater. 588 (2024) 154805. doi:10.1016/j.jnucmat.2023.154805'
+  - '日置辰視ほか. イオン照射によるサファイアの亀裂の癒着と非晶質層の耐亀裂性. 粉体および粉末冶金 35 (1988) 271–277. doi:10.2497/jjspm.35.271'
+  - 'Zaborowska A ほか. Absolute radiation tolerance of amorphous alumina coatings at room temperature. Ceram. Int. (2021). doi:10.1016/j.ceramint.2021.09.013'
+sidebar:
+  label: Al₂O₃
+  order: 2
+---
+
+import PaperFigure from '../../../../components/figures/PaperFigure.astro';
+import CorundumLayer from '../../../../components/figures/CorundumLayer.astro';
+import AluminaSwelling from '../../../../components/figures/AluminaSwelling.astro';
+import AluminaVoidMap from '../../../../components/figures/AluminaVoidMap.astro';
+import AluminaRic from '../../../../components/figures/AluminaRic.astro';
+
+<div class="rd-summary">
+
+<p class="rd-summary-title">このページの要点</p>
+
+Al₂O₃ は核融合炉の絶縁体や窓、原子炉の中で使う光ファイバー、鋼を守る被覆の膜として考えられている酸化物です。結晶の Al₂O₃ は非晶質になりにくく、中性子照射では転位ループやボイドができて、向きによって違う膨らみ方をします。
+
+- **非晶質化しにくい**：室温のイオン照射では 65 dpa まで非晶質にならない。ただし、77 K の低温や、Zr などの特定のイオンを注入したときは非晶質になる。
+- **向きで違う膨張**：中性子照射では、格子間原子が底面に転位ループをつくり、c 軸の方向により大きく膨らむ。多結晶では、結晶粒のあいだがはがれることがある。
+- **ボイド**：温度が高く照射量が多いと、c 軸にそって並んだボイドができる。ボイドが光を散乱させて、サファイアの光の透過を大きく下げると考えられている。
+- **照射の種類の違い**：電子の励起が強い軽いイオンや電子線の照射では、転位ループができにくい。中性子照射の代わりに使うときは注意がいる。
+- **膜**：非晶質の Al₂O₃ の膜は、室温では照射しても非晶質のままだが、400〜800 °C では照射で結晶になる（400 °C では約 5.5 dpa）。
+
+</div>
+
+## Al₂O₃ とは
+
+Al₂O₃ はアルミニウム（Al）と酸素（O）がおもにイオン結合でつながった酸化物で、アルミナとも呼ばれます。最も安定な結晶は α-Al₂O₃ で、その構造をコランダム型と呼びます。単結晶の α-Al₂O₃ をサファイアと呼びます。O のイオンが六方最密に積み重なり、そのすき間に Al のイオンが入ります。
+
+<CorundumLayer />
+
+原子力では、Al₂O₃ は次のような使い道が考えられています。
+
+- **核融合炉の絶縁体**：磁場を測るコイル、電流や信号を通す絶縁の貫通部、高周波で加熱する装置の窓、液体金属で冷やすブランケットの絶縁体（Zinkle 1995）。
+- **原子炉の中の光ファイバー**：石英ガラスの光ファイバーが使えない 1000 °C を超える温度で、温度などを測るセンサー（Petrie ら 2022）。
+- **被覆の膜**：鉛や鉛ビスマスで冷やす高速炉の燃料被覆管を守る膜や、核融合炉でトリチウムの透過を防ぐ膜（Loiacono ら 2024）。
+
+Al₂O₃ は化合物なので、Al と O の 2 つの副格子があり、はじき出しエネルギー $E_d$ も違います。Zinkle と Kinoshita（1997）は、Al で約 20 eV、O で 50 eV を推奨しています。これは結晶の低い指数の方向の値です（[「セラミックスに特有の論点」](../../../ceramics/01-ceramics-specific/)のページ）。
+
+## 非晶質になりにくい
+
+結晶の Al₂O₃ は照射で非晶質になりにくい材料です。Zinkle・Snead（1996）のイオン照射では、室温で 65 dpa まで非晶質になりませんでした（[「非晶質化」](../../../ceramics/phenomena/01-amorphization/)のページ）。点欠陥がよく動き、転位ループや転位の網ができて、欠陥を吸い込み続けるためと考えられています。
+
+ただし、条件によっては非晶質になります。McHargue ら（1985）は Al₂O₃ の単結晶にいろいろなイオンを注入し、次のことを示しました。
+
+- **低い温度**：Cr を注入したとき、77 K では約 3 dpa で非晶質になりました。室温（300 K）では、Cr を Al とほぼ同じ数まで入れた 600 dpa を超える照射で、やっと非晶質になったという報告があり（Burnett と Page の実験）、その 200 分の 1 です。
+- **損傷だけでも非晶質になる**：77 K で Al と O を Al₂O₃ と同じ比で注入しても、表面から約 150 nm の深さまで非晶質になりました。注入した元素の化学的な影響がなくても、点欠陥の回復が抑えられれば、損傷だけで非晶質になります。
+- **注入する元素の影響**：この研究の範囲（約 110 dpa まで）で、室温で非晶質になったのは、Zr と Zn を注入したときだけでした。Zr では 92 dpa で、表面から 40〜100 nm の深さに非晶質の層ができました。質量がほぼ同じ Nb では、90 dpa でも非晶質になりませんでした。Zr の効果はカスケードの形の違いではなく、Zr が欠陥の回復を妨げるためと考えられています。
+
+ここでの dpa は McHargue らの計算のしかたによるもので、Zinkle・Snead（1996）の 65 dpa とはそのまま比べられません。
+
+## 中性子照射での膨張
+
+中性子照射した Al₂O₃ の膨張は照射量と温度で変わります（Petrie ら 2022 のまとめ）。
+
+- **低い温度、少ない照射量**：約 100 °C より下で、約 3×10²⁰ n/cm² までの照射では、格子定数の伸びは向きによらず、試料全体の体積の増え方とほぼ同じです。点欠陥が格子をひずませて膨らみます。
+- **照射量や温度が上がると**：動ける格子間原子が集まり、おもに底面（c 軸に垂直な面）に転位ループをつくります。ループは照射を続けると育ち、ぶつかり合って転位の網になります。転位の網は格子間原子を吸い込み続け、c 軸の方向に原子の面が増えていくので、膨らみ方が向きによって違ってきます。
+- **ボイド**：格子間原子が転位の網に吸い込まれると、空孔が余ります。余った空孔が集まってボイドになります。Clinard ら（1982）は 652〜827 °C、3×10²¹〜2.1×10²² n/cm² の照射で、直径 3.6〜9 nm のボイドが c 軸にそって列に並んでいるのを見つけました（Petrie ら 2022 による引用）。
+
+体積の膨張は高速中性子で 6.9×10²² n/cm² まで照射しても飽和していません（Petrie ら 2022）。また、向きによって膨らみ方が違うので、多結晶の Al₂O₃ では隣り合う結晶粒の膨らみ方がそろわず、結晶粒のあいだがはがれることがあります（[「機械特性の変化」](../../../ceramics/phenomena/06-mechanical/)のページ）。
+
+Petrie ら（2022）は、c 軸が厚さの方向を向いたサファイアの板を、研究炉 HFIR で高速中性子 2.4×10²¹ n/cm²（Al の $E_d$ を 20 eV、O を 50 eV として 3.5 dpa）まで照射しました。照射温度は 95 °C、298 °C、688 °C です。
+
+<AluminaSwelling />
+
+95 °C と 298 °C では、a 軸の方向の試料の長さの伸びと、X 線回折で測った c 軸の格子定数の伸びがほぼ同じでした。向きの違う量どうしなので、この一致は偶然かもしれない、と著者は断っています。688 °C では、c 軸の格子定数はほとんど変わらないのに、試料の長さは 0.63% 伸びました。Petrie ら（2022）は、これまでの文献の値も合わせて、照射量が多いときの膨張はおもにボイドや転位のような大きな欠陥によると考えています。
+
+ボイドができ始める温度は、照射量で変わります。Kinoshita と Zinkle（1996）の電子顕微鏡の観察から、照射量が多いほど低い温度でボイドができることが分かっています。
+
+<AluminaVoidMap />
+
+## 色中心と光の透過
+
+Al₂O₃ に照射すると、点欠陥が電子や正孔を捕まえて、特定の波長の光を吸収するようになります。光を吸収する点欠陥を色中心と呼びます。Petrie ら（2022）は 95 °C と 298 °C で照射したサファイアの吸収を、これまでに知られた色中心と比べました。
+
+- **波長 250〜260 nm**：最も強い吸収。F⁺ 中心（電子を 1 つ捕まえた O の空孔）によるとされています。
+- **波長 325 nm 付近**：広い吸収の帯。以前の研究で 300 nm と 355 nm に見つかった、O の空孔が 2 つ並んだもの（中性と +1 の電荷）の帯のあいだにあります。
+- **波長 400 nm 付近**：95 °C の試料で、吸収の曲線が折れ曲がっていました。Al の空孔にもとづくと推定されている V 中心（413 nm）に近い位置です。
+
+688 °C で照射したサファイアでは、光の減衰（吸収と散乱を合わせた光の弱まり）が 95 °C や 298 °C の照射より最大で約 100 倍大きくなり、赤外の側まで広がりました。波長 1100〜1600 nm での減衰は波長の約 4.3 乗に反比例していました。光の波長より小さな粒や空洞が光を散乱させるとき（レイリー散乱）は 4 乗に反比例するので、照射でできたボイドが光を散乱させたと考えられています。ただし、電子顕微鏡でボイドを確かめたわけではありません。上の図のとおり、この条件ではボイドができ始める温度を超えています。
+
+この散乱が原因だとすれば、原子炉の中でサファイアの光ファイバーを使うには、ボイドができない照射量と温度にとどめる必要がある、と Petrie ら（2022）は述べています。膨張とそれにともなう屈折率の変化は、光ファイバーに刻んだ回折格子（ファイバー・ブラッグ・グレーティング）で温度を測るセンサーの読みもずらします。95 °C で照射した場合の計算上の見積もりは、温度にして −139 °C のずれで、おもな原因は屈折率の低下でした。
+
+## 照射の種類で変わる欠陥
+
+Zinkle（1995）はいろいろな質量とエネルギーのイオンを多結晶の Al₂O₃ と MgAl₂O₄ に当て、断面を電子顕微鏡で見て、微細組織を比べました。軽いイオンを当てると、転位ループができにくくなりました。軽いイオンは原子をはじき出すよりも電子を励起することに多くのエネルギーを使います。650 °C で 1 種類のイオンを当てた場合、電子的阻止能と核的阻止能の比が約 1000 より大きいと、Al₂O₃ で転位ループができにくくなりました（MgAl₂O₄ では約 10）。原子炉の中のアルミナでのこの比は、γ 線による電子の励起も含めて、水で冷やす研究炉 HFIR で約 100、高速炉 FFTF で約 4、核融合炉の第一壁で約 13 と計算されています（Zinkle 1995）。
+
+電子の励起は点欠陥を動きやすくして、格子間原子と空孔の再結合を助けると考えられています（[「セラミックスに特有の論点」](../../../ceramics/01-ceramics-specific/)のページ）。そのため、軽いイオンや電子線の照射でできる微細組織は、核分裂炉や核融合炉の中性子照射でできる微細組織と同じにはなりません（Zinkle 1995）。照射実験の結果を比べるときは、SRIM で電子的阻止能と核的阻止能の比を確かめておくと安心です。
+
+## 強度と亀裂
+
+Dienst（1992）は多結晶の Al₂O₃ とサファイアを、おもに 400〜600 °C で中性子照射し、室温で 4 点曲げの強度を測りました。高速中性子が約 1×10²⁶ n/m²（1×10²² n/cm²、0.1 MeV 以上）のころから、平均の曲げ強度は照射前の 50〜60% に下がりました。サファイアも多結晶と同じように強度が下がりました。強度のばらつきを表すワイブル係数も、5 より小さくなりました。ワイブル係数が小さいほどばらつきが大きく、低い強度で壊れる試料が出やすくなります。強度の低下は、体積の増え方と関係があるように見えたとしています。
+
+一方、Clinard ら（1984; 1985）の照射では、サファイアの曲げ強度は大きく変わらず、ボイドが並んだサファイアでは破壊靱性が 2.1 倍に上がりました（[「機械特性の変化」](../../../ceramics/phenomena/06-mechanical/)のページ）。どちらもサファイアなのに結果が違う理由は、照射の条件、試料の向き、試験のしかたの違いなどが考えられますが、はっきりしていません。
+
+照射はサファイアの表面の亀裂をふさぐことにも使えます。日置ら（1988）は亀裂を入れたサファイアに Ni や Mn のイオンを当てて、表面を非晶質にすることで、曲げ強度を元の約 90% まで戻しました。大きく戻ったのは長さ約 14 µm までの亀裂で、それより大きな亀裂ではあまり戻りませんでした（[「照射誘起流動・クリープ」](../../../ceramics/phenomena/03-radiation-induced-flow/)のページ）。
+
+## 非晶質やナノ結晶の膜
+
+被覆の膜として使う Al₂O₃ はパルスレーザー堆積法（PLD）などでつくられ、非晶質やごく小さな結晶（ナノ結晶）からできています。結晶の Al₂O₃ とは照射での変わり方が違います。
+
+García Ferré ら（2016）は、非晶質の中にナノ結晶が散らばった Al₂O₃ の膜に、600 °C で 12 MeV の Au イオンと 18 MeV の W イオンを同時に当てました。照射で非晶質の部分が結晶になり、結晶粒は照射量とともに大きくなりました。
+
+<PaperFigure src="garciaferre2016_fig2.jpg" alt="Al2O3 の膜の断面の電子顕微鏡写真。照射量が増えると結晶粒が大きくなる" caption="Al₂O₃ の膜の断面の走査透過電子顕微鏡（STEM）写真と電子線の回折像。(a) 照射前、(b) 20 dpa、(c) 40 dpa、(d) 150 dpa（いずれも 600 °C）。照射前の回折像はぼんやりした輪（非晶質）だが、照射すると斑点（結晶）が現れる。結晶粒の平均の大きさは、照射前の 6 nm から、20 dpa で 101 nm、40 dpa で 153 nm、150 dpa で 293 nm に大きくなった。矢印はイオンの入る向き。" source="García Ferré F ほか. Sci. Rep. 6 (2016) 33478, Fig. 2. doi:10.1038/srep33478" changes="図をそのまま掲載" />
+
+結晶になると硬さは約 10 GPa から約 18 GPa に上がり、そのあと結晶粒が大きくなると、ホール・ペッチの関係にそって少し下がりました（García Ferré ら 2016）。結晶の相は 40 dpa までは γ-Al₂O₃ で、150 dpa では γ と α が混ざっていました。
+
+非晶質の膜が結晶になり始める照射量は、温度で大きく変わります。
+
+<AluminaRic />
+
+Loiacono ら（2024）は電子顕微鏡の中で 700 keV の Kr イオンを当てながら、厚さ 100 nm の非晶質の Al₂O₃ の膜を観察しました。結晶になり始めた照射量は 400 °C で約 5.5 dpa、600 °C で 1 dpa でした。800 °C では、調べた最も少ない 0.25 dpa ですでにかなり結晶になっていました。結晶が育つ速さの温度依存から求めた見かけの活性化エネルギーは約 1.5 eV で、Al₂O₃ の空孔が動くエネルギー（1.8〜2.1 eV）に近く、両者に関係がある可能性を著者は示しています。一方、室温で 1.2 MeV の Au イオンを 25 dpa まで当てた膜は、非晶質のままでした（Zaborowska ら 2021）。
+
+dpa の計算のしかた（$E_d$ の値や SRIM の計算モード）は研究ごとに違います。この図の dpa をほかの研究の dpa と比べるときは注意が要ります（[「非晶質化」](../../../ceramics/phenomena/01-amorphization/)のページ）。
+
+## 参考文献
+
+- Clinard FW Jr, Hurley GF, Hobbs LW. Neutron irradiation damage in MgO, Al₂O₃ and MgAl₂O₄ ceramics. *J. Nucl. Mater.* 108–109 (1982) 655–670.
+- Clinard FW Jr, Hurley GF, Hobbs LW, Rohr DL, Youngman RA. Structural performance of ceramics in a high-fluence fusion environment. LANL report LA-UR-83-2742 (1984).
+- Clinard FW Jr, Hurley GF, Youngman RA, Hobbs LW. The effect of elevated-temperature neutron irradiation on fracture toughness of ceramics. LANL report LA-UR-84-3137 (1985).
+- Dienst W. Reduction of the mechanical strength of Al₂O₃, AlN and SiC under neutron irradiation. *J. Nucl. Mater.* 191–194 (1992) 555–559.
+- García Ferré F, Mairov A, Ceseracciu L, Serruys Y, Trocellier P, Baumier C, Kaïtasov O, Brescia R, Gastaldi D, Vena P, Beghi MG, Beck L, Sridharan K, Di Fonzo F. Radiation endurance in Al₂O₃ nanoceramics. *Sci. Rep.* 6 (2016) 33478. doi:10.1038/srep33478
+- Kinoshita C, Zinkle SJ. Potential and limitations of ceramics in terms of structural and electrical integrity in fusion environments. *J. Nucl. Mater.* 233–237 (1996) 100–110.
+- Loiacono D, Vanazzi M, Paladino B, Chen W-Y, Cabrioli M, Li M, Beghi MG, Di Fonzo F. In-situ kinetic study of irradiation induced crystallization in amorphous Al₂O₃. *J. Nucl. Mater.* 588 (2024) 154805. doi:10.1016/j.jnucmat.2023.154805
+- McHargue CJ, Farlow GC, Begun GM, Williams JM, White CW, Appleton BR, Sklad PS, Angelini P. Damage accumulation in ceramics during ion implantation. ORNL report CONF-8510168 (1985).
+- Petrie CM, Birri A, Blue TE. Optical transmission and dimensional stability of single-crystal sapphire after high-dose neutron irradiation at various temperatures up to 688 °C. *J. Nucl. Mater.* 559 (2022) 153432. doi:10.1016/j.jnucmat.2021.153432
+- Zaborowska A, Kurpaska Ł, Clozel M, Olivier EJ, O'Connell JH, Vanazzi M, Di Fonzo F, Azarov A, Jóźwik I, Frelek-Kozak M, Diduszko R, Neethling JH, Jagielski J. Absolute radiation tolerance of amorphous alumina coatings at room temperature. *Ceram. Int.* (2021). doi:10.1016/j.ceramint.2021.09.013
+- Zinkle SJ. Effect of irradiation spectrum on the microstructural evolution in ceramic insulators. Fusion Materials Semiannual Progress Report (1995) 331–345.
+- Zinkle SJ, Kinoshita C. Defect production in ceramics. *J. Nucl. Mater.* 251 (1997) 200–217. doi:10.1016/S0022-3115(97)00224-9
+- Zinkle SJ, Snead LL. Influence of irradiation spectrum and implanted ions on the amorphization of ceramics. ORNL report (1996). doi:10.2172/270452
+- 日置辰視, 伊藤明生, 野田正治, 土井晴夫, 川本淳一, 上垣外修己. イオン照射によるサファイアの亀裂の癒着と非晶質層の耐亀裂性. *粉体および粉末冶金* 35 (1988) 271–277. doi:10.2497/jjspm.35.271

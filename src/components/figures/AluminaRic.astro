@@ -1,0 +1,56 @@
+---
+// 非晶質の Al₂O₃ 膜が照射で結晶になり始める照射量と照射温度。
+// Loiacono ら 2024（700 keV Kr、TEM 中その場観察）と Zaborowska ら 2021（室温、1.2 MeV Au、25 dpa まで非晶質のまま）。
+import Figure from './Figure.astro';
+const L = 70, R = 560, B = 230, T = 20;
+const x = (t: number) => L + (t / 900) * (R - L);
+const ly0 = -1, ly1 = 2;
+const y = (d: number) => B - ((Math.log10(d) - ly0) / (ly1 - ly0)) * (B - T);
+const ric = [[400, 5.5], [600, 1]];
+const up = [800, 0.25];
+---
+<Figure caption="非晶質の Al₂O₃ の膜に重イオンを当てたとき、結晶になり始めた照射量と照射温度。照射温度が高いほど、少ない照射量で結晶になり始める。800 °C では、調べた最も少ない 0.25 dpa ですでにかなり結晶になっていた（下向きの矢印は、それより少ない量で始まっていることを表す）。室温では 25 dpa まで照射しても非晶質のままだった（上向きの矢印）。Loiacono ら（2024）は電子顕微鏡の中で 700 keV の Kr イオンを当てながら観察し、Zaborowska ら（2021）は 1.2 MeV の Au イオンを当てたあとに観察した。dpa の計算のしかたは 2 つの研究で違う。" source="Loiacono ら 2024（本文の値）と Zaborowska ら 2021 から作成。">
+	<svg viewBox="0 0 640 290" class="rd-ric" role="img" aria-label="非晶質 Al2O3 が結晶になり始める照射量と温度">
+		{[0.1, 1, 10, 100].map((v) => (
+			<g>
+				<line x1={L - 5} x2={L} y1={y(v)} y2={y(v)} class="ax" />
+				<text x={L - 9} y={y(v) + 4} class="tk end">{v}</text>
+			</g>
+		))}
+		<line x1={L} x2={L} y1={T} y2={B} class="ax" />
+		<line x1={L} x2={R} y1={B} y2={B} class="ax" />
+		{[0, 200, 400, 600, 800].map((t) => (
+			<g>
+				<line x1={x(t)} x2={x(t)} y1={B} y2={B + 5} class="ax" />
+				<text x={x(t)} y={B + 19} class="tk">{t}</text>
+			</g>
+		))}
+		<text x={(L + R) / 2} y={B + 40} class="lb">照射温度 [°C]</text>
+		<text x="18" y={(T + B) / 2} class="lb" transform={`rotate(-90 18 ${(T + B) / 2})`}>結晶になり始めた照射量 [dpa]</text>
+		{ric.map(([t, d]) => <circle cx={x(t)} cy={y(d)} r="5.5" class="m" />)}
+		{ric.map(([t, d]) => <text x={x(t) + 10} y={y(d) - 8} class="pl">{d} dpa</text>)}
+		<circle cx={x(up[0])} cy={y(up[1])} r="5.5" class="m" />
+		<line x1={x(up[0])} x2={x(up[0])} y1={y(up[1]) + 6} y2={y(0.12)} class="arr" />
+		<path d={`M${x(up[0]) - 5},${y(0.12) - 7}L${x(up[0])},${y(0.12)}L${x(up[0]) + 5},${y(0.12) - 7}`} class="arr" />
+		<text x={x(up[0]) + 10} y={y(up[1]) - 8} class="pl">0.25 dpa ですでに結晶</text>
+		<line x1={x(25)} x2={x(25)} y1={y(25)} y2={y(70)} class="arr" />
+		<path d={`M${x(25) - 5},${y(70) + 7}L${x(25)},${y(70)}L${x(25) + 5},${y(70) + 7}`} class="arr" />
+		<path d={`M${x(25) - 5},${y(25) - 5}h10v10h-10Z`} class="m f" />
+		<text x={x(25) + 12} y={y(25) + 4} class="pl">室温：25 dpa でも非晶質</text>
+		<circle cx="400" cy="40" r="5.5" class="m" /><text x="412" y="44" class="lg">Loiacono ら 2024（Kr）</text>
+		<path d="M395,57h10v10h-10Z" class="m f" /><text x="412" y="66" class="lg">Zaborowska ら 2021（Au）</text>
+	</svg>
+</Figure>
+
+<style>
+	.rd-ric { width: 100%; height: auto; font-family: inherit; }
+	.ax { stroke: var(--sl-color-gray-3); stroke-width: 1; }
+	.tk { fill: var(--sl-color-gray-3); font-size: 12px; text-anchor: middle; }
+	.tk.end { text-anchor: end; }
+	.lb { fill: var(--sl-color-gray-2); font-size: 13px; text-anchor: middle; }
+	.lg { fill: var(--sl-color-gray-2); font-size: 12px; }
+	.pl { fill: var(--sl-color-gray-2); font-size: 11.5px; }
+	.m { stroke: var(--sl-color-text-accent); stroke-width: 1.5; fill: none; }
+	.m.f { fill: color-mix(in srgb, var(--sl-color-text-accent) 45%, transparent); }
+	.arr { stroke: var(--sl-color-text-accent); stroke-width: 1.5; fill: none; }
+</style>

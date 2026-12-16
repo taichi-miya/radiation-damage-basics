@@ -1,0 +1,92 @@
+---
+// 中性子照射した α-Al₂O₃ でボイドができ始める温度と照射量の目安。
+// Petrie ら 2022 が Kinoshita・Zinkle 1996 のデータを当てはめた式 T[K] = 2.28×10⁷ Φ^(-0.211)（Φ は高速中性子 n/cm²、T は約 650〜1100 K の範囲）。
+import Figure from './Figure.astro';
+const L = 70, R = 600, B = 240, T = 20;
+const lx0 = 20, lx1 = 22;
+const x = (lf: number) => L + ((lf - lx0) / (lx1 - lx0)) * (R - L);
+const y = (tc: number) => B - (tc / 900) * (B - T);
+const thr = (lf: number) => 2.28e7 * Math.pow(10, -0.211 * lf) - 273;
+const fA = Math.log10(Math.pow(2.28e7 / 1100, 1 / 0.211));
+const fB = Math.log10(Math.pow(2.28e7 / 650, 1 / 0.211));
+const curve: string[] = [];
+for (let i = 0; i <= 40; i++) {
+	const lf = fA + ((fB - fA) * i) / 40;
+	curve.push(`${i ? 'L' : 'M'}${x(lf).toFixed(1)},${y(thr(lf)).toFixed(1)}`);
+}
+const area = `${curve.join('')}L${x(fB).toFixed(1)},${y(900)}L${x(fA).toFixed(1)},${y(900)}Z`;
+const lp = Math.log10(2.4e21);
+const pts = [95, 298, 688];
+---
+<Figure caption="中性子照射した α-Al₂O₃ で、ボイドができ始める照射温度と照射量の目安。曲線より上（温度が高い側）でボイドができる。曲線は、Kinoshita・Zinkle（1996）が電子顕微鏡で調べた結果に Petrie ら（2022）が当てはめた式で、約 650〜1100 K（377〜827 °C）の範囲だけを描いた。照射量が多いほど、低い温度でもボイドができる。白抜きの丸は Petrie ら（2022）がサファイアを 2.4×10²¹ n/cm² まで照射した 3 つの温度で、688 °C だけが曲線より上にある。つまみで照射量を選ぶと、ボイドができ始める温度を式から計算する。2.4×10²¹ n/cm² では約 430 °C になる（Petrie らの本文では 410〜420 °C）。" source="Petrie ら 2022 の式 (2)（Kinoshita・Zinkle 1996 のデータの当てはめ）から作成。" wide>
+	<div class="rd-avm">
+		<label class="sl"><span>高速中性子の照射量：<b data-o="f">–</b> n/cm²　→　ボイドができ始める温度：<b data-o="t">–</b></span><input type="range" data-k="f" min={fA.toFixed(2)} max={fB.toFixed(2)} step="0.01" value={lp.toFixed(2)} /></label>
+		<svg viewBox="0 0 640 300" class="fig" role="img" aria-label="Al2O3 でボイドができ始める温度と照射量">
+			<path d={area} class="area" />
+			{[0, 200, 400, 600, 800].map((v) => (
+				<g>
+					<line x1={L - 5} x2={L} y1={y(v)} y2={y(v)} class="ax" />
+					<text x={L - 9} y={y(v) + 4} class="tk end">{v}</text>
+				</g>
+			))}
+			<line x1={L} x2={L} y1={T} y2={B} class="ax" />
+			<line x1={L} x2={R} y1={B} y2={B} class="ax" />
+			{[20, 21, 22].map((e) => (
+				<g>
+					<line x1={x(e)} x2={x(e)} y1={B} y2={B + 5} class="ax" />
+					<text x={x(e)} y={B + 20} class="tk">10<tspan dy="-6" font-size="9">{e}</tspan></text>
+				</g>
+			))}
+			<text x={(L + R) / 2} y={B + 44} class="lb">高速中性子の照射量 [n/cm²]（対数目盛）</text>
+			<text x="18" y={(T + B) / 2} class="lb" transform={`rotate(-90 18 ${(T + B) / 2})`}>照射温度 [°C]</text>
+			<path d={curve.join('')} class="cv" />
+			<text x={x(20.7)} y={y(820)} class="nt">ボイドができる</text>
+			<text x={x(20.25)} y={y(150)} class="nt">ボイドはできない</text>
+			{pts.map((t) => <circle cx={x(lp)} cy={y(t)} r="5" class="pt" />)}
+			{pts.map((t) => <text x={x(lp) + 10} y={y(t) + 4} class="pl">{t} °C</text>)}
+			<line data-o="cur" x1="0" x2="0" y1={T} y2={B} class="cur" />
+			<circle data-o="dot" cx="0" cy="0" r="4" class="dot" />
+		</svg>
+	</div>
+</Figure>
+
+<script>
+	const L = 70, R = 600, B = 240, T = 20;
+	const x = (lf: number) => L + ((lf - 20) / 2) * (R - L);
+	const y = (tc: number) => B - (tc / 900) * (B - T);
+	for (const root of document.querySelectorAll<HTMLElement>('.rd-avm')) {
+		const inp = root.querySelector<HTMLInputElement>('[data-k="f"]')!;
+		const run = () => {
+			const lf = Number(inp.value);
+			const tk = 2.28e7 * Math.pow(10, -0.211 * lf);
+			const e = Math.floor(lf), m = Math.pow(10, lf - e);
+			root.querySelector('[data-o="f"]')!.textContent = `${m.toFixed(1)}×10^${e}`.replace('^20', '²⁰').replace('^21', '²¹').replace('^22', '²²');
+			root.querySelector('[data-o="t"]')!.textContent = `約 ${Math.round(tk - 273)} °C（${Math.round(tk)} K）`;
+			const c = root.querySelector('[data-o="cur"]')!;
+			c.setAttribute('x1', String(x(lf))); c.setAttribute('x2', String(x(lf)));
+			const d = root.querySelector('[data-o="dot"]')!;
+			d.setAttribute('cx', String(x(lf))); d.setAttribute('cy', String(y(tk - 273)));
+		};
+		inp.addEventListener('input', run);
+		run();
+	}
+</script>
+
+<style>
+	.rd-avm { width: 100%; max-width: 44rem; font-size: var(--sl-text-sm); }
+	.sl { display: flex; flex-direction: column; gap: 0.3rem; color: var(--sl-color-gray-2); }
+	.sl input { accent-color: var(--sl-color-text-accent); max-width: 22rem; }
+	.sl b { color: var(--sl-color-white); font-variant-numeric: tabular-nums; }
+	.fig { width: 100%; height: auto; margin-top: 0.5rem; font-family: inherit; }
+	.area { fill: color-mix(in srgb, var(--sl-color-text-accent) 7%, transparent); stroke: none; }
+	.ax { stroke: var(--sl-color-gray-3); stroke-width: 1; }
+	.tk { fill: var(--sl-color-gray-3); font-size: 12px; text-anchor: middle; }
+	.tk.end { text-anchor: end; }
+	.lb { fill: var(--sl-color-gray-2); font-size: 13px; text-anchor: middle; }
+	.cv { fill: none; stroke: var(--sl-color-text-accent); stroke-width: 2; }
+	.nt { fill: var(--sl-color-gray-2); font-size: 12px; }
+	.pt { fill: var(--sl-color-bg, #fff); stroke: var(--sl-color-white); stroke-width: 1.5; }
+	.pl { fill: var(--sl-color-gray-2); font-size: 11.5px; }
+	.cur { stroke: var(--sl-color-gray-4); stroke-width: 1; stroke-dasharray: 3 3; }
+	.dot { fill: var(--sl-color-text-accent); }
+</style>

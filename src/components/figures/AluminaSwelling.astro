@@ -1,0 +1,57 @@
+---
+// 中性子照射したサファイアの a 軸の寸法変化と c 軸の格子定数の変化（Petrie ら 2022 の Table 1。高速中性子 2.4×10²¹ n/cm²、3.5 dpa）。
+import Figure from './Figure.astro';
+const data = [
+	{ t: 95, a: [0.48, 0.03], c: [0.45, 0.06] },
+	{ t: 298, a: [0.41, 0.02], c: [0.41, 0.04] },
+	{ t: 688, a: [0.63, 0.04], c: [0.01, 0.03] },
+];
+const L = 70, R = 560, B = 230, T = 20;
+const x = (t: number) => L + (t / 800) * (R - L);
+const y = (v: number) => B - ((v + 0.1) / 0.9) * (B - T);
+const sq = (cx: number, cy: number) => `M${cx - 5},${cy - 5}h10v10h-10Z`;
+---
+<Figure caption="中性子照射したサファイア（単結晶の α-Al₂O₃）の寸法の変化と格子定数の変化を、照射温度ごとに比べた図。高速中性子の照射量はどれも 2.4×10²¹ n/cm²（約 3.5 dpa）。95 °C と 298 °C では、試料の長さ（a 軸の方向）の伸びと、X 線回折で測った c 軸の格子定数の伸びがほぼ同じだった（向きの違う量どうしで、著者は偶然の一致かもしれないとしている）。688 °C では、c 軸の格子定数はほとんど変わらないのに、試料の長さは 0.63% 伸びた。縦の線は試料のばらつき（標準偏差。試料は 4 つで、95 °C と 298 °C の格子定数だけは 3 つ）。" source="Petrie ら 2022 の Table 1 の値から作成。">
+	<svg viewBox="0 0 640 290" class="rd-asw" role="img" aria-label="サファイアの寸法変化と照射温度">
+		{[0, 0.2, 0.4, 0.6, 0.8].map((v) => (
+			<g>
+				<line x1={L - 5} x2={L} y1={y(v)} y2={y(v)} class="ax" />
+				<text x={L - 9} y={y(v) + 4} class="tk end">{v.toFixed(1)}</text>
+			</g>
+		))}
+		<line x1={L} x2={R} y1={y(0)} y2={y(0)} class="zero" />
+		<line x1={L} x2={L} y1={T} y2={B} class="ax" />
+		<line x1={L} x2={R} y1={B} y2={B} class="ax" />
+		{[0, 200, 400, 600, 800].map((t) => (
+			<g>
+				<line x1={x(t)} x2={x(t)} y1={B} y2={B + 5} class="ax" />
+				<text x={x(t)} y={B + 19} class="tk">{t}</text>
+			</g>
+		))}
+		<text x={(L + R) / 2} y={B + 40} class="lb">照射温度 [°C]</text>
+		<text x="18" y={(T + B) / 2} class="lb" transform={`rotate(-90 18 ${(T + B) / 2})`}>変化 [%]</text>
+		{data.map((d) => (
+			<g>
+				<line x1={x(d.t) - 7} x2={x(d.t) - 7} y1={y(d.a[0] - d.a[1])} y2={y(d.a[0] + d.a[1])} class="eb" />
+				<circle cx={x(d.t) - 7} cy={y(d.a[0])} r="5.5" class="m" />
+				<line x1={x(d.t) + 7} x2={x(d.t) + 7} y1={y(d.c[0] - d.c[1])} y2={y(d.c[0] + d.c[1])} class="eb" />
+				<path d={sq(x(d.t) + 7, y(d.c[0]))} class="m f" />
+			</g>
+		))}
+		<circle cx="100" cy="34" r="5.5" class="m" /><text x="112" y="38" class="lg">試料の長さ（a 軸の方向）</text>
+		<path d={sq(100, 56)} class="m f" /><text x="112" y="60" class="lg">c 軸の格子定数（X 線回折）</text>
+	</svg>
+</Figure>
+
+<style>
+	.rd-asw { width: 100%; height: auto; font-family: inherit; }
+	.ax { stroke: var(--sl-color-gray-3); stroke-width: 1; }
+	.zero { stroke: var(--sl-color-gray-4); stroke-width: 1; stroke-dasharray: 4 4; }
+	.tk { fill: var(--sl-color-gray-3); font-size: 12px; text-anchor: middle; }
+	.tk.end { text-anchor: end; }
+	.lb { fill: var(--sl-color-gray-2); font-size: 13px; text-anchor: middle; }
+	.lg { fill: var(--sl-color-gray-2); font-size: 12px; }
+	.eb { stroke: var(--sl-color-gray-3); stroke-width: 1; }
+	.m { stroke: var(--sl-color-text-accent); stroke-width: 1.5; fill: none; }
+	.m.f { fill: color-mix(in srgb, var(--sl-color-text-accent) 45%, transparent); }
+</style>
