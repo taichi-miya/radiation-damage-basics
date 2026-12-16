@@ -34,7 +34,7 @@ export default defineConfig({
 					{ label: '材料別', items: [{ autogenerate: { directory: 'ceramics/materials' } }] },
 					{ label: '用途', items: [{ autogenerate: { directory: 'ceramics/applications' } }] },
 				] },
-				{ label: '第Ⅳ部 照射実験の方法（加速器と原子炉）', collapsed: true, items: [
+				{ label: '第Ⅳ部 照射実験の方法', collapsed: true, items: [
 					{ label: '加速器とビーム', items: [{ autogenerate: { directory: 'experiments/accelerators' } }] },
 					{ label: '照射の実際', items: [{ autogenerate: { directory: 'experiments/practice' } }] },
 					{ label: '施設と中性子照射', items: [{ autogenerate: { directory: 'experiments/facilities' } }] },
