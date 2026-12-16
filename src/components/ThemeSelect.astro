@@ -1,0 +1,56 @@
+---
+// テーマの切り替え：Starlight の選択欄（ダーク／ライト／自動）の代わりに、押すたびに明暗が入れ替わるアイコン1つ。
+// 一度も押していなければ OS の設定に従う（Starlight の「自動」と同じ）。保存先は Starlight と同じ localStorage の starlight-theme。
+import { Icon } from '@astrojs/starlight/components';
+---
+
+<rd-theme-toggle>
+	<button type="button" class="rd-theme-btn" aria-label="明るい表示と暗い表示を切り替える" title="明るい表示／暗い表示">
+		<Icon name="sun" class="rd-theme-sun" size="1.15rem" />
+		<Icon name="moon" class="rd-theme-moon" size="1.15rem" />
+	</button>
+</rd-theme-toggle>
+
+<script>
+	const key = 'starlight-theme';
+	const system = () => (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+	const stored = () => {
+		try { return localStorage.getItem(key) || ''; } catch { return ''; }
+	};
+	const apply = (t: string) => { document.documentElement.dataset.theme = t; };
+
+	matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
+		if (!stored()) apply(system());
+	});
+
+	class RdThemeToggle extends HTMLElement {
+		constructor() {
+			super();
+			this.querySelector('button')?.addEventListener('click', () => {
+				const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+				apply(next);
+				try { localStorage.setItem(key, next); } catch {}
+			});
+		}
+	}
+	if (!customElements.get('rd-theme-toggle')) customElements.define('rd-theme-toggle', RdThemeToggle);
+</script>
+
+<style>
+	rd-theme-toggle { display: flex; }
+	.rd-theme-btn {
+		display: grid;
+		place-items: center;
+		width: 2.25rem;
+		height: 2.25rem;
+		padding: 0;
+		border: 0;
+		border-radius: 0.4rem;
+		background: none;
+		color: var(--sl-color-gray-3);
+		cursor: pointer;
+	}
+	.rd-theme-btn:hover { color: var(--sl-color-white); }
+	:global([data-theme='light']) .rd-theme-btn :global(.rd-theme-moon),
+	:global([data-theme='dark']) .rd-theme-btn :global(.rd-theme-sun) { display: none; }
+</style>

@@ -28,4 +28,8 @@ const { entries, depth = 0 } = Astro.props;
 	a { display: block; padding: 0.15rem 0; font-size: 0.88rem; color: var(--sl-color-gray-2); text-decoration: none; }
 	a:hover { color: var(--sl-color-text-accent); }
 	a.rd-stub { opacity: 0.5; }
+	/* スマホ幅では指で押しやすい高さ（44px）に */
+	@media (max-width: 49.99rem) {
+		a { display: flex; align-items: center; min-height: 2.75rem; padding: 0.2rem 0; font-size: 0.95rem; }
+	}
 </style>

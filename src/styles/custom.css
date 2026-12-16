@@ -79,3 +79,45 @@ h1#_top { font-size: clamp(1.6rem, 2.6vw, 2.1rem); line-height: 1.4; }
 	html[data-rd-right='closed'] { --sl-content-width: 54rem; }
 	html[data-rd-left='closed'][data-rd-right='closed'] { --sl-content-width: 64rem; }
 }
+
+/* 右の目次の中身を枠の幅に収める（Starlight は中身の幅を左の目次の幅から計算するので、15rem の枠からはみ出して文字が切れていた） */
+@media (min-width: 72rem) {
+	.right-sidebar-panel .sl-container { width: auto; max-width: none; }
+}
+
+/* 左の目次の部の見出し：パソコン幅で 1 行に収まる大きさに */
+@media (min-width: 50rem) {
+	.sidebar-content summary .large { font-size: 0.8125rem; }
+	.sidebar-content ul ul summary .large { color: var(--sl-color-gray-2); }
+	.sidebar-content .top-level > li > details > summary .caret { width: 1rem; height: 1rem; font-size: 1rem; }
+}
+
+/* スマホのメニューボタン：白く塗った丸をやめ、トップのメニューと同じ線だけのアイコンにする */
+:root { --sl-menu-button-size: 2.25rem; }
+.sl-menu-button,
+[data-theme='light'] .sl-menu-button {
+	background: none;
+	color: var(--sl-color-gray-3);
+	box-shadow: none;
+	border-radius: 0.4rem;
+	padding: 0.45rem;
+}
+.sl-menu-button:has(~ :popover-open),
+[data-theme='light'] .sl-menu-button:has(~ :popover-open) {
+	background: none;
+	color: var(--sl-color-text-accent);
+}
+
+/* スマホの「目次」の帯：塗りと枠をやめ、下に細い線 1 本だけ */
+mobile-starlight-toc nav {
+	background-color: var(--sl-color-bg);
+	border-top: 0;
+}
+mobile-starlight-toc summary { border-bottom-color: var(--sl-color-hairline); }
+mobile-starlight-toc .toggle {
+	border: 0;
+	background: none;
+	padding-inline: 0;
+	color: var(--sl-color-gray-2);
+}
+mobile-starlight-toc details[open] .toggle { color: var(--sl-color-text-accent); }

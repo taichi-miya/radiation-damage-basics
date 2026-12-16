@@ -1,0 +1,26 @@
+---
+// サイトの題名：「―」の後ろ（副題）はスマホ幅では出さない。途中で切れて読めなくなるのを防ぐ。
+const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
+const [main, ...rest] = siteTitle.split(' ― ');
+const sub = rest.join(' ― ');
+---
+
+<a href={siteTitleHref} class="site-title" translate="no">
+	<span class="rd-title-main">{main}</span>{sub && <span class="rd-title-sub"> ― {sub}</span>}
+</a>
+
+<style>
+	.site-title {
+		display: flex;
+		align-items: center;
+		font-size: var(--sl-text-h4);
+		font-weight: 600;
+		color: var(--sl-color-text-accent);
+		text-decoration: none;
+		white-space: pre;
+		min-width: 0;
+		overflow: hidden;
+	}
+	.rd-title-sub { display: none; }
+	@media (min-width: 50rem) { .rd-title-sub { display: inline; } }
+</style>

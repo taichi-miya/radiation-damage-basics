@@ -6,6 +6,7 @@
 import Default from '@astrojs/starlight/components/Header.astro';
 import { Icon } from '@astrojs/starlight/components';
 import MenuTree from './MenuTree.astro';
+import ThemeSelect from './ThemeSelect.astro';
 const route = Astro.locals.starlightRoute;
 const showMenu = !route.hasSidebar;
 const hasToc = Boolean(route.toc);
@@ -28,6 +29,7 @@ const hasToc = Boolean(route.toc);
 			</summary>
 			<nav class="rd-menu-panel" aria-label="章の一覧">
 				<MenuTree entries={route.sidebar} />
+				<div class="rd-menu-theme"><span>表示の明るさ</span><ThemeSelect /></div>
 			</nav>
 		</details>
 	)}
@@ -121,5 +123,21 @@ const hasToc = Boolean(route.toc);
 		background: var(--sl-color-black);
 		border: 1px solid var(--sl-color-hairline);
 		border-radius: 0.4rem;
+	}
+	/* スマホ幅：トップのメニューも記事ページと同じ右上に置き、明暗の切り替えをメニューの下に出す */
+	.rd-menu-theme { display: none; }
+	@media (max-width: 49.99rem) {
+		.rd-menu { order: 3; }
+		.rd-menu-panel { left: auto; right: 0; }
+		.rd-menu-theme {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			margin-top: 0.8rem;
+			padding-top: 0.5rem;
+			border-top: 1px solid var(--sl-color-hairline);
+			font-size: 0.88rem;
+			color: var(--sl-color-gray-2);
+		}
 	}
 </style>

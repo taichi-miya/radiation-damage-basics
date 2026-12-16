@@ -15,19 +15,25 @@ export default defineConfig({
 			editLink: { baseUrl: 'https://github.com/taichi-miya/radiation-damage-basics/edit/main/' },
 			defaultLocale: 'root',
 			locales: { root: { label: '日本語', lang: 'ja' } },
-			components: { Footer: './src/components/Footer.astro', Header: './src/components/Header.astro' },
+			components: {
+				Footer: './src/components/Footer.astro',
+				Header: './src/components/Header.astro',
+				SiteTitle: './src/components/SiteTitle.astro',
+				ThemeSelect: './src/components/ThemeSelect.astro',
+			},
 			customCss: ['katex/dist/katex.min.css', '@fontsource/noto-sans-jp/400.css', '@fontsource/noto-sans-jp/700.css', './src/styles/custom.css'],
+			// 目次は、今いるページの部だけを開いておく（collapsed: true でも現在の部は Starlight が開く）。はじめには1ページなので開いたまま
 			sidebar: [
 				{ label: 'はじめに', items: [{ autogenerate: { directory: 'intro' } }] },
-				{ label: '第Ⅰ部 照射損傷の基礎', items: [{ autogenerate: { directory: 'basics' } }] },
-				{ label: '第Ⅱ部 SRIM/TRIM 日本語マニュアル', items: [{ autogenerate: { directory: 'srim' } }] },
-				{ label: '第Ⅲ部 セラミックスの照射効果', items: [
+				{ label: '第Ⅰ部 照射損傷の基礎', collapsed: true, items: [{ autogenerate: { directory: 'basics' } }] },
+				{ label: '第Ⅱ部 SRIM/TRIM 日本語マニュアル', collapsed: true, items: [{ autogenerate: { directory: 'srim' } }] },
+				{ label: '第Ⅲ部 セラミックスの照射効果', collapsed: true, items: [
 					{ slug: 'ceramics/01-ceramics-specific' },
 					{ label: '現象別', items: [{ autogenerate: { directory: 'ceramics/phenomena' } }] },
 					{ label: '材料別', items: [{ autogenerate: { directory: 'ceramics/materials' } }] },
 					{ label: '用途', items: [{ autogenerate: { directory: 'ceramics/applications' } }] },
 				] },
-				{ label: '付録', items: [{ autogenerate: { directory: 'appendix' } }] },
+				{ label: '付録', collapsed: true, items: [{ autogenerate: { directory: 'appendix' } }] },
 			],
 		}),
 	],
