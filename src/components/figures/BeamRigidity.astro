@@ -1,0 +1,50 @@
+---
+// 磁気剛性 Bρ = p/q の計算機。イオン、価数、運動エネルギーから運動量と Bρ を求め、半径 ρ の電磁石で曲げるのに要る磁場 B を出す（相対論の式を使う）。
+import Figure from './Figure.astro';
+const ions = [
+	['H', 1.008], ['He', 4.003], ['C', 12.0], ['O', 16.0], ['Si', 28.09], ['Ar', 39.95], ['Fe', 55.85], ['Ni', 58.69], ['Kr', 83.80], ['Xe', 131.3], ['Au', 197.0],
+];
+---
+<Figure caption="磁気剛性 Bρ の計算。イオンの種類、価数、運動エネルギーを選ぶと、運動量 p と磁気剛性 Bρ = p/q を計算し、曲げの半径 ρ の電磁石でビームを曲げるのに要る磁場 B を示す。同じエネルギーでも、重いイオンほど、価数が小さいほど、強い磁場が要る。原子の質量は原子量で近似し、電子の質量は無視した。" source="磁気剛性の定義は Holzer 2013 による。数値は相対論の式で計算した。" wide>
+	<div class="rd-brg">
+		<div class="row">
+			<label>イオン <select data-k="ion">{ions.map(([n, m]) => <option value={String(m)} selected={n === 'Fe'}>{n}</option>)}</select></label>
+			<label>価数 <input type="number" data-k="q" min="1" max="40" step="1" value="2" /></label>
+			<label>運動エネルギー <input type="number" data-k="e" min="0.01" max="1000" step="0.1" value="6.4" /> MeV</label>
+			<label>曲げの半径 <input type="number" data-k="r" min="0.1" max="5" step="0.05" value="1" /> m</label>
+		</div>
+		<table class="out">
+			<tr><th>運動量 p</th><td><b data-o="p">–</b> MeV/c</td></tr>
+			<tr><th>磁気剛性 Bρ</th><td><b data-o="br">–</b> T·m</td></tr>
+			<tr><th>要る磁場 B</th><td><b data-o="b">–</b> T</td></tr>
+		</table>
+	</div>
+</Figure>
+
+<script>
+	for (const root of document.querySelectorAll<HTMLElement>('.rd-brg')) {
+		const g = (k: string) => root.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-k="${k}"]`)!;
+		const run = () => {
+			const A = Number(g('ion').value), q = Math.max(1, Number(g('q').value)), T = Math.max(0, Number(g('e').value)), r = Math.max(0.01, Number(g('r').value));
+			const mc2 = A * 931.494;
+			const pc = Math.sqrt(T * T + 2 * T * mc2);
+			const br = pc / (299.792458 * q);
+			root.querySelector('[data-o="p"]')!.textContent = pc.toFixed(1);
+			root.querySelector('[data-o="br"]')!.textContent = br.toFixed(3);
+			root.querySelector('[data-o="b"]')!.textContent = (br / r).toFixed(3);
+		};
+		root.querySelectorAll('input, select').forEach((el) => el.addEventListener('input', run));
+		run();
+	}
+</script>
+
+<style>
+	.rd-brg { width: 100%; max-width: 44rem; font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); }
+	.row { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; }
+	.row label { display: flex; align-items: center; gap: 0.4rem; }
+	.row input, .row select { width: 5.5rem; padding: 0.1rem 0.3rem; background: transparent; color: var(--sl-color-white); border: 1px solid var(--sl-color-gray-5); border-radius: 0.25rem; }
+	.out { margin-top: 0.8rem; border-collapse: collapse; }
+	.out th { text-align: left; font-weight: normal; padding: 0.2rem 1rem 0.2rem 0; color: var(--sl-color-gray-3); border: none; }
+	.out td { padding: 0.2rem 0; border: none; }
+	.out b { color: var(--sl-color-white); font-variant-numeric: tabular-nums; }
+</style>
