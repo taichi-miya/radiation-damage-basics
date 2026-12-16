@@ -1,0 +1,113 @@
+---
+// 1 回の衝突で原子が受け取れる最大のエネルギー T_max を計算し、E_d と比べる。
+// 中性子・イオンは γE（非相対論）、電子は相対論の式 T_max = 2E(E+2mc²)/(Mc²)（Was 2007, Eq. 1.122）。
+// E_d は Was 2007 Table 2.2 の実効値（金属）と、Barry ら 1991 の SiC 中の C。
+import Figure from './Figure.astro';
+---
+<Figure caption="1 回の衝突で原子が受け取れる最大のエネルギー T<sub>max</sub> の計算。粒子・エネルギー・原子を選ぶと、T<sub>max</sub> と、はじき出しエネルギー E<sub>d</sub> の何倍かが出る。E<sub>d</sub> は書き換えられる。下の棒は T<sub>max</sub>、点線は E<sub>d</sub> の位置（対数の目盛で 0.1 eV〜1 MeV）。" source="式は Was 2007, Eq. 1.14 と Eq. 1.122。E<sub>d</sub> の初期値は Was 2007, Table 2.2（金属の実効値）と Barry ら 1991（SiC 中の C）。">
+	<div class="rd-etc">
+		<div class="row">
+			<label><span>粒子</span>
+				<select data-k="proj">
+					<option value="n">中性子</option>
+					<option value="p">陽子（H⁺）</option>
+					<option value="He">He イオン</option>
+					<option value="Si">Si イオン</option>
+					<option value="Fe">Fe イオン</option>
+					<option value="Xe">Xe イオン</option>
+					<option value="e">電子</option>
+				</select>
+			</label>
+			<label><span>エネルギー</span>
+				<span class="pair"><input data-k="E" type="number" min="0" step="any" value="1" /><select data-k="unit"><option>eV</option><option>keV</option><option selected>MeV</option></select></span>
+			</label>
+			<label><span>原子</span>
+				<select data-k="tgt">
+					<option value="C">C（SiC 中）</option>
+					<option value="Al">Al</option>
+					<option value="Ti">Ti</option>
+					<option value="Fe" selected>Fe</option>
+					<option value="Ni">Ni</option>
+					<option value="Cu">Cu</option>
+					<option value="Zr">Zr</option>
+					<option value="W">W</option>
+				</select>
+			</label>
+			<label><span>E<sub>d</sub> [eV]</span><input data-k="Ed" type="number" min="1" step="any" value="40" /></label>
+		</div>
+		<div class="out" aria-live="polite">
+			<div><span class="k">エネルギー移行の係数 γ</span><span class="v" data-o="g">–</span></div>
+			<div><span class="k">最大の T<sub>max</sub></span><span class="v strong" data-o="t">–</span></div>
+			<div><span class="k">T<sub>max</sub> ÷ E<sub>d</sub></span><span class="v" data-o="r">–</span></div>
+		</div>
+		<svg class="bar" viewBox="0 0 600 54" preserveAspectRatio="none" aria-hidden="true">
+			<line x1="0" y1="40" x2="600" y2="40" class="axis" />
+			<rect data-o="barT" x="0" y="14" width="0" height="20" class="bt" />
+			<line data-o="barEd" x1="0" x2="0" y1="6" y2="44" class="ed" />
+		</svg>
+		<p class="msg" data-o="msg"></p>
+	</div>
+</Figure>
+
+<script>
+	const MASS: Record<string, number> = { n: 1.00866, p: 1.00728, He: 4.0026, Si: 28.086, Fe: 55.845, Xe: 131.29, e: 0.00054858, C: 12.011, Al: 26.982, Ti: 47.867, Ni: 58.693, Cu: 63.546, Zr: 91.224, W: 183.84 };
+	const ED: Record<string, number> = { C: 21.8, Al: 25, Ti: 30, Fe: 40, Ni: 40, Cu: 30, Zr: 40, W: 90 };
+	const UNIT: Record<string, number> = { eV: 1, keV: 1e3, MeV: 1e6 };
+	const MEC2 = 0.51099895e6, UC2 = 931.494e6; // eV
+	const fmt = (ev: number) => (ev >= 1e6 ? `${(ev / 1e6).toPrecision(3)} MeV` : ev >= 1e3 ? `${(ev / 1e3).toPrecision(3)} keV` : `${ev.toPrecision(3)} eV`);
+	for (const root of document.querySelectorAll<HTMLElement>('.rd-etc')) {
+		const q = (k: string) => root.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-k="${k}"]`)!;
+		const o = (k: string) => root.querySelector<HTMLElement & SVGElement>(`[data-o="${k}"]`)!;
+		const run = () => {
+			const proj = q('proj').value, tgt = q('tgt').value;
+			const E = Number(q('E').value) * UNIT[q('unit').value];
+			const Ed = Number(q('Ed').value);
+			const m = MASS[proj], M = MASS[tgt];
+			let t: number, g: number | null = null;
+			if (proj === 'e') t = (2 * E * (E + 2 * MEC2)) / (M * UC2);
+			else { g = (4 * m * M) / (m + M) ** 2; t = g * E; }
+			o('g').textContent = g === null ? '（電子は相対論の式）' : g.toFixed(3);
+			o('t').textContent = Number.isFinite(t) && t > 0 ? fmt(t) : '–';
+			const r = t / Ed;
+			o('r').textContent = Number.isFinite(r) ? (r >= 100 ? r.toExponential(1) : r.toFixed(2)) : '–';
+			// 棒：対数目盛（0.1 eV〜1 MeV）
+			const lx = (v: number) => Math.max(0, Math.min(600, ((Math.log10(v) + 1) / 7) * 600));
+			o('barT').setAttribute('width', String(lx(t)));
+			o('barEd').setAttribute('x1', String(lx(Ed)));
+			o('barEd').setAttribute('x2', String(lx(Ed)));
+			o('msg').textContent = !(t > 0) ? '' : r >= 1
+				? `はじき出せる（正面衝突なら、はじき出しエネルギーの ${r >= 100 ? '100 倍以上' : r.toFixed(1) + ' 倍'}を渡せる）。`
+				: `はじき出せない（正面衝突でも、はじき出しエネルギーに届かない）。`;
+		};
+		q('tgt').addEventListener('change', () => { q('Ed').value = String(ED[q('tgt').value]); run(); });
+		q('proj').addEventListener('change', () => {
+			if (q('proj').value === 'e') { q('E').value = '200'; q('unit').value = 'keV'; }
+			run();
+		});
+		root.addEventListener('input', run);
+		run();
+	}
+</script>
+
+<style>
+	.rd-etc { width: 100%; max-width: 40rem; font-size: var(--sl-text-sm); }
+	.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.75rem 1rem; }
+	label { display: flex; flex-direction: column; gap: 0.25rem; color: var(--sl-color-gray-2); }
+	.pair { display: flex; gap: 0.25rem; }
+	.pair input { min-width: 0; flex: 1; }
+	input, select {
+		font: inherit; color: var(--sl-color-white); background: var(--sl-color-bg);
+		border: 1px solid var(--sl-color-gray-5); border-radius: 0.25rem; padding: 0.3rem 0.4rem;
+	}
+	input:focus-visible, select:focus-visible { outline: 2px solid var(--sl-color-text-accent); outline-offset: 1px; }
+	.out { margin-top: 1rem; display: grid; gap: 0.3rem; }
+	.out div { display: flex; justify-content: space-between; border-bottom: 1px dotted var(--sl-color-gray-5); padding-bottom: 0.2rem; }
+	.k { color: var(--sl-color-gray-2); }
+	.v { font-variant-numeric: tabular-nums; color: var(--sl-color-white); }
+	.v.strong { color: var(--sl-color-text-accent); font-weight: 700; }
+	.bar { width: 100%; height: 54px; margin-top: 0.75rem; }
+	.axis { stroke: var(--sl-color-gray-4); stroke-width: 1; }
+	.bt { fill: color-mix(in srgb, var(--sl-color-text-accent) 35%, transparent); }
+	.ed { stroke: var(--sl-color-white); stroke-width: 2; stroke-dasharray: 4 3; }
+	.msg { margin: 0.25rem 0 0; color: var(--sl-color-gray-2); }
+</style>

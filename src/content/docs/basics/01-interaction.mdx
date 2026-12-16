@@ -11,6 +11,10 @@ sidebar:
   order: 1
 ---
 
+import DamageTimeline from '../../../components/figures/DamageTimeline.astro';
+import CollisionDiagram from '../../../components/figures/CollisionDiagram.astro';
+import EnergyTransferCalc from '../../../components/figures/EnergyTransferCalc.astro';
+
 <div class="rd-summary">
 
 <p class="rd-summary-title">このページの要点</p>
@@ -47,9 +51,13 @@ sidebar:
 
 Was は上の表の 3 行目まで（約 $10^{-11}$ 秒まで）を「照射損傷のできごと（radiation damage event）」、それ以降に欠陥が動いて起こる変化を「照射損傷の効果」と分けています（Was 2007, Ch. 1）。このページと次の 2 ページ（阻止能、はじき出しとカスケード）は前者を、「点欠陥・拡散・反応速度論」から後は後者を扱います。ただし、SRIM の TRIM が計算するのは、このうち表の 2 行目までの、原子どうしの衝突の連なりだけです。3 行目の再結合や集合も、その後の欠陥の動きも計算しません（「SRIM の中身」のページを参照）。
 
+<DamageTimeline />
+
 ## 1 回の衝突で渡せるエネルギー
 
 質量 $m$ の粒子がエネルギー $E$ で、止まっている質量 $M$ の原子に弾性衝突するとします。粒子の速さが光の速さより十分小さいとき、重心系での散乱角を $\varphi$ とすると、原子が受け取るエネルギー $T$ は次の式で表されます（Was 2007, Eq. 1.13–1.14）。
+
+<CollisionDiagram />
 
 $$
 T = \frac{\gamma}{2} E \,(1-\cos\varphi), \qquad \gamma = \frac{4mM}{(m+M)^2}
@@ -66,6 +74,10 @@ $T$ はかすめるだけの衝突（$\varphi = 0$）で 0、正面衝突（重�
 | 100 keV の Xe イオン → Fe | 0.83 | 83 keV |
 
 （質量数を使って式から計算した。値は Was 2007, Ex. 1.1 と §1.1.1 と同じ）
+
+下の計算で、粒子・エネルギー・原子を変えて、原子をはじき出せるかを確かめられます。電子を選ぶと、後で説明する相対論の式で計算します。
+
+<EnergyTransferCalc />
 
 軽い元素ほど中性子から大きなエネルギーを受け取ります。C や O のような軽い元素を含むセラミックスでは、同じ中性子でも、重い元素より軽い元素のほうが大きなエネルギーで動き出します。
 

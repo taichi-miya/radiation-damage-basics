@@ -1,0 +1,125 @@
+---
+// 核的阻止能（ZBL）と電子的阻止能（Lindhard–Scharff）をエネルギーの関数として描く。両対数。
+// 式は Was 2007, Eq. 1.149–1.151（ZBL）と Eq. 1.170–1.171（LS）。LS は遅いイオンの近似で、
+// Was は同種原子で 0 < E [keV] < 37 Z^{7/3} を適用範囲としている（§1.3.2）。その先は点線にする。
+import Figure from './Figure.astro';
+---
+<Figure caption="核的阻止能 S<sub>n</sub>（ZBL）と電子的阻止能 S<sub>e</sub>（Lindhard–Scharff）のエネルギー依存性。イオンと標的を選ぶと曲線が変わり、2 本が交わるエネルギーに印が付く。S<sub>e</sub> の点線の部分は、遅いイオンの近似が使える範囲の外（実際の S<sub>e</sub> は高いエネルギーで頭打ちになり、やがて下がる）。正確な値は SRIM で計算する。" source="Was 2007, Eq. 1.149–1.151 と Eq. 1.170–1.171 から計算。近似の範囲は Was 2007, §1.3.2 の同種原子の目安（E &lt; 37 Z<sup>7/3</sup> keV）を、イオンの原子番号で当てはめたもの。" wide>
+	<div class="rd-stop">
+		<div class="row">
+			<label>イオン
+				<select data-k="ion">
+					<option value="2,4.003">He</option>
+					<option value="14,28.086" selected>Si</option>
+					<option value="26,55.845">Fe</option>
+					<option value="54,131.29">Xe</option>
+					<option value="79,196.97">Au</option>
+				</select>
+			</label>
+			<label>標的
+				<select data-k="tgt">
+					<option value="6,12.011">C</option>
+					<option value="14,28.086" selected>Si</option>
+					<option value="26,55.845">Fe</option>
+					<option value="74,183.84">W</option>
+				</select>
+			</label>
+			<p class="cross" data-o="cross" aria-live="polite"></p>
+		</div>
+		<svg viewBox="0 0 640 340" class="plot" role="img" aria-label="核的阻止能と電子的阻止能のグラフ">
+			<g data-o="grid"></g>
+			<path data-o="sn" class="sn" />
+			<path data-o="se" class="se" />
+			<path data-o="se2" class="se dash" />
+			<circle data-o="pt" r="5" class="pt" />
+			<text x="330" y="332" class="ax">イオンのエネルギー [keV]</text>
+			<text x="14" y="170" class="ax" transform="rotate(-90 14 170)">阻止能 [eV/(10¹⁵ 原子/cm²)]</text>
+			<g class="legend">
+				<line x1="470" y1="22" x2="500" y2="22" class="sn" /><text x="506" y="26">S<tspan font-size="10" dy="3">n</tspan><tspan dy="-3">（核的）</tspan></text>
+				<line x1="470" y1="42" x2="500" y2="42" class="se" /><text x="506" y="46">S<tspan font-size="10" dy="3">e</tspan><tspan dy="-3">（電子的）</tspan></text>
+			</g>
+		</svg>
+	</div>
+</Figure>
+
+<script>
+	const L = 70, R = 620, T = 10, B = 300;
+	const E0 = -1, E1 = 5; // log10 keV: 0.1 keV 〜 100 MeV
+	const S0 = -1, S1 = 4; // log10 S
+	const X = (e: number) => L + ((Math.log10(e) - E0) / (E1 - E0)) * (R - L);
+	const Y = (s: number) => B - ((Math.log10(Math.max(s, 1e-9)) - S0) / (S1 - S0)) * (B - T);
+	const eps = (z1: number, z2: number, m1: number, m2: number, e: number) => (32.53 * m2 * e) / (z1 * z2 * (m1 + m2) * (z1 ** 0.23 + z2 ** 0.23));
+	const sn = (z1: number, z2: number, m1: number, m2: number, e: number) => {
+		const x = eps(z1, z2, m1, m2, e);
+		const red = (0.5 * Math.log(1 + 1.1383 * x)) / (x + 0.01321 * x ** 0.21226 + 0.19593 * x ** 0.5);
+		return (8.462 * z1 * z2 * m1 * red) / ((m1 + m2) * (z1 ** 0.23 + z2 ** 0.23)); // 1e-15 eV cm2
+	};
+	const se = (z1: number, z2: number, m1: number, e: number) => ((3.83 * z1 ** (7 / 6) * z2) / (m1 ** 0.5 * (z1 ** (2 / 3) + z2 ** (2 / 3)) ** 1.5)) * e ** 0.5;
+	const sig2 = (v: number) => String(Number(v.toPrecision(2)));
+	const fmtE = (e: number) => (e >= 1000 ? `${sig2(e / 1000)} MeV` : `${sig2(e)} keV`);
+	for (const root of document.querySelectorAll<HTMLElement>('.rd-stop')) {
+		const q = (k: string) => root.querySelector<HTMLSelectElement>(`[data-k="${k}"]`)!;
+		const o = (k: string) => root.querySelector<SVGElement & HTMLElement>(`[data-o="${k}"]`)!;
+		const grid = o('grid');
+		let g = '';
+		for (let p = E0; p <= E1; p++) g += `<line x1="${X(10 ** p)}" x2="${X(10 ** p)}" y1="${T}" y2="${B}" class="gl"/><text x="${X(10 ** p)}" y="${B + 18}" class="tk">10<tspan dy="-5" font-size="9">${p}</tspan></text>`;
+		for (let p = S0; p <= S1; p++) g += `<line x1="${L}" x2="${R}" y1="${Y(10 ** p)}" y2="${Y(10 ** p)}" class="gl"/><text x="${L - 6}" y="${Y(10 ** p) + 4}" class="tk end">10<tspan dy="-5" font-size="9">${p}</tspan></text>`;
+		grid.innerHTML = g;
+		const run = () => {
+			const [z1, m1] = q('ion').value.split(',').map(Number);
+			const [z2, m2] = q('tgt').value.split(',').map(Number);
+			const lim = 37 * z1 ** (7 / 3);
+			const N = 240;
+			let dn = '', d1 = '', d2 = '', cross: number | null = null, prev = 0, last = '';
+			for (let i = 0; i <= N; i++) {
+				const e = 10 ** (E0 + ((E1 - E0) * i) / N);
+				const a = sn(z1, z2, m1, m2, e), b = se(z1, z2, m1, e);
+				dn += `${i ? 'L' : 'M'}${X(e).toFixed(1)},${Y(a).toFixed(1)}`;
+				const p = `${X(e).toFixed(1)},${Y(b).toFixed(1)}`;
+				if (e <= lim) { d1 += `${d1 ? 'L' : 'M'}${p}`; last = p; }
+				else d2 += `${d2 ? 'L' : last ? `M${last}L` : 'M'}${p}`;
+				const diff = b - a;
+				if (i && cross === null && prev < 0 && diff >= 0) {
+					let lo = Math.log10(e) - (E1 - E0) / N, hi = Math.log10(e);
+					for (let k = 0; k < 40; k++) { const mid = (lo + hi) / 2, em = 10 ** mid; if (se(z1, z2, m1, em) - sn(z1, z2, m1, m2, em) < 0) lo = mid; else hi = mid; }
+					cross = 10 ** hi;
+				}
+				prev = diff;
+			}
+			o('sn').setAttribute('d', dn);
+			o('se').setAttribute('d', d1);
+			o('se2').setAttribute('d', d2);
+			const pt = o('pt');
+			if (cross) {
+				pt.setAttribute('cx', String(X(cross)));
+				pt.setAttribute('cy', String(Y(sn(z1, z2, m1, m2, cross))));
+				pt.style.display = '';
+				o('cross').textContent = `S_n = S_e となるのは約 ${fmtE(cross)}${cross > lim ? '（近似の範囲の外なので目安）' : ''}`;
+			} else {
+				pt.style.display = 'none';
+				o('cross').textContent = '';
+			}
+		};
+		root.addEventListener('input', run);
+		run();
+	}
+</script>
+
+<style>
+	.rd-stop { width: 100%; max-width: 44rem; font-size: var(--sl-text-sm); }
+	.row { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: end; }
+	label { display: flex; flex-direction: column; gap: 0.25rem; color: var(--sl-color-gray-2); }
+	select { font: inherit; color: var(--sl-color-white); background: var(--sl-color-bg); border: 1px solid var(--sl-color-gray-5); border-radius: 0.25rem; padding: 0.3rem 0.4rem; }
+	select:focus-visible { outline: 2px solid var(--sl-color-text-accent); outline-offset: 1px; }
+	.cross { margin: 0; color: var(--sl-color-text-accent); }
+	.plot { width: 100%; height: auto; margin-top: 0.75rem; font-family: inherit; }
+	.plot :global(.gl) { stroke: var(--sl-color-gray-6); stroke-width: 1; }
+	.plot :global(.tk) { fill: var(--sl-color-gray-3); font-size: 12px; text-anchor: middle; }
+	.plot :global(.tk.end) { text-anchor: end; }
+	.ax { fill: var(--sl-color-gray-2); font-size: 13px; text-anchor: middle; }
+	.sn { fill: none; stroke: var(--sl-color-white); stroke-width: 2.5; }
+	.se { fill: none; stroke: var(--sl-color-text-accent); stroke-width: 2.5; }
+	.se.dash { stroke-dasharray: 5 4; stroke-width: 2; }
+	.pt { fill: var(--sl-color-bg); stroke: var(--sl-color-text-accent); stroke-width: 2.5; }
+	.legend text { fill: var(--sl-color-gray-2); font-size: 13px; }
+</style>

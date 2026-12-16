@@ -10,6 +10,8 @@ sidebar:
   order: 2
 ---
 
+import StoppingCurve from '../../../components/figures/StoppingCurve.astro';
+
 <div class="rd-summary">
 
 <p class="rd-summary-title">このページの要点</p>
@@ -86,12 +88,16 @@ Was が使う遅いイオンの式の導き方は、金属の伝導電子を自�
 
 | イオン → 標的 | $S_n = S_e$ となるエネルギー（目安） |
 |---|---|
-| He → Si | 約 1.4 keV |
+| He → Si | 約 1.3 keV |
 | Si → Si | 約 100 keV |
 | Fe → Fe | 約 400 keV |
 | Au → Si | 約 5 MeV |
 
 （Was 2007, Eq. 1.149–1.151 と Eq. 1.170–1.171 から計算。Lindhard–Scharff の式は遅いイオンの近似なので、Au のようにエネルギーが MeV になる値は目安）
+
+下のグラフで、イオンと標的を変えて、2 つの阻止能の大きさの関係を確かめられます。
+
+<StoppingCurve />
 
 軽いイオンでは、エネルギーのほとんどが電子的阻止に使われ、核的阻止に使われるのは止まる直前のわずかな分だけです。重いイオンでは MeV のエネルギーでも核的阻止の割合が大きくなります。
 

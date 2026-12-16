@@ -1,0 +1,31 @@
+---
+// 図の共通の枠。番号は付けず、キャプションと出典を下に置く。
+interface Props { caption: string; source?: string; wide?: boolean }
+const { caption, source, wide = false } = Astro.props;
+---
+<figure class:list={['rd-fig', 'not-content', { wide }]}>
+	<div class="rd-fig-body"><slot /></div>
+	<figcaption>
+		<span set:html={caption} />
+		{source && <span class="rd-fig-src" set:html={source} />}
+	</figcaption>
+</figure>
+
+<style>
+	.rd-fig {
+		margin: 2rem 0;
+		padding: 1rem 0 0.75rem;
+		border-top: 1px solid var(--sl-color-hairline);
+		border-bottom: 1px solid var(--sl-color-hairline);
+	}
+	.rd-fig-body { display: flex; justify-content: center; overflow-x: auto; }
+	.rd-fig-body :global(svg) { max-width: 100%; height: auto; }
+	.rd-fig:not(.wide) .rd-fig-body :global(svg) { max-width: 40rem; }
+	figcaption {
+		margin-top: 0.75rem;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-2);
+		line-height: 1.6;
+	}
+	.rd-fig-src { display: block; margin-top: 0.2rem; color: var(--sl-color-gray-3); font-size: var(--sl-text-xs); }
+</style>
