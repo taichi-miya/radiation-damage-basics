@@ -1,18 +1,12 @@
 ---
 // 全ページの下に著者の欄を出す（Starlight の Footer を包む）。文章は 02_推敲/author.final.md を yomiyasu で検査したもの。
 import Default from '@astrojs/starlight/components/Footer.astro';
-import { Image } from 'astro:assets';
-import photo from '../assets/author-mit-beamline.jpg';
 const isSplash = Astro.locals.starlightRoute?.entry?.data?.template === 'splash';
 ---
 
 {!isSplash && <Default><slot /></Default>}
 
 <aside class="rd-author" aria-labelledby="rd-author-name">
-	<figure class="rd-author-photo">
-		<Image src={photo} alt="MIT のイオン照射ビームラインと TGS 装置の前に立つ著者" widths={[480, 960]} sizes="(min-width: 50rem) 18rem, 100vw" />
-		<figcaption>MIT のイオン照射ビームラインと TGS 装置の前で（2026年）</figcaption>
-	</figure>
 	<p class="rd-author-kicker">著者</p>
 	<p class="rd-author-name" id="rd-author-name">宮岸 太一<span>Taichi Miyagishi</span></p>
 	<ul class="rd-author-aff">
@@ -43,14 +37,6 @@ const isSplash = Astro.locals.starlightRoute?.entry?.data?.template === 'splash'
 		color: var(--sl-color-gray-2);
 	}
 	.rd-author p { margin: 0.6rem 0 0; }
-	/* 写真：パソコン幅では右に置いて文章を回り込ませ、スマホ幅では上に全幅で */
-	.rd-author-photo { margin: 0 0 1rem; }
-	.rd-author-photo img { display: block; width: 100%; height: auto; border-radius: 0.3rem; }
-	.rd-author-photo figcaption { margin-top: 0.3rem; font-size: 0.75rem; line-height: 1.5; color: var(--sl-color-gray-3); }
-	@media (min-width: 50rem) {
-		.rd-author-photo { float: right; width: 18rem; margin: 0.2rem 0 1rem 1.5rem; }
-		.rd-author::after { content: ''; display: block; clear: both; }
-	}
 	.rd-author-kicker {
 		margin: 0 !important;
 		font-size: 0.8rem;
