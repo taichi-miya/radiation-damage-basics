@@ -1,0 +1,117 @@
+---
+// 温度シフトの計算：Was 2007, Eq. 8.158（シンクに吸収される欠陥の数をそろえる）と Eq. 8.162（スエリングの速さをそろえる、E_m^v → E_m^v + 2E_f^v）。
+// 初期値は Was 2007 §11.3 の例（BWR 炉心のステンレス鋼、288 °C、4.5e-8 dpa/s）と E_m^v = 1.3 eV, E_f^v = 1.9 eV。
+import Figure from './Figure.astro';
+---
+<Figure caption="温度シフトの計算。基準の照射（たとえば原子炉の中性子）の温度と照射の速さ、模擬する照射の速さを入れると、そろえる量ごとに模擬の照射の温度が出る。グラフは、照射の速さの比を変えたときの温度。点は今の入力の値。" source="Was 2007, Eq. 8.158 と Eq. 8.162 から計算。初期値は Was 2007, §11.3 の例（沸騰水型炉の炉心のステンレス鋼）と、E<sub>m</sub><sup>v</sup> = 1.3 eV、E<sub>f</sub><sup>v</sup> = 1.9 eV。" wide>
+	<div class="rd-ts">
+		<div class="row">
+			<label><span>基準の温度 [°C]</span><input data-k="t1" type="number" step="any" value="288" /></label>
+			<label><span>基準の照射の速さ [dpa/s]</span><input data-k="k1" type="text" inputmode="decimal" value="4.5e-8" /></label>
+			<label><span>模擬する照射の速さ [dpa/s]</span><input data-k="k2" type="text" inputmode="decimal" value="1e-3" /></label>
+			<label><span>E<sub>m</sub><sup>v</sup> [eV]</span><input data-k="em" type="number" step="0.05" value="1.3" /></label>
+			<label><span>E<sub>f</sub><sup>v</sup> [eV]</span><input data-k="ef" type="number" step="0.05" value="1.9" /></label>
+		</div>
+		<div class="presets">
+			例：<button type="button" data-p="7e-6">陽子（7×10⁻⁶ dpa/s）</button><button type="button" data-p="1e-3">Ni イオン（10⁻³ dpa/s）</button>
+		</div>
+		<div class="out" aria-live="polite">
+			<div><span class="k">シンクに吸収される欠陥の数をそろえる（Eq. 8.158）</span><span class="v strong" data-o="a">–</span></div>
+			<div><span class="k">スエリングの速さをそろえる（Eq. 8.162）</span><span class="v" data-o="b">–</span></div>
+		</div>
+		<svg viewBox="0 0 640 300" class="plot" role="img" aria-label="照射の速さの比と温度のグラフ">
+			<g data-o="grid"></g>
+			<path data-o="la" class="la" />
+			<path data-o="lb" class="lb" />
+			<circle data-o="pa" r="5" class="pa" />
+			<circle data-o="pb" r="5" class="pb" />
+			<text x="345" y="294" class="ax">照射の速さの比 K<tspan font-size="10" dy="3">0,2</tspan><tspan dy="-3"> / K</tspan><tspan font-size="10" dy="3">0,1</tspan></text>
+			<text x="16" y="140" class="ax" transform="rotate(-90 16 140)">模擬の照射の温度 [°C]</text>
+		</svg>
+	</div>
+</Figure>
+
+<script>
+	const KB = 8.617e-5;
+	const L = 70, R = 620, T = 10, B = 260;
+	const X0 = 0, X1 = 8;
+	const shift = (t1c: number, r: number, e: number) => {
+		const t1 = t1c + 273.15;
+		const a = ((KB * t1) / e) * Math.log(r);
+		if (a >= 1) return NaN;
+		return t1c + ((KB * t1 * t1) / e) * Math.log(r) / (1 - a);
+	};
+	for (const root of document.querySelectorAll<HTMLElement>('.rd-ts')) {
+		const q = (k: string) => root.querySelector<HTMLInputElement>(`[data-k="${k}"]`)!;
+		const o = (k: string) => root.querySelector<HTMLElement & SVGElement>(`[data-o="${k}"]`)!;
+		const run = () => {
+			const t1 = Number(q('t1').value), k1 = Number(q('k1').value), k2 = Number(q('k2').value);
+			const em = Number(q('em').value), ef = Number(q('ef').value);
+			const r = k2 / k1;
+			const a = shift(t1, r, em), b = shift(t1, r, em + 2 * ef);
+			const f = (v: number) => (Number.isFinite(v) ? `約 ${Math.round(v)} °C（+${Math.round(v - t1)} °C）` : '式が使えない範囲');
+			o('a').textContent = r > 0 ? f(a) : '–';
+			o('b').textContent = r > 0 ? f(b) : '–';
+			// グラフ：縦軸は基準の温度から、Eq. 8.158 の比 10^8 の値までを目安に
+			const top = Math.max(t1 + 50, Math.min(shift(t1, 1e8, em) || t1 + 600, t1 + 800));
+			const Y0 = Math.floor(t1 / 100) * 100, Y1 = Math.ceil(top / 100) * 100;
+			const X = (p: number) => L + ((p - X0) / (X1 - X0)) * (R - L);
+			const Y = (v: number) => B - ((v - Y0) / (Y1 - Y0)) * (B - T);
+			let g = '';
+			for (let p = X0; p <= X1; p += 2) g += `<line x1="${X(p)}" x2="${X(p)}" y1="${T}" y2="${B}" class="gl"/><text x="${X(p)}" y="${B + 18}" class="tk">10<tspan dy="-5" font-size="9">${p}</tspan></text>`;
+			const step = Y1 - Y0 > 500 ? 200 : 100;
+			for (let v = Y0; v <= Y1; v += step) g += `<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" class="gl"/><text x="${L - 6}" y="${Y(v) + 4}" class="tk end">${v}</text>`;
+			g += `<text x="${R}" y="${T + 14}" class="lg a" text-anchor="end">— 欠陥の数をそろえる</text><text x="${R}" y="${T + 32}" class="lg b" text-anchor="end">— スエリングをそろえる</text>`;
+			o('grid').innerHTML = g;
+			const path = (e: number) => {
+				let d = '';
+				for (let i = 0; i <= 200; i++) {
+					const p = X0 + ((X1 - X0) * i) / 200, v = shift(t1, 10 ** p, e);
+					if (!Number.isFinite(v) || v > Y1) break;
+					d += `${d ? 'L' : 'M'}${X(p).toFixed(1)},${Y(v).toFixed(1)}`;
+				}
+				return d;
+			};
+			o('la').setAttribute('d', path(em));
+			o('lb').setAttribute('d', path(em + 2 * ef));
+			const lr = Math.log10(r);
+			for (const [k, v] of [['pa', a], ['pb', b]] as const) {
+				const c = o(k);
+				const ok = Number.isFinite(v) && lr >= X0 && lr <= X1 && v <= Y1;
+				c.style.display = ok ? '' : 'none';
+				if (ok) { c.setAttribute('cx', String(X(lr))); c.setAttribute('cy', String(Y(v))); }
+			}
+		};
+		root.querySelectorAll<HTMLButtonElement>('[data-p]').forEach((btn) => btn.addEventListener('click', () => { q('k2').value = btn.dataset.p!; run(); }));
+		root.addEventListener('input', run);
+		run();
+	}
+</script>
+
+<style>
+	.rd-ts { width: 100%; max-width: 44rem; font-size: var(--sl-text-sm); }
+	.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.75rem 1rem; }
+	label { display: flex; flex-direction: column; gap: 0.25rem; color: var(--sl-color-gray-2); }
+	input { font: inherit; color: var(--sl-color-white); background: var(--sl-color-bg); border: 1px solid var(--sl-color-gray-5); border-radius: 0.25rem; padding: 0.3rem 0.4rem; min-width: 0; }
+	input:focus-visible, button:focus-visible { outline: 2px solid var(--sl-color-text-accent); outline-offset: 1px; }
+	.presets { margin-top: 0.6rem; color: var(--sl-color-gray-2); display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+	button { font: inherit; font-size: var(--sl-text-xs); color: var(--sl-color-text-accent); background: none; border: 1px solid var(--sl-color-gray-5); border-radius: 1rem; padding: 0.15rem 0.6rem; cursor: pointer; }
+	button:hover { border-color: var(--sl-color-text-accent); }
+	.out { margin-top: 0.9rem; display: grid; gap: 0.3rem; }
+	.out div { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px dotted var(--sl-color-gray-5); padding-bottom: 0.2rem; }
+	.k { color: var(--sl-color-gray-2); }
+	.v { color: var(--sl-color-white); font-variant-numeric: tabular-nums; white-space: nowrap; }
+	.v.strong { color: var(--sl-color-text-accent); font-weight: 700; }
+	.plot { width: 100%; height: auto; margin-top: 0.75rem; font-family: inherit; }
+	.plot :global(.gl) { stroke: var(--sl-color-gray-6); stroke-width: 1; }
+	.plot :global(.tk) { fill: var(--sl-color-gray-3); font-size: 12px; text-anchor: middle; }
+	.plot :global(.tk.end) { text-anchor: end; }
+	.plot :global(.lg) { font-size: 12.5px; }
+	.plot :global(.lg.a) { fill: var(--sl-color-text-accent); }
+	.plot :global(.lg.b) { fill: var(--sl-color-white); }
+	.ax { fill: var(--sl-color-gray-2); font-size: 13px; text-anchor: middle; }
+	.la { fill: none; stroke: var(--sl-color-text-accent); stroke-width: 2.5; }
+	.lb { fill: none; stroke: var(--sl-color-white); stroke-width: 2.5; stroke-dasharray: 6 4; }
+	.pa { fill: var(--sl-color-bg); stroke: var(--sl-color-text-accent); stroke-width: 2.5; }
+	.pb { fill: var(--sl-color-bg); stroke: var(--sl-color-white); stroke-width: 2.5; }
+</style>

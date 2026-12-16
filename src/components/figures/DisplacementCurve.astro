@@ -1,0 +1,99 @@
+---
+// はじき出し数 ν(T_dam) の比較：Kinchin–Pease（E_c なし）、NRT、arc-dpa（Fe）。両対数。
+// 式は Was 2007, Eq. 2.19（K–P）、Nordlund ら 2018, Eq. 1（NRT）と arc-dpa の式・Fe の係数（Table 1）。
+import Figure from './Figure.astro';
+---
+<Figure caption="PKA の損傷エネルギー T<sub>dam</sub> と、はじき出し数 ν の関係。Kinchin–Pease（電子の励起の境目 E<sub>c</sub> を入れない形）、NRT、arc-dpa を比べる。下のつまみで T<sub>dam</sub> を動かすと、その値での 3 つの数と、NRT に対する arc-dpa の割合が出る。arc-dpa の係数は Fe（E<sub>d</sub> = 40 eV、b = −0.568、c = 0.286）。" source="Was 2007, Eq. 2.19、Nordlund ら 2018, Eq. 1 と Table 1 から計算。" wide>
+	<div class="rd-dc">
+		<label class="slider"><span>T<sub>dam</sub>：<b data-o="t">–</b></span>
+			<input type="range" min="1" max="6" step="0.01" value="4" data-k="t" aria-label="損傷エネルギー（対数）" />
+		</label>
+		<div class="out" aria-live="polite">
+			<span>Kinchin–Pease <b data-o="kp">–</b></span>
+			<span>NRT <b data-o="nrt">–</b></span>
+			<span class="acc">arc-dpa <b data-o="arc">–</b></span>
+			<span>arc ÷ NRT <b data-o="ratio">–</b></span>
+		</div>
+		<svg viewBox="0 0 640 330" class="plot" role="img" aria-label="はじき出し数のグラフ">
+			<g data-o="grid"></g>
+			<path data-o="kp-l" class="kp" />
+			<path data-o="nrt-l" class="nrt" />
+			<path data-o="arc-l" class="arc" />
+			<line data-o="cur" class="cur" />
+			<text x="345" y="322" class="ax">損傷エネルギー T<tspan font-size="10" dy="3">dam</tspan><tspan dy="-3"> [eV]</tspan></text>
+			<text x="16" y="160" class="ax" transform="rotate(-90 16 160)">はじき出し数 ν</text>
+			<g class="legend">
+				<line x1="90" y1="24" x2="120" y2="24" class="kp" /><text x="126" y="28">Kinchin–Pease</text>
+				<line x1="90" y1="44" x2="120" y2="44" class="nrt" /><text x="126" y="48">NRT</text>
+				<line x1="90" y1="64" x2="120" y2="64" class="arc" /><text x="126" y="68">arc-dpa（Fe）</text>
+			</g>
+		</svg>
+	</div>
+</Figure>
+
+<script>
+	const ED = 40, B = -0.568, C = 0.286;
+	const L = 70, R = 620, T = 10, BT = 290;
+	const X0 = 1, X1 = 6, Y0 = -1, Y1 = 4;
+	const X = (e: number) => L + ((Math.log10(e) - X0) / (X1 - X0)) * (R - L);
+	const Y = (v: number) => BT - ((Math.log10(Math.max(v, 10 ** (Y0 - 1))) - Y0) / (Y1 - Y0)) * (BT - T);
+	const kp = (t: number) => (t < ED ? 0 : t < 2 * ED ? 1 : t / (2 * ED));
+	const nrt = (t: number) => (t < ED ? 0 : t < (2 * ED) / 0.8 ? 1 : (0.8 * t) / (2 * ED));
+	const xi = (t: number) => ((1 - C) / ((2 * ED) / 0.8) ** B) * t ** B + C;
+	const arc = (t: number) => (t < (2 * ED) / 0.8 ? nrt(t) : nrt(t) * xi(t));
+	const fmt = (v: number) => (v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v.toFixed(2));
+	const fmtE = (e: number) => (e >= 1e6 ? `${(e / 1e6).toPrecision(2)} MeV` : e >= 1e3 ? `${Number((e / 1e3).toPrecision(2))} keV` : `${Number(e.toPrecision(2))} eV`);
+	for (const root of document.querySelectorAll<HTMLElement>('.rd-dc')) {
+		const o = (k: string) => root.querySelector<HTMLElement & SVGElement>(`[data-o="${k}"]`)!;
+		const inp = root.querySelector<HTMLInputElement>('[data-k="t"]')!;
+		let g = '';
+		for (let p = X0; p <= X1; p++) g += `<line x1="${X(10 ** p)}" x2="${X(10 ** p)}" y1="${T}" y2="${BT}" class="gl"/><text x="${X(10 ** p)}" y="${BT + 18}" class="tk">10<tspan dy="-5" font-size="9">${p}</tspan></text>`;
+		for (let p = Y0; p <= Y1; p++) g += `<line x1="${L}" x2="${R}" y1="${Y(10 ** p)}" y2="${Y(10 ** p)}" class="gl"/><text x="${L - 6}" y="${Y(10 ** p) + 4}" class="tk end">10<tspan dy="-5" font-size="9">${p}</tspan></text>`;
+		o('grid').innerHTML = g;
+		const path = (f: (t: number) => number) => {
+			let d = '';
+			for (let i = 0; i <= 400; i++) {
+				const e = 10 ** (X0 + ((X1 - X0) * i) / 400);
+				const v = f(e);
+				if (v <= 0) continue;
+				d += `${d ? 'L' : 'M'}${X(e).toFixed(1)},${Y(v).toFixed(1)}`;
+			}
+			return d;
+		};
+		o('kp-l').setAttribute('d', path(kp));
+		o('nrt-l').setAttribute('d', path(nrt));
+		o('arc-l').setAttribute('d', path(arc));
+		const run = () => {
+			const t = 10 ** Number(inp.value);
+			o('t').textContent = fmtE(t);
+			o('kp').textContent = fmt(kp(t));
+			o('nrt').textContent = fmt(nrt(t));
+			o('arc').textContent = fmt(arc(t));
+			o('ratio').textContent = nrt(t) > 0 ? `${Math.round((arc(t) / nrt(t)) * 100)}%` : '–';
+			const c = o('cur');
+			c.setAttribute('x1', String(X(t))); c.setAttribute('x2', String(X(t)));
+			c.setAttribute('y1', String(T)); c.setAttribute('y2', String(BT));
+		};
+		inp.addEventListener('input', run);
+		run();
+	}
+</script>
+
+<style>
+	.rd-dc { width: 100%; max-width: 44rem; font-size: var(--sl-text-sm); }
+	.slider { display: flex; flex-direction: column; gap: 0.3rem; color: var(--sl-color-gray-2); }
+	.slider input { width: 100%; accent-color: var(--sl-color-text-accent); }
+	.out { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin-top: 0.5rem; color: var(--sl-color-gray-2); }
+	.out b { color: var(--sl-color-white); font-variant-numeric: tabular-nums; }
+	.out .acc b { color: var(--sl-color-text-accent); }
+	.plot { width: 100%; height: auto; margin-top: 0.75rem; font-family: inherit; }
+	.plot :global(.gl) { stroke: var(--sl-color-gray-6); stroke-width: 1; }
+	.plot :global(.tk) { fill: var(--sl-color-gray-3); font-size: 12px; text-anchor: middle; }
+	.plot :global(.tk.end) { text-anchor: end; }
+	.ax { fill: var(--sl-color-gray-2); font-size: 13px; text-anchor: middle; }
+	.kp { fill: none; stroke: var(--sl-color-gray-3); stroke-width: 2; stroke-dasharray: 6 4; }
+	.nrt { fill: none; stroke: var(--sl-color-white); stroke-width: 2.5; }
+	.arc { fill: none; stroke: var(--sl-color-text-accent); stroke-width: 2.5; }
+	.cur { stroke: var(--sl-color-gray-3); stroke-width: 1; }
+	.legend text { fill: var(--sl-color-gray-2); font-size: 13px; }
+</style>

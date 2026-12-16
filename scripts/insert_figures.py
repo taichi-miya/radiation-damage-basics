@@ -17,6 +17,18 @@ PLAN = {
         ("CollisionDiagram", "質量 $m$ の粒子がエネルギー $E$ で", "<CollisionDiagram />"),
         ("EnergyTransferCalc", "（質量数を使って式から計算した。", "下の計算で、粒子・エネルギー・原子を変えて、原子をはじき出せるかを確かめられます。電子を選ぶと、後で説明する相対論の式で計算します。\n\n<EnergyTransferCalc />"),
     ],
+    "basics/03-displacement-cascade": [
+        ("DisplacementCurve", r"この式を使うのは $T_\mathrm{dam} \ge 2E_d/0.8$ の範囲で", "下のグラフで、3 つの式のはじき出し数を比べられます。\n\n<DisplacementCurve />"),
+    ],
+    "basics/04-point-defects-kinetics": [
+        ("HomologousScale", "（$T_m$ は融点 [K]。温度は目安で", '<HomologousScale mode="stages" />'),
+    ],
+    "basics/05-microstructure": [
+        ("HomologousScale", "（$T_m$ は融点 [K]。回復段階との関係は", '<HomologousScale mode="microstructure" />'),
+    ],
+    "basics/07-irradiation-conditions": [
+        ("TempShiftCalc", "（$E_m^v = 1.3$ eV、$E_f^v = 1.9$ eV として", "下の計算で、条件を変えて温度シフトを確かめられます。\n\n<TempShiftCalc />"),
+    ],
     "basics/02-stopping-power": [
         ("StoppingCurve", "（Was 2007, Eq. 1.149–1.151 と Eq. 1.170–1.171 から計算。", "下のグラフで、イオンと標的を変えて、2 つの阻止能の大きさの関係を確かめられます。\n\n<StoppingCurve />"),
     ],
