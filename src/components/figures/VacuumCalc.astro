@@ -4,7 +4,7 @@
 // 単分子層の時間は、当たった分子がすべて付き、1 cm² あたり 1e15 個で 1 層になるとした目安。
 import Figure from './Figure.astro';
 ---
-<Figure caption="真空の圧力と、気体の分子の数密度、窒素の分子の平均自由行程（ほかの分子にぶつかるまでに進む平均の距離）、表面に当たる分子の数、表面が分子の層で 1 層覆われるまでの時間の目安。室温を仮定した。単分子層の時間は、当たった分子がすべて表面に付き、1 cm² あたり 10¹⁵ 個で 1 層になるとした目安。10⁻⁶ mbar では数秒で 1 層ぶんの分子が当たるので、照射中の試料の表面は残った気体の影響を受けうる。" source="気体の式と平均自由行程の値は Seidel 2021 による。数値は計算した。" wide>
+<Figure caption="真空の圧力と、気体の分子の数密度、窒素の分子の平均自由行程（ほかの分子にぶつかるまでに進む平均の距離）、表面に当たる分子の数、表面が分子の層で 1 層覆われるまでの時間の目安。室温を仮定した。単分子層の時間は、当たった分子がすべて表面に付き、1 cm² あたり 10¹⁵ 個で 1 層になるとした目安。10⁻⁶ mbar では数秒で 1 層ぶんの分子が当たるので、照射中の試料の表面は残った気体の影響を受けうる。実際には当たった分子のすべてが付くわけではない。ベーキングしない容器で多い水（質量 18）なら、当たる数は N₂ の約 1.25 倍になる。" source="気体の式と平均自由行程の値は Seidel 2021 による。数値は計算した。" wide>
 	<div class="rd-vac">
 		<label class="sl"><span>圧力：<b data-o="p">–</b> mbar（<b data-o="pa">–</b> Pa）</span><input type="range" data-k="lp" min="-11" max="3" step="0.1" value="-6" /></label>
 		<table class="out">
@@ -18,7 +18,7 @@ import Figure from './Figure.astro';
 
 <script>
 	const k = 1.380649e-23, T = 295, m = 28 * 1.6605e-27;
-	const sci = (v: number) => { const e = Math.floor(Math.log10(v)); return `${(v / 10 ** e).toFixed(1)}×10^${e}`; };
+	const sci = (v: number) => { let e = Math.floor(Math.log10(v)); let m = Number((v / 10 ** e).toFixed(1)); if (m >= 10) { m /= 10; e += 1; } return `${m.toFixed(1)}×10^${e}`; };
 	const sup = (s: string) => s.replace(/\^(-?\d+)/, (_, d) => d.split('').map((c: string) => '⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)] ?? '⁻').join(''));
 	const len = (mtr: number) => mtr >= 1000 ? `${sup(sci(mtr / 1000))} km` : mtr >= 1 ? `${mtr.toPrecision(2)} m` : mtr >= 1e-3 ? `${(mtr * 1e3).toPrecision(2)} mm` : `${(mtr * 1e6).toPrecision(2)} µm`;
 	const tim = (s: number) => s >= 86400 ? `${(s / 86400).toPrecision(2)} 日` : s >= 3600 ? `${(s / 3600).toPrecision(2)} 時間` : s >= 60 ? `${(s / 60).toPrecision(2)} 分` : s >= 1 ? `${s.toPrecision(2)} 秒` : `${sup(sci(s))} 秒`;

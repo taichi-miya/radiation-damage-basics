@@ -4,7 +4,7 @@ description: 照射の実験で使う 2 種類の窓について説明します�
 status: review
 sources:
   - 'Notari L, Pasquali M, Carra F, Losasso M, Tomut M. Materials adopted for particle beam windows in relevant experimental facilities. Phys. Rev. Accel. Beams 27 (2024) 024801. doi:10.1103/PhysRevAccelBeams.27.024801'
-  - 'Harrick Scientific Products. What are the properties of different optical materials? （光学材料の性質の表）'
+  - 'Harrick Scientific Products. What are the properties of different optical materials? （光学材料の性質の表。https://mmrc.caltech.edu/FTIR/Literature/General/IR_UV-Vis_Optical_Materials.pdf 、2026 年 12 月 17 日に参照）'
 sidebar:
   label: 窓材料
   order: 5
@@ -32,14 +32,14 @@ import PaperFigure from '../../../../components/figures/PaperFigure.astro';
 <WindowRanges />
 
 - **目で見る**：ホウケイ酸ガラスや石英ガラスで十分です。
-- **赤外線で温度を測る**：物体が出す熱放射は、温度が低いほど長い波長に寄ります。500 °C で約 3.7 µm、室温で約 10 µm がいちばん強い波長です。8〜14 µm の帯を使う赤外線カメラでは、この帯を通す ZnSe や Ge の窓が要ります。窓の透過率は 100% ではないので、カメラの温度の換算で窓の透過率を入れておきます（[「温度の測り方」](../04-temperature/)のページ）。
-- **照射で窓が色づく**：ガラスや石英ガラス、サファイアは、散乱したイオンや電子、X 線を浴びると色中心ができて色づき、光を通しにくくなることがあります（[SiO₂](../../../ceramics/materials/05-sio2/)、[Al₂O₃](../../../ceramics/materials/02-al2o3/)のページ）。窓がビームや試料から直接見えない向きに付けるか、透過率をときどき確かめます。
+- **赤外線で温度を測る**：物体が出す熱放射は、温度が低いほど長い波長に寄ります。500 °C で約 3.7 µm、室温で約 10 µm がいちばん強い波長です。8〜14 µm の帯を使う赤外線カメラでは、この帯を通す ZnSe や Ge の窓が要ります。窓の透過率は 100% ではないので、カメラの温度の換算には、試料の放射率（[「温度の測り方」](../04-temperature/)のページ）とあわせて窓の透過率も入れておきます。一方、波長が約 1 µm や 1.6 µm の短い波長の放射温度計なら、ガラスや石英ガラス、サファイアの窓で測れます。
+- **照射で窓が色づく**：ガラスや石英ガラス、サファイアは、放射線を浴びると色中心ができて色づき、光を通しにくくなることがあります（[SiO₂](../../../ceramics/materials/05-sio2/)、[Al₂O₃](../../../ceramics/materials/02-al2o3/)のページ）。窓がビームや試料から直接見えない向きに付けるか、透過率をときどき確かめます。
 
 ## ビームの窓
 
 ビームの窓は、真空とそれより圧力の高い空間のあいだにあって、ビームが通り抜ける薄い板です。加速器では、真空の区画を分けたり、大気中の試料や標的にビームを出したりするのに使います（Notari ら 2024）。
 
-MeV ほどの重いイオンは固体の中を数 µm しか進めないので、窓を通り抜けられません（[「阻止能」](../../../basics/02-stopping-power/)のページ）。ビームの窓が使われるのは、おもに高いエネルギーの陽子や電子のビームです。一方、窓の材料の選び方は照射損傷の考え方を使う例でもあるので、ここで見ておきます。
+数 MeV の重いイオンは固体の中を数 µm しか進めないので、窓を通り抜けられません（[「阻止能」](../../../basics/02-stopping-power/)のページ）。数 MeV の陽子や He なら、厚さ数 µm の薄い膜の窓を通して大気中に出せることがあります。厚い窓が使われるのは、おもに高いエネルギーのビームです。一方、窓の材料の選び方は照射損傷の考え方を使う例でもあるので、ここで見ておきます。
 
 ### 窓に求められること
 
@@ -49,24 +49,24 @@ Notari ら（2024）は、ビームの窓の材料に求められることを、
 |---|---|
 | ビームを通しやすい | 原子番号が小さく、軽い材料ほど、ビームの散乱やエネルギーの損失が小さい。厚さは放射長よりずっと薄くする。 |
 | 熱に強い | ビームが置いていったエネルギーは最後は熱になる。熱伝導率と比熱が大きく、熱膨張が小さい材料がよい。薄い窓の中心からは冷やせないので、熱は縁へ伝えて逃がす。 |
-| 圧力に耐える | 窓の両側の約 1 気圧の差に耐える。窓が大きいほど、薄いほど応力が大きい。 |
+| 圧力に耐える | 真空と大気を分ける窓では、両側の約 1 気圧の差に耐える（真空どうしを分ける窓もある）。窓が大きいほど、薄いほど応力が大きい。 |
 | 気体を通さない | 炭素繊維で強くした炭素（C/C 複合材）は軽くて熱にも強いが、すき間が多く気体を通すので、そのままでは真空の窓に使えない。 |
 | 長持ちする | 照射損傷、繰り返しの熱と圧力による疲労、高温でのクリープ、大気側の腐食で寿命が決まる。 |
 
 ### おもな材料
 
-- **Be**：原子番号が小さく、軽く、熱伝導率と比熱が大きいので、窓に向いた性質をそろえています。一方、毒性があり、窓が壊れるとビームラインを汚染します。Fermilab の NuMI では、厚さ 250 µm の Be の窓を約 7 年使い、中心の照射損傷は約 0.46 dpa と見積もられました（Notari ら 2024）。
-- **Ti 合金**：Ti-6Al-4V（グレード 5）は、強さと密度の比が大きく、疲労に強いので、いま最も広く使われている窓の材料です。ただし、熱を伝えにくいのが弱点です（Notari ら 2024）。
+- **Be**：原子番号が小さく、軽く、熱伝導率と比熱が大きいので、窓に向いた性質をそろえています。一方、毒性があり、窓が壊れるとビームラインを汚染します。Fermilab の NuMI では、120 GeV の陽子のビームに厚さ 250 µm の Be の窓を約 7 年使い、中心の照射損傷は約 0.46 dpa と見積もられました（Notari ら 2024）。
+- **Ti 合金**：Ti-6Al-4V（グレード 5）は、強さと密度の比が大きく、疲労に強いので、いま最も広く使われている窓の材料です。ただし、熱を伝えにくいのが弱点で、下の図の熱での形の安定さの指標（TSI）は小さくなっています（Notari ら 2024）。
 - **Al 合金**：熱をよく伝えますが、融点が約 600 °C と低いので、冷やしながら使い、クリープに気を付けます（Notari ら 2024）。
-- **ステンレス鋼、Inconel 718**：強いのですが、重く、熱を伝えにくいので、ビームの熱には弱い材料です。
+- **ステンレス鋼、Inconel 718**：下の図の 2 つの指標はどちらも小さい材料です（Notari ら 2024）。Inconel 718 はとても強く、引張強さは比べた材料の中で最も大きい値です。
 
 Notari ら（2024）は、材料の性質から、短いパルスの熱の衝撃への強さ（TRI）と、ずっと続く熱での形の安定さ（TSI）の 2 つの指標を計算して比べました。
 
-<PaperFigure src="notari2024_fig19.png" alt="窓の材料ごとの 2 つの指標の棒グラフ。炭素系の材料と Be が大きく、ステンレス鋼が小さい" caption="ビームの窓の材料の、熱の衝撃への強さの指標 TRI（青）と、熱での形の安定さの指標 TSI（赤）。横軸は指標の 100 倍。SB 1501 G と SB 1001 G は炭素繊維で強くした炭素（C/C 複合材）、GlassyC GrG はガラス状炭素、Ti Gr5 は Ti-6Al-4V、AISI 304・316 はステンレス鋼、IN718 は Inconel 718。炭素系の材料と Be が大きく、金属の中では Be が最も大きい。指標は材料どうしを比べる目安で、値そのものに意味があるわけではない。" source="Notari L, Pasquali M, Carra F, Losasso M, Tomut M. Phys. Rev. Accel. Beams 27 (2024) 024801, Fig. 19. doi:10.1103/PhysRevAccelBeams.27.024801（CC BY 4.0）" changes="図の部分を切り出して掲載" />
+<PaperFigure src="notari2024_fig19.png" alt="窓の材料ごとの 2 つの指標の棒グラフ。炭素系の材料と Be が大きく、ステンレス鋼が小さい" caption="ビームの窓の材料の、熱の衝撃への強さの指標 TRI（青）と、熱での形の安定さの指標 TSI（赤）。横軸は指標の 100 倍（原図の表記は 100 × TSI, TRI）で、3000 から 5000 のあいだを省いている。SB 1501 G と SB 1001 G は炭素繊維で強くした炭素（C/C 複合材）、GlassyC GrG はガラス状炭素、Al-6061・5083・5052 と AlMg₃ は Al 合金、T91 と DIN 1.4926 は鋼、AISI 304・316 はステンレス鋼、IN718 は Inconel 718、Ti Gr5 は Ti-6Al-4V、Ti Gr2 は純 Ti。TRI では炭素系の材料が最も大きく、TSI では Be と SB 1001 G が大きい。金属の中では Be が両方とも最も大きい。指標は材料どうしを比べる目安で、値そのものに意味があるわけではない。" source="Notari L, Pasquali M, Carra F, Losasso M, Tomut M. Phys. Rev. Accel. Beams 27 (2024) 024801, Fig. 19. doi:10.1103/PhysRevAccelBeams.27.024801（CC BY 4.0）" changes="図の部分を切り出して掲載" />
 
 ### 窓の照射損傷
 
-窓はビームを通すたびに照射を受けます。照射でできる欠陥（転位ループ、空孔の集まり、ボイド、He や H の泡）で、材料は硬くなり、伸びにくく、壊れやすくなります（Notari ら 2024。[「性質の変化」](../../../basics/06-property-changes/)のページ）。
+窓はビームを通すたびに照射を受けます。照射でできる欠陥（転位ループ、空孔の集まり、ボイド、He や H の泡）で、材料は硬くなり、伸びにくく、壊れやすくなります（Notari ら 2024。[「特性の変化」](../../../basics/06-property-changes/)のページ）。
 
 Ti-6Al-4V では、陽子の照射で 0.06 dpa より少ない量でも硬さが上がり、延性が大きく下がったという報告があります。α 相の中に転位ループがたくさんでき、β 相の中に ω 相という脆い相が析出することが、延性の低下の原因とされています（Notari ら 2024）。
 
@@ -74,5 +74,5 @@ Ti-6Al-4V では、陽子の照射で 0.06 dpa より少ない量でも硬さが
 
 ## 参考文献
 
-- Harrick Scientific Products. What are the properties of different optical materials?（光学材料の性質の表）
+- Harrick Scientific Products. What are the properties of different optical materials?（光学材料の性質の表）. https://mmrc.caltech.edu/FTIR/Literature/General/IR_UV-Vis_Optical_Materials.pdf （2026 年 12 月 17 日に参照）
 - Notari L, Pasquali M, Carra F, Losasso M, Tomut M. Materials adopted for particle beam windows in relevant experimental facilities. Phys. Rev. Accel. Beams 27 (2024) 024801. doi:10.1103/PhysRevAccelBeams.27.024801
