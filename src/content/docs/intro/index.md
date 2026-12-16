@@ -44,7 +44,7 @@ sidebar:
 3. [はじき出しとカスケード](../basics/03-displacement-cascade/)
 4. [点欠陥・拡散・反応速度論](../basics/04-point-defects-kinetics/)
 5. [微細組織の変化](../basics/05-microstructure/)
-6. 特性の変化
+6. [特性の変化](../basics/06-property-changes/)
 7. [照射の場と条件](../basics/07-irradiation-conditions/)
 
 セラミックスを研究する人は続けて第Ⅲ部の「セラミックスに特有の論点」を読んでください。
