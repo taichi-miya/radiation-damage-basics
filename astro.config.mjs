@@ -18,7 +18,8 @@ export default defineConfig({
 				root: { label: '日本語', lang: 'ja' },
 				en: { label: 'English', lang: 'en' },
 			},
-			customCss: ['katex/dist/katex.min.css', './src/styles/custom.css'],
+			components: { Footer: './src/components/Footer.astro' },
+			customCss: ['katex/dist/katex.min.css', '@fontsource/biz-udpgothic/400.css', '@fontsource/biz-udpgothic/700.css', '@fontsource/zen-old-mincho/600.css', './src/styles/custom.css'],
 			sidebar: [
 				{ label: 'はじめに', translations: { en: 'Introduction' }, items: [{ autogenerate: { directory: 'intro' } }] },
 				{ label: '第Ⅰ部 照射損傷の基礎', translations: { en: 'Part I Fundamentals' }, items: [{ autogenerate: { directory: 'basics' } }] },

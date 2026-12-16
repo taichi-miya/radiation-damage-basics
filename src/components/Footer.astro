@@ -1,0 +1,67 @@
+---
+// 全ページの下に著者の欄を出す（Starlight の Footer を包む）。文章は 02_推敲/author.final.md を yomiyasu で検査したもの。
+import Default from '@astrojs/starlight/components/Footer.astro';
+const isSplash = Astro.locals.starlightRoute?.entry?.data?.template === 'splash';
+---
+
+{!isSplash && <Default><slot /></Default>}
+
+<aside class="rd-author" aria-labelledby="rd-author-name">
+	<p class="rd-author-kicker">この本を書いている人</p>
+	<p class="rd-author-name" id="rd-author-name">宮岸 太一<span>Taichi Miyagishi</span></p>
+	<ul class="rd-author-aff">
+		<li>東北大学 大学院工学研究科 量子エネルギー工学専攻 博士課程（2026年時点）</li>
+		<li>東北大学 金属材料研究所 原子力材料工学研究部門 笠田研究室</li>
+		<li>日本学術振興会 特別研究員（DC2）</li>
+		<li>変動地球共生学卓越大学院プログラム（SyDE）</li>
+	</ul>
+	<p>
+		2023年に東北大学 工学部 機械知能・航空工学科を卒業し、同大学院 工学研究科 量子エネルギー工学専攻に進学。2025年から博士後期課程。2026年2〜4月に米国 MIT 原子核科学工学科（Short 研究室）へ研究留学。酸化物セラミックスの照射効果、とくに照射の下でセラミックスが流れるように変形する現象（照射誘起流動）を研究している。
+	</p>
+	<p>
+		日本語で使え、並列化によって SRIM/TRIM の計算を高速にする「<a href="https://github.com/taichi-miya/srim-studio">SRIM Studio</a>」の開発者。
+	</p>
+	<p class="rd-author-why">
+		<strong>なぜこの本を書くか</strong>　セラミックスの照射効果をまとめた教科書は、日本語にも英語にも見当たらない。SRIM の詳しい説明も公式には英語のチュートリアルしかない。そこで、初めて照射損傷を学ぶ人が日本語で読める教科書を、ボランティアでまとめている。
+	</p>
+</aside>
+
+<style>
+	.rd-author {
+		margin-top: 3rem;
+		padding: 1.4rem 1.5rem 1.2rem;
+		border-top: 3px solid var(--sl-color-accent);
+		background: var(--sl-color-gray-7, var(--sl-color-gray-6));
+		font-size: 0.9rem;
+		line-height: 1.8;
+		color: var(--sl-color-gray-2);
+	}
+	.rd-author p { margin: 0.6rem 0 0; }
+	.rd-author-kicker {
+		margin: 0 !important;
+		font-size: 0.8rem;
+		color: var(--sl-color-gray-3);
+	}
+	.rd-author-name {
+		font-family: var(--rd-serif);
+		font-size: 1.35rem;
+		font-weight: 600;
+		color: var(--sl-color-white);
+		margin-top: 0.2rem !important;
+	}
+	.rd-author-name span {
+		margin-left: 0.7rem;
+		font-family: var(--sl-font);
+		font-size: 0.85rem;
+		font-weight: 400;
+		color: var(--sl-color-gray-3);
+	}
+	.rd-author-aff {
+		list-style: none;
+		padding: 0;
+		margin: 0.5rem 0 0;
+		color: var(--sl-color-gray-1);
+	}
+	.rd-author-aff li { margin: 0; }
+	.rd-author-why strong { color: var(--sl-color-white); }
+</style>

@@ -1,0 +1,130 @@
+---
+// トップページの入口：カスケードの絵（scripts/make_cascade.py で作る）と、3 つの読み方のコース
+import cascade from '../assets/cascade.svg?raw';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const courses = [
+	{ href: `${base}/srim/02-input/`, title: 'SRIM を使いたい', body: '入力の決め方、出力ファイルの読み方、dpa の出し方。第Ⅱ部から読みます。' },
+	{ href: `${base}/basics/01-interaction/`, title: '照射損傷を基礎から学びたい', body: 'イオンと原子の衝突から、欠陥・組織・特性の変化まで。第Ⅰ部から順に読みます。' },
+	{ href: `${base}/ceramics/01-ceramics-specific/`, title: 'セラミックスの照射効果を調べたい', body: '非晶質化・膨張・照射誘起流動などの現象と、材料ごとのまとめ。第Ⅲ部から読みます。' },
+];
+---
+
+<section class="rd-hero">
+	<div class="rd-hero-text">
+		<h1>はじめての<br />照射損傷</h1>
+		<p class="rd-hero-sub">金属とセラミックス</p>
+		<p class="rd-hero-en">Basics of Radiation Damage in Solids: Metals and Ceramics — A Beginner's Guide</p>
+		<p class="rd-hero-lead">
+			イオンや中性子が固体の原子をはじき出すとき、何が起きるのか。SRIM/TRIM の使い方とあわせて、日本語で、出典つきで説明します。
+		</p>
+	</div>
+	<figure class="rd-hero-fig">
+		<Fragment set:html={cascade} />
+		<figcaption>イオン（青）が表面から入り、はじき出した原子（灰）が連鎖する。○は空孔、●は止まった原子。</figcaption>
+	</figure>
+</section>
+
+<nav class="rd-courses" aria-label="読み方のコース">
+	{courses.map((c) => (
+		<a href={c.href} class="rd-course">
+			<span class="rd-course-title">{c.title}</span>
+			<span class="rd-course-body">{c.body}</span>
+		</a>
+	))}
+</nav>
+
+<style>
+	/* このページでは Starlight の題名の代わりに、下の大きな題名を見出しにする */
+	:global(.content-panel:has(h1#_top)) { display: none; }
+	.rd-hero {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+		gap: 2.5rem;
+		align-items: center;
+		padding: 2rem 0 1rem;
+	}
+	.rd-hero h1 {
+		font-family: var(--rd-serif);
+		font-size: clamp(2.6rem, 6vw, 4.4rem);
+		line-height: 1.15;
+		margin: 0;
+		color: var(--sl-color-white);
+	}
+	.rd-hero-sub {
+		font-family: var(--rd-serif);
+		font-size: 1.4rem;
+		margin: 0.6rem 0 0;
+		color: var(--sl-color-gray-2);
+	}
+	.rd-hero-en {
+		font-size: 0.85rem;
+		color: var(--sl-color-gray-3);
+		margin: 0.4rem 0 0;
+	}
+	.rd-hero-lead {
+		margin: 1.4rem 0 0;
+		line-height: 1.9;
+		max-width: 26rem;
+	}
+	.rd-hero-fig { margin: 0; }
+	.rd-hero-fig figcaption {
+		font-size: 0.78rem;
+		color: var(--sl-color-gray-3);
+		margin-top: 0.3rem;
+	}
+	.rd-hero-fig :global(svg) { width: 100%; height: auto; display: block; }
+	.rd-hero-fig :global(.rd-target) { fill: var(--sl-color-accent-low); opacity: 0.45; }
+	.rd-hero-fig :global(.rd-surface) { stroke: var(--sl-color-gray-3); stroke-width: 1.5; }
+	.rd-hero-fig :global(path) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+	.rd-hero-fig :global(.rd-ion) { stroke: var(--sl-color-accent); stroke-width: 3; }
+	.rd-hero-fig :global(.rd-recoil) { stroke: var(--sl-color-gray-2); }
+	.rd-hero-fig :global(.rd-g1) { stroke-width: 1.8; }
+	.rd-hero-fig :global(.rd-g2) { stroke-width: 1.2; opacity: 0.85; }
+	.rd-hero-fig :global(.rd-g3) { stroke-width: 0.9; opacity: 0.7; }
+	.rd-hero-fig :global(.rd-vac) { fill: var(--sl-color-black); stroke: var(--sl-color-white); stroke-width: 1.3; }
+	.rd-hero-fig :global(.rd-int) { fill: var(--sl-color-gray-2); }
+
+	/* 開いたときに一度だけ、飛跡が奥へ伸びていく */
+	@media (prefers-reduced-motion: no-preference) {
+		.rd-hero-fig :global(path) {
+			stroke-dasharray: 1400;
+			stroke-dashoffset: 1400;
+			animation: rd-draw 1.6s ease-out forwards;
+		}
+		.rd-hero-fig :global(.rd-recoil) { animation-delay: 0.5s; animation-duration: 1.1s; }
+		.rd-hero-fig :global(circle) { opacity: 0; animation: rd-show 0.4s ease-out 1.5s forwards; }
+	}
+	@keyframes rd-draw { to { stroke-dashoffset: 0; } }
+	@keyframes rd-show { to { opacity: 1; } }
+
+	.rd-courses {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 0;
+		margin: 2.5rem 0 1rem;
+		border-top: 1px solid var(--sl-color-hairline);
+	}
+	.rd-course {
+		display: block;
+		padding: 1.1rem 1.2rem 1.2rem 0;
+		text-decoration: none;
+		color: var(--sl-color-gray-2);
+	}
+	.rd-course + .rd-course { padding-left: 1.2rem; border-left: 1px solid var(--sl-color-hairline); }
+	.rd-course-title {
+		display: block;
+		font-family: var(--rd-serif);
+		font-size: 1.15rem;
+		font-weight: 600;
+		color: var(--sl-color-accent);
+		margin-bottom: 0.35rem;
+	}
+	.rd-course:hover .rd-course-title { text-decoration: underline; }
+	.rd-course-body { font-size: 0.9rem; line-height: 1.75; }
+
+	@media (max-width: 50rem) {
+		.rd-hero { grid-template-columns: 1fr; gap: 1.2rem; }
+		.rd-courses { grid-template-columns: 1fr; }
+		.rd-course, .rd-course + .rd-course { padding: 1rem 0; border-left: 0; border-bottom: 1px solid var(--sl-color-hairline); }
+	}
+</style>

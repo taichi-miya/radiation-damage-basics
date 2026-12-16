@@ -33,16 +33,16 @@ TRIM の設定画面（TRIM Setup）の右上で、計算の種類（Type of TRI
 | Calculation of Surface Sputtering | — | 同上。スパッタリング用の図が付く | スパッタリング |
 | Neutron / Electron / Photon Cascades | — | 外部で作った反跳原子の一覧（TRIM.DAT）から損傷だけを計算 | 中性子などの損傷 |
 
-イオンの止まる深さ（飛程）、イオンから電子へ渡るエネルギー、反跳原子へ渡るエネルギーは、K-P quick でも Full cascade でも同じ結果になります。TRIM はイオンと反跳原子で別々の乱数を使うからです（Ziegler ら 2008, Ch. 8）。違いが出るのは、**反跳原子が作る損傷の数え方**だけです。
+イオンの止まる深さ（飛程）、イオンから電子へ渡るエネルギー、反跳原子へ渡るエネルギーは、K-P quick でも Full cascade でも同じ結果になります。TRIM はイオンと反跳原子で別々の乱数を使うからです（Ziegler ら 2008, Ch. 8）。違いが出るのは、**反跳原子の扱い**です。K-P quick は反跳原子を追わず、反跳原子が電子へ失うエネルギーと損傷の数を式で見積もります。そのため、損傷の数のほか、反跳原子の移動（層どうしの混ざりやスパッタリング）も Full cascade とは違ってきます。
 
 ## K-P quick の仕組み
 
 K-P quick は、イオンが標的の原子をはじいたところまでは 1 回ずつ計算し、はじかれた原子（一次はじき出し原子、primary knock-on atom, PKA）がその先に何個の原子をはじき出すかを、式で見積もります。式は Kinchin と Pease（1955）の考え方を、のちに Sigmund や Norgett・Robinson・Torrens（NRT）が修正したものです（Ziegler ら 2008, Ch. 8）。
 
-NRT の式では、PKA 1 個が作る安定なフレンケル対（Frenkel pair）の数 $\nu_\mathrm{NRT}$ を次のように表します（Norgett ら 1975）。
+NRT の式は PKA 1 個が作るはじき出し（フレンケル対、Frenkel pair）の数 $\nu_\mathrm{NRT}$ を、損傷エネルギーの範囲ごとに次のように決めます（Norgett ら 1975）。
 
 $$
-\nu_\mathrm{NRT} = \frac{0.8\,T_\mathrm{dam}}{2E_d}
+\nu_\mathrm{NRT} = \begin{cases} 0 & (T_\mathrm{dam} < E_d) \\ 1 & (E_d \le T_\mathrm{dam} < 2.5\,E_d) \\ \dfrac{0.8\,T_\mathrm{dam}}{2E_d} & (T_\mathrm{dam} \ge 2.5\,E_d) \end{cases}
 $$
 
 ここで $T_\mathrm{dam}$ は損傷エネルギー（damage energy）、つまり PKA のエネルギーのうち、電子の励起ではなく原子どうしの弾性衝突に使われた分です。$E_d$ ははじき出しエネルギー（displacement threshold energy）です。分母の 2 はエネルギー $2E_d$ ごとに 1 個はじき出せるという Kinchin–Pease の考え方から来ています。係数 0.8 は実際の原子間の力では衝突が理想的な剛体球の衝突より効率が悪いことを補正する値です。
@@ -60,13 +60,13 @@ Full cascade は反跳原子を 1 個ずつ追いかけ、そのエネルギー�
 
 ## どちらを選ぶか
 
-Stoller ら（2013）は、鉄に Fe イオン・陽子を当てる条件などで、2 つのモードを比べました。結果は次のとおりです。
+Stoller ら（2013）は鉄に Fe イオン・陽子を当てる条件などで、2 つのモードを比べました。結果は次のとおりです。
 
 - **損傷エネルギー $T_\mathrm{dam}$ は、2 つのモードでほぼ同じ**でした（違いは 1.05〜1.10 倍）。
 - ところが **VACANCY.txt の空孔数は、Full cascade が K-P quick の約 2 倍**（2.06〜2.43 倍）でした。比は条件で変わり、この本の SiC の例題では約 1.3 倍でした（「出力ファイルの読み方」のページ）。
-- 同じ損傷エネルギーからは同じ数のはじき出しが生じるはずなので、Full cascade の VACANCY.txt の空孔数は dpa の指標として信頼できない、と結論しています。69 keV の Fe イオンの例では、イオンのエネルギーが全部はじき出しに使われたとしても NRT では最大 690 個にしかならないのに、Full cascade の VACANCY.txt からは約 950 個が出ていました。
+- 同じ損傷エネルギーからは同じ数のはじき出しが生じるはずなので、Full cascade の VACANCY.txt の空孔数は dpa の指標として信頼できない、と結論しています。69 keV の Fe イオンの例では、電子への損失がなく、イオンのエネルギーが全部損傷エネルギーになったとしても、NRT の式（$E_d$ = 40 eV）では最大 690 個にしかならないのに、Full cascade の VACANCY.txt からは約 950 個が出ていました。
 
-そのうえで Stoller ら（2013）は、dpa を中性子照射や他のイオン照射と比べるなら、次の手順を勧めています。
+そのうえで Stoller ら（2013）は dpa を中性子照射や他のイオン照射と比べるなら、次の手順を勧めています。
 
 1. K-P quick で計算する。
 2. はじき出しエネルギーには推奨値を使う（鉄・鉄合金なら 40 eV）。
@@ -80,7 +80,7 @@ Stoller ら（2013）は、鉄に Fe イオン・陽子を当てる条件など�
 | dpa を出し、他の照射実験と比べる | K-P quick | NRT の標準の dpa と整合する（Stoller ら 2013） |
 | イオンの飛程・注入量の分布だけ知りたい | K-P quick | 飛程はどちらでも同じ結果で、K-P quick のほうが速い |
 | 置換衝突や、元素ごとの反跳原子の詳細を見たい | Full cascade | K-P quick では得られない |
-| スパッタリングを計算する | Surface Sputtering（または Full cascade） | 表面の単原子層ごとの衝突が要る |
+| スパッタリングを計算する | Surface Sputtering（または Full cascade） | 反跳原子を追う必要がある。Surface Sputtering は表面の単原子層ごとに衝突させるので、より正確 |
 
 :::caution[よくある誤り]
 Full cascade で計算し、VACANCY.txt の空孔数をそのまま dpa に換算すると、dpa を多めに見積もります（鉄では約 2 倍）。他の論文の dpa と比べるときは、相手がどのモードで、どの出力から dpa を出したかを確かめてください。
