@@ -2,8 +2,6 @@
 title: 点欠陥・拡散・反応速度論｜照射で増えた空孔と格子間原子はどうなるか
 description: 空孔と格子間原子の性質、熱平衡濃度と拡散、照射後の回復段階、照射中の点欠陥の濃度を表す反応速度論（点欠陥の収支の式）と照射促進拡散がわかります。
 status: review
-banner:
-  content: このページは確認中です（Claude が出典と照合済み・著者の確認前）。誤りに気づいたら GitHub の Issue で教えてください。
 sources:
   - 'Was GS. Fundamentals of Radiation Materials Science: Metals and Alloys. Springer (2007), Ch. 4–5. ISBN 978-3-540-49471-3'
   - '石野栞. 照射損傷（原子力工学シリーズ 8）. 東京大学出版会 (1979), 7.2 節, 8.1–8.2 節'

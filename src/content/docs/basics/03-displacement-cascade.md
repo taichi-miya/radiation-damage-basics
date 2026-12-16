@@ -2,8 +2,6 @@
 title: はじき出しとカスケード｜E_d・NRT・dpa と、残る欠陥の数
 description: 原子がはじき出される条件（はじき出しエネルギー E_d）、はじき出し数を見積もる Kinchin–Pease と NRT の式、dpa の意味、カスケードの 4 つの段階と、金属のカスケードで残る欠陥が NRT の 1〜3 割程度にとどまる理由がわかります。
 status: review
-banner:
-  content: このページは確認中です（Claude が出典と照合済み・著者の確認前）。誤りに気づいたら GitHub の Issue で教えてください。
 sources:
   - 'Was GS. Fundamentals of Radiation Materials Science: Metals and Alloys. Springer (2007), Ch. 2–3. ISBN 978-3-540-49471-3'
   - 'Kinchin GH, Pease RS. Rep. Prog. Phys. 18 (1955) 1–51. doi:10.1088/0034-4885/18/1/301'

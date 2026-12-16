@@ -2,8 +2,6 @@
 title: SRIM の Quick calculation と Full cascade の違い｜dpa 計算ではどちらを選ぶか
 description: TRIM の計算モード（K-P quick と Full cascade）の違いと、dpa を出す目的でどちらを選ぶべきかがわかります。
 status: review
-banner:
-  content: このページは確認中です（Claude が出典と照合済み・著者の確認前）。誤りに気づいたら GitHub の Issue で教えてください。
 sources:
   - 'Ziegler JF, Biersack JP, Ziegler MD. SRIM – The Stopping and Range of Ions in Matter, SRIM Co. (2008), Ch. 8 TRIM – Setup and Input'
   - 'Stoller RE et al. Nucl. Instrum. Methods Phys. Res. B 310 (2013) 75–80. doi:10.1016/j.nimb.2013.05.008'

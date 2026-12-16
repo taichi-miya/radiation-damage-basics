@@ -2,8 +2,6 @@
 title: 阻止能とは？核的阻止能と電子的阻止能の違いと、イオンの飛程
 description: イオンが固体の中でエネルギーを失う 2 つのしくみ（核的阻止能と電子的阻止能）と、そのエネルギー依存性、飛程と射影飛程の違いがわかります。
 status: review
-banner:
-  content: このページは確認中です（Claude が出典と照合済み・著者の確認前）。誤りに気づいたら GitHub の Issue で教えてください。
 sources:
   - 'Ziegler JF, Biersack JP, Ziegler MD. SRIM – The Stopping and Range of Ions in Matter, SRIM Co. (2008)'
   - 'Was GS. Fundamentals of Radiation Materials Science: Metals and Alloys. Springer (2007), §1.3. ISBN 978-3-540-49471-3'

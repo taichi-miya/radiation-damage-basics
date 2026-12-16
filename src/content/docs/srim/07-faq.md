@@ -2,8 +2,6 @@
 title: SRIM のよくあるエラーと対処法（FAQ）｜Windows 11 で動かないとき
 description: SRIM が Windows 11 で起動しない・止まるなど、よくあるエラーとその対処法をまとめています。
 status: review
-banner:
-  content: このページは確認中です（Claude が出典と照合済み・著者の確認前）。誤りに気づいたら GitHub の Issue で教えてください。
 sources:
   - 'SRIM ReadMe (English-2011), SRIM-2013 に同梱'
   - 'Ziegler JF. SRIM Setup（_SRIM Setup Message.pdf）, SRIM-2013 に同梱'

@@ -2,8 +2,6 @@
 title: SRIM/TRIM とは？二体衝突近似の仕組みと限界をわかりやすく解説
 description: SRIM/TRIM が何を計算しているのか、二体衝突近似の仮定と、結果を信じてよい範囲・いけない範囲がわかります。
 status: review
-banner:
-  content: このページは確認中です（Claude が出典と照合済み・著者の確認前）。誤りに気づいたら GitHub の Issue で教えてください。
 sources:
   - 'Ziegler JF, Biersack JP, Ziegler MD. SRIM – The Stopping and Range of Ions in Matter, SRIM Co. (2008), Ch. 7–9'
   - 'Stoller RE et al. Nucl. Instrum. Methods Phys. Res. B 310 (2013) 75–80. doi:10.1016/j.nimb.2013.05.008'

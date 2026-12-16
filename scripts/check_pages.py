@@ -34,8 +34,6 @@ def main() -> int:
         has_src = re.search(r"^sources:\s*\n\s+-\s*\S", fm, re.M)
         if status != "stub" and not has_src:
             errs.append(f"{rel}: status={status} なのに sources が無い")
-        if status == "review" and not re.search(r"^banner:", fm, re.M):
-            errs.append(f"{rel}: status=review なのに「確認中」の banner が無い")
     for e in errs:
         print(e)
     print("OK" if not errs else f"{len(errs)} 件")

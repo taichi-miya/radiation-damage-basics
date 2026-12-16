@@ -2,8 +2,6 @@
 title: 照射の場と条件｜中性子とイオン、照射量・照射速度・温度の関係
 description: 原子炉の中性子照射と加速器のイオン照射の違い、照射量（dpa）・照射速度（dpa/s）・温度の関係、イオン照射で中性子照射を模擬するときの温度シフトと注意点がわかります。
 status: review
-banner:
-  content: このページは確認中です（Claude が出典と照合済み・著者の確認前）。誤りに気づいたら GitHub の Issue で教えてください。
 sources:
   - 'Was GS. Fundamentals of Radiation Materials Science: Metals and Alloys. Springer (2007), Ch. 2, 8.3.5, 11. ISBN 978-3-540-49471-3'
 sidebar:

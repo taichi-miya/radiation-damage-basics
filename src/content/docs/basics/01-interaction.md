@@ -2,8 +2,6 @@
 title: 放射線と物質の相互作用｜中性子・イオン・電子は原子にどれだけエネルギーを渡すか
 description: 照射損傷のはじまりである「放射線が原子をはじく」過程を、二体衝突の運動学から説明します。中性子・イオン・電子・γ線の違いと、セラミックスで電子の励起が効く理由がわかります。
 status: review
-banner:
-  content: このページは確認中です（Claude が出典と照合済み・著者の確認前）。誤りに気づいたら GitHub の Issue で教えてください。
 sources:
   - 'Was GS. Fundamentals of Radiation Materials Science: Metals and Alloys. Springer (2007), Ch. 1–2. ISBN 978-3-540-49471-3'
   - '石野栞. 照射損傷（原子力工学シリーズ 8）. 東京大学出版会 (1979), 8.1–8.2 節'

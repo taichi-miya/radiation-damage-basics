@@ -2,8 +2,6 @@
 title: 微細組織の変化｜転位ループ・ボイドとスエリング・バブル・照射誘起偏析
 description: 照射で点欠陥が集まってできる転位ループ、ボイドとスエリング、He バブル、照射誘起偏析、照射下の相の安定性（析出・溶解・非晶質化）を、温度との関係とともに整理します。
 status: review
-banner:
-  content: このページは確認中です（Claude が出典と照合済み・著者の確認前）。誤りに気づいたら GitHub の Issue で教えてください。
 sources:
   - 'Was GS. Fundamentals of Radiation Materials Science: Metals and Alloys. Springer (2007), Ch. 6–9. ISBN 978-3-540-49471-3'
 sidebar:

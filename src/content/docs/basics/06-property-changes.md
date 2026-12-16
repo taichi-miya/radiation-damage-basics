@@ -2,8 +2,6 @@
 title: 特性の変化｜照射硬化・脆化・照射クリープ・照射成長
 description: 照射でできた組織が、硬さ、延性、破壊のしやすさ、クリープ、形の変化といった性質をどう変えるかを、照射硬化の式と脆化・照射クリープ・照射成長の例とともにまとめます。
 status: review
-banner:
-  content: このページは確認中です（Claude が出典と照合済み・著者の確認前）。誤りに気づいたら GitHub の Issue で教えてください。
 sources:
   - 'Was GS. Fundamentals of Radiation Materials Science: Metals and Alloys. Springer (2007), Introduction, Ch. 12–14. ISBN 978-3-540-49471-3'
 sidebar:

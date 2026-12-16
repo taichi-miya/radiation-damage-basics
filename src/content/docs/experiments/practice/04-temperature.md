@@ -2,8 +2,6 @@
 title: 温度の測り方｜熱電対・放射温度計・示温塗料と、イオン照射中の落とし穴
 description: イオン照射中の試料の温度を測る 3 つの方法（熱電対、放射温度計・赤外線カメラ、示温塗料）の長所と短所、ビームによる見かけの温度上昇、熱電対の付け方の注意がわかります。
 status: review
-banner:
-  content: このページは確認中です（Claude が出典と照合済み・著者の確認前）。誤りに気づいたら GitHub の Issue で教えてください。
 sources:
   - 'Crespillo ML, Graham JT, Zhang Y, Weber WJ. Temperature measurements during high flux ion beam irradiations. Rev. Sci. Instrum. 87 (2016) 024902. doi:10.1063/1.4941720'
   - 'Was GS. Fundamentals of Radiation Materials Science: Metals and Alloys. Springer (2007), §11.3, §11.5'

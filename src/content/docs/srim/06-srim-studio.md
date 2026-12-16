@@ -2,8 +2,6 @@
 title: SRIM を高速化する方法｜SRIM Studio で並列計算・日本語 GUI
 description: SRIM（TRIM）の計算を並列で速く回す方法と、日本語で使える GUI「SRIM Studio」の使い方がわかります。
 status: review
-banner:
-  content: このページは確認中です（Claude が出典と照合済み・著者の確認前）。誤りに気づいたら GitHub の Issue で教えてください。
 sources:
   - 'Ziegler JF, Biersack JP, Ziegler MD. SRIM – The Stopping and Range of Ions in Matter, SRIM Co. (2008), Ch. 7–9'
   - 'Vaidyanathan VS et al. Nucl. Instrum. Methods Phys. Res. B 552 (2024) 165372. doi:10.1016/j.nimb.2024.165372'

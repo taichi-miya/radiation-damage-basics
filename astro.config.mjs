@@ -13,7 +13,6 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: 'はじめての照射損傷 ― 金属とセラミックス',
-			editLink: { baseUrl: 'https://github.com/taichi-miya/radiation-damage-basics/edit/main/' },
 			defaultLocale: 'root',
 			locales: { root: { label: '日本語', lang: 'ja' } },
 			components: {

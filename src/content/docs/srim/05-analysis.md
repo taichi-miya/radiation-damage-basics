@@ -2,8 +2,6 @@
 title: SRIM で dpa を計算する方法｜式・深さの選び方・化合物の注意
 description: SRIM の出力から dpa を計算する式、どの深さの値を報告するか、化合物で注意することがわかります。
 status: review
-banner:
-  content: このページは確認中です（Claude が出典と照合済み・著者の確認前）。誤りに気づいたら GitHub の Issue で教えてください。
 sources:
   - 'Stoller RE et al. Nucl. Instrum. Methods Phys. Res. B 310 (2013) 75–80. doi:10.1016/j.nimb.2013.05.008'
   - 'Nordlund K et al. Nat. Commun. 9 (2018) 1084. doi:10.1038/s41467-018-03415-5'

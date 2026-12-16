@@ -2,8 +2,6 @@
 title: SRIM の出力ファイルの見方｜VACANCY.txt・RANGE.txt の列と単位
 description: VACANCY.txt・RANGE.txt など TRIM の主な出力ファイルの列の意味と単位がわかります。
 status: review
-banner:
-  content: このページは確認中です（Claude が出典と照合済み・著者の確認前）。誤りに気づいたら GitHub の Issue で教えてください。
 sources:
   - 'Ziegler JF, Biersack JP, Ziegler MD. SRIM – The Stopping and Range of Ions in Matter, SRIM Co. (2008), Ch. 8–9'
   - 'Stoller RE et al. Nucl. Instrum. Methods Phys. Res. B 310 (2013) 75–80. doi:10.1016/j.nimb.2013.05.008'

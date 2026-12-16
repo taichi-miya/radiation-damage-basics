@@ -2,8 +2,6 @@
 title: エネルギーの校正｜加速器のビームエネルギーを確かめる方法
 description: 静電加速器のビームのエネルギーが表示値とどれだけずれうるか、原子核反応の共鳴を使った端子電圧の校正の手順と、校正を照射実験でどう生かすかがわかります。
 status: review
-banner:
-  content: このページは確認中です（Claude が出典と照合済み・著者の確認前）。誤りに気づいたら GitHub の Issue で教えてください。
 sources:
   - 'Toyama S et al. Nucl. Instrum. Methods Phys. Res. B 572 (2026) 166006. doi:10.1016/j.nimb.2026.166006'
   - 'Hellborg R (Ed.). Electrostatic Accelerators: Fundamentals and Applications. Springer (2005), Ch. 1'
