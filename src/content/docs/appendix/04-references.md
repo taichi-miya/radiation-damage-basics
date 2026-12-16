@@ -13,7 +13,7 @@ sidebar:
 
 このページはスクリプト（scripts/build_references.py）で各ページから作っています。
 
-全 138 件。
+全 145 件。
 
 - Amekura H, Khan SA, Kulriya PK, Kabiraj D. Irradiation temperature dependence of shape elongation of metal nanoparticles in silica: counterevidence to ion hammering related scenario. *Quantum Beam Sci.* 7 (2023) 12. doi:10.3390/qubs7020012  
   引用：[照射誘起流動・クリープ](../../ceramics/phenomena/03-radiation-induced-flow/)
@@ -41,6 +41,8 @@ sidebar:
   引用：[ZrO₂・YSZ（ジルコニア）](../../ceramics/materials/04-zro2-ysz/)
 - Bolse W, Peteves SD, Saris FW. Modification of engineering silicon nitride ceramics by energetic-ion bombardment. *Appl. Phys. A* 58 (1994) 493–502.  
   引用：[窒化物（Si₃N₄・AlN・UN）](../../ceramics/materials/07-nitrides/)
+- Bregliozzi G. Vacuum acceptance tests for particle accelerator equipment. In: Proceedings of the CAS-CERN Accelerator School: Vacuum for Particle Accelerators (2017, 2020 公開). arXiv:2006.10367  
+  引用：[真空とフランジ](../../experiments/practice/02-vacuum-flanges/)
 - Brenier R, Canut B, Gea L, Ramos SMM, Thevenard P, Rankin J, Romana L, Boatner LA. Plastic flow induced by ionization processes in ion-damaged MgO. *Nucl. Instrum. Methods Phys. Res. B* 80/81 (1993) 1210–1214. doi:10.1016/0168-583X(93)90768-2  
   引用：[照射誘起流動・クリープ](../../ceramics/phenomena/03-radiation-induced-flow/)
 - Brongersma ML, Snoeks E, Polman A. Temperature dependence of MeV heavy ion irradiation-induced viscous flow in SiO₂. *Appl. Phys. Lett.* 71 (1997) 1628–1630. doi:10.1063/1.119999  
@@ -53,6 +55,8 @@ sidebar:
   引用：[熱伝導の低下](../../ceramics/phenomena/05-thermal-conductivity/)、[窒化物（Si₃N₄・AlN・UN）](../../ceramics/materials/07-nitrides/)
 - Chauhan R, Pena M, Jiang W, et al. A study of electronic-stopping deficiencies in SRIM using high-energy nickel ion implantation into pure nickel and pure iron. *J. Nucl. Mater.* 633 (2026) 157044. doi:10.1016/j.jnucmat.2026.157044  
   引用：[SRIM/TRIM とは？二体衝突近似の仕組みと限界をわかりやすく解説](../../srim/01-what-is-srim/)
+- Chiggiato P. Outgassing properties of vacuum materials for particle accelerators. In: Proceedings of the CAS-CERN Accelerator School: Vacuum for Particle Accelerators (2017). arXiv:2006.07124  
+  引用：[真空とフランジ](../../experiments/practice/02-vacuum-flanges/)
 - Clinard FW Jr, Hurley GF, Hobbs LW, Rohr DL, Youngman RA. Structural performance of ceramics in a high-fluence fusion environment. LANL report LA-UR-83-2742 (1984).  
   引用：[機械特性の変化](../../ceramics/phenomena/06-mechanical/)、[Al₂O₃（アルミナ・サファイア）](../../ceramics/materials/02-al2o3/)、[MgAl₂O₄（スピネル）](../../ceramics/materials/03-mgal2o4/)
 - Clinard FW Jr, Hurley GF, Hobbs LW. Neutron irradiation damage in MgO, Al₂O₃ and MgAl₂O₄ ceramics. *J. Nucl. Mater.* 108–109 (1982) 655–670.  
@@ -62,15 +66,19 @@ sidebar:
 - Costantini J-M, Beuneu F. Threshold displacement energy in yttria-stabilized zirconia. *Phys. Status Solidi C* 4 (2007) 1258–1263. doi:10.1002/pssc.200673752  
   引用：[ZrO₂・YSZ（ジルコニア）](../../ceramics/materials/04-zro2-ysz/)、[E_d の表](../../appendix/03-ed-table/)
 - Crespillo ML, Graham JT, Zhang Y, Weber WJ. Temperature measurements during high flux ion beam irradiations. *Rev. Sci. Instrum.* 87 (2016) 024902. doi:10.1063/1.4941720  
-  引用：[温度の測り方](../../experiments/practice/04-temperature/)
+  引用：[試料の加熱](../../experiments/practice/03-heating/)、[温度の測り方](../../experiments/practice/04-temperature/)
 - Dienst W. Reduction of the mechanical strength of Al₂O₃, AlN and SiC under neutron irradiation. *J. Nucl. Mater.* 191–194 (1992) 555–559.  
   引用：[Al₂O₃（アルミナ・サファイア）](../../ceramics/materials/02-al2o3/)、[窒化物（Si₃N₄・AlN・UN）](../../ceramics/materials/07-nitrides/)
 - Ewing RC, Wang LM, Weber WJ. Amorphization of complex ceramics by heavy-particle irradiations. *MRS Proc.* 373 (1994) 347. doi:10.1557/PROC-373-347  
   引用：[非晶質化](../../ceramics/phenomena/01-amorphization/)
 - García Ferré F, Mairov A, Ceseracciu L, Serruys Y, Trocellier P, Baumier C, Kaïtasov O, Brescia R, Gastaldi D, Vena P, Beghi MG, Beck L, Sridharan K, Di Fonzo F. Radiation endurance in Al₂O₃ nanoceramics. *Sci. Rep.* 6 (2016) 33478. doi:10.1038/srep33478  
   引用：[Al₂O₃（アルミナ・サファイア）](../../ceramics/materials/02-al2o3/)
+- Ge Z, Yan D, Lei P, Yun D. A comprehensive review of high burn-up structure formation in UO₂: mechanisms, interactions, and future directions. *Nanomaterials* 15 (2025) 325. doi:10.3390/nano15050325  
+  引用：[UO₂（酸化物燃料）](../../ceramics/materials/06-uo2/)
 - Halliburton LE, Koumvakalis N, Markes ME, Martin JJ. Radiation effects in crystalline SiO₂: the role of aluminum. *J. Appl. Phys.* 52 (1981) 3565–3574. doi:10.1063/1.329138  
   引用：[SiO₂（石英とシリカガラス）](../../ceramics/materials/05-sio2/)
+- Harrick Scientific Products. What are the properties of different optical materials?（光学材料の性質の表）  
+  引用：[窓材料](../../experiments/practice/05-windows/)
 - Hasegawa A, Abe K, Morozumi S. Microhardness testing of molybdenum irradiated by He ions. *J. Nucl. Mater.* 133–134 (1985) 657–661.  
   引用：[照射材の機械試験](../../experiments/testing/01-mechanical-tests/)
 - Hellborg R (Ed.). *Electrostatic Accelerators: Fundamentals and Applications*. Springer (2005), Ch. 1 Accelerators – an Introduction. ISBN 978-3-540-23983-3  
@@ -151,10 +159,14 @@ sidebar:
   引用：[はじき出しとカスケード](../../basics/03-displacement-cascade/)、[SRIM/TRIM とは？二体衝突近似の仕組みと限界をわかりやすく解説](../../srim/01-what-is-srim/)、[SRIM で dpa を計算する方法](../../srim/05-analysis/)
 - Norgett MJ, Robinson MT, Torrens IM. A proposed method of calculating displacement dose rates. *Nucl. Eng. Des.* 33 (1975) 50–54. doi:10.1016/0029-5493(75)90035-7  
   引用：[はじき出しとカスケード](../../basics/03-displacement-cascade/)、[SRIM の Quick calculation と Full cascade の違い](../../srim/03-calculation-modes/)
+- Notari L, Pasquali M, Carra F, Losasso M, Tomut M. Materials adopted for particle beam windows in relevant experimental facilities. Phys. Rev. Accel. Beams 27 (2024) 024801. doi:10.1103/PhysRevAccelBeams.27.024801  
+  引用：[窓材料](../../experiments/practice/05-windows/)
 - Nozawa T ほか. Japanese activities of the R&D on silicon carbide composites in the broader approach period and beyond. *J. Nucl. Mater.* 511 (2018) 582–590. doi:10.1016/j.jnucmat.2018.05.045  
   引用：[SiC（炭化ケイ素）](../../ceramics/materials/01-sic/)
 - Okada N, Ohkubo T, Maruyama I, Murakami K, Suzuki K. Characterization of irradiation-induced novel voids in α-quartz. *AIP Adv.* 10 (2020) 125212. doi:10.1063/5.0029299  
   引用：[SiO₂（石英とシリカガラス）](../../ceramics/materials/05-sio2/)
+- Olander DR. *Fundamental Aspects of Nuclear Reactor Fuel Elements*. TID-26711-P1, Energy Research and Development Administration (1976), Ch. 11–15.  
+  引用：[UO₂（酸化物燃料）](../../ceramics/materials/06-uo2/)
 - Otani K, Chen X, Hutchinson JW, Chervinsky JF, Aziz MJ. Three-dimensional morphology evolution of SiO₂ patterned films under MeV ion irradiation. *J. Appl. Phys.* 100 (2006) 023535. doi:10.1063/1.2215269  
   引用：[照射誘起流動・クリープ](../../ceramics/phenomena/03-radiation-induced-flow/)
 - Ozawa K, Nozawa T, Katoh Y, Hinoki T, Kohyama A. Mechanical properties of advanced SiC/SiC composites after neutron irradiation. *J. Nucl. Mater.* 367–370 (2007) 713–718. doi:10.1016/j.jnucmat.2007.03.033  
@@ -175,6 +187,8 @@ sidebar:
   引用：[機械特性の変化](../../ceramics/phenomena/06-mechanical/)
 - Rueanngoen A. Neutron irradiation induced damage of silicon nitride-related ceramics and their recovery behavior. 東京工業大学 博士論文（要約）, 甲第9469号 (2014).  
   引用：[窒化物（Si₃N₄・AlN・UN）](../../ceramics/materials/07-nitrides/)
+- Seidel M. Accelerator vacuum. In: Proceedings of the CAS-CERN Accelerator School: Introduction to Accelerator Physics (2021). arXiv:2105.07675  
+  引用：[真空とフランジ](../../experiments/practice/02-vacuum-flanges/)
 - Shamatova A, Abdullaev A, Tkhorzhevskiy I, O'Connell J, Sekerbayev K, Kuznetsov A, Weber WJ, Zhang Y, Wang Y, Utegulov Z. Thermal transport resilience in radiation-tolerant nano-engineered SiC. *J. Materiomics* (2026) 101358. doi:10.1016/j.jmat.2026.101358  
   引用：[熱伝導の低下](../../ceramics/phenomena/05-thermal-conductivity/)
 - Shin C, Jin H, Sung H, Kim DJ, Choi YS, Oh K. Evaluation of irradiation effects on fracture strength of silicon carbide using micropillar compression tests. *Exp. Mech.* 53 (2013) 687–697. doi:10.1007/s11340-012-9678-1  
@@ -274,7 +288,7 @@ sidebar:
 - Ziegler JF. SRIM Setup（`_SRIM Setup Message.pdf`）. SRIM-2013 に同梱。  
   引用：[SRIM のインストールと使い方入門](../../srim/00-install/)、[SRIM のよくあるエラーと対処法（FAQ）](../../srim/07-faq/)
 - Zinkle SJ, Kinoshita C. Defect production in ceramics. *J. Nucl. Mater.* 251 (1997) 200–217. doi:10.1016/S0022-3115(97)00224-9  
-  引用：[セラミックスに特有の論点](../../ceramics/01-ceramics-specific/)、[Al₂O₃（アルミナ・サファイア）](../../ceramics/materials/02-al2o3/)、[E_d の表](../../appendix/03-ed-table/)
+  引用：[セラミックスに特有の論点](../../ceramics/01-ceramics-specific/)、[Al₂O₃（アルミナ・サファイア）](../../ceramics/materials/02-al2o3/)、[UO₂（酸化物燃料）](../../ceramics/materials/06-uo2/)、[E_d の表](../../appendix/03-ed-table/)
 - Zinkle SJ, Snead LL. Influence of irradiation spectrum and implanted ions on the amorphization of ceramics. ORNL report (1996). doi:10.2172/270452  
   引用：[非晶質化](../../ceramics/phenomena/01-amorphization/)、[照射誘起膨張](../../ceramics/phenomena/02-swelling/)、[Al₂O₃（アルミナ・サファイア）](../../ceramics/materials/02-al2o3/)
 - Zinkle SJ. Effect of irradiation spectrum on the microstructural evolution in ceramic insulators. Fusion Materials Semiannual Progress Report (1995) 331–345.  

@@ -1,0 +1,41 @@
+---
+// 固体の核分裂生成物による UO₂ の膨張の内訳（Olander 1976, Table 12.6 の値。Mo はすべて金属と仮定）。
+import Figure from './Figure.astro';
+const rows = [
+	{ n: '酸化物として溶け込む元素（Zr の一部、Nb、Y、希土類）', y: 0.683, r: 1.0 },
+	{ n: '金属の析出物（Mo、Ru、Tc、Rh、Pd）', y: 0.503, r: 0.36 },
+	{ n: 'Ba と Sr（ジルコン酸塩として析出）', y: 0.149, r: 1.74 },
+	{ n: 'Cs、Rb、I、Te', y: 0.238, r: 0.76 },
+];
+const L = 300, R = 600, top = 40, rh = 34, sx = (v: number) => L + (v / 0.8) * (R - L);
+---
+<Figure caption="固体の核分裂生成物による UO₂ の膨張の内訳。核分裂 1 回で、核分裂生成物の原子が 2 個でき、U の原子（UO₂ 1 分子）が 1 個減る。棒は、それぞれのグループの原子が、核分裂 1 回あたりに占める体積（UO₂ 1 分子の体積を 1 とする）。図にないそのほかの元素（約 0.02）を含めた合計は 1.32 で、減った UO₂ 1 分子の分（1）を引いた 0.32 が増えた体積になる。燃焼度 1 at.% あたり 0.32% の膨張にあたる。Mo がすべて酸化物になると、0.47% に増える。核分裂生成物が燃料の中で動かないと仮定した見積もりで、揮発しやすい Cs などが外へ移る分は考えていない。" source="Anselin（1969）の計算。Olander 1976（Table 12.6 と §12.7）にまとめられた値から作成。">
+	<svg viewBox="0 0 640 230" class="rd-fps" role="img" aria-label="固体の核分裂生成物による膨張の内訳">
+		{[0, 0.2, 0.4, 0.6, 0.8].map((v) => (
+			<g>
+				<line x1={sx(v)} x2={sx(v)} y1={top - 6} y2={top + rows.length * rh} class="grid" />
+				<text x={sx(v)} y={top - 12} class="tk">{v.toFixed(1)}</text>
+			</g>
+		))}
+		<text x={(L + R) / 2} y="14" class="lb">核分裂 1 回あたりの体積（UO₂ 1 分子 = 1）</text>
+		{rows.map((r, k) => (
+			<g>
+				<text x={L - 8} y={top + k * rh + 20} class="nm">{r.n}</text>
+				<rect x={L} y={top + k * rh + 8} width={sx(r.y * r.r) - L} height="16" class="bar" />
+				<text x={sx(r.y * r.r) + 6} y={top + k * rh + 20} class="val">{(r.y * r.r).toFixed(2)}</text>
+			</g>
+		))}
+		<text x={L} y={top + rows.length * rh + 30} class="sum">そのほかの元素を含めた合計 1.32 − 減った UO₂ 1.00 = 0.32</text>
+	</svg>
+</Figure>
+
+<style>
+	.rd-fps { width: 100%; height: auto; font-family: inherit; }
+	.grid { stroke: var(--sl-color-gray-6); stroke-width: 1; }
+	.tk { fill: var(--sl-color-gray-3); font-size: 12px; text-anchor: middle; }
+	.lb { fill: var(--sl-color-gray-2); font-size: 13px; text-anchor: middle; }
+	.nm { fill: var(--sl-color-gray-2); font-size: 12px; text-anchor: end; }
+	.val { fill: var(--sl-color-gray-2); font-size: 12px; }
+	.sum { fill: var(--sl-color-white); font-size: 12.5px; }
+	.bar { fill: color-mix(in srgb, var(--sl-color-text-accent) 30%, transparent); stroke: var(--sl-color-text-accent); stroke-width: 1; }
+</style>
