@@ -85,7 +85,7 @@ sidebar:
   引用：[エネルギーの校正](../../experiments/accelerators/04-energy-calibration/)、[電流と照射量の測り方](../../experiments/practice/01-beam-current-fluence/)
 - Hellborg R (Ed.). *Electrostatic Accelerators: Fundamentals and Applications*. Springer (2005), Preface, Ch. 1 Accelerators – an Introduction. ISBN 978-3-540-23983-3  
   引用：[加速器の種類](../../experiments/accelerators/01-accelerator-types/)
-- Holzer BJ. Introduction to transverse beam dynamics. In: Proceedings of the CAS-CERN Accelerator School: Advanced Accelerator Physics (2013). arXiv:1404.0923  
+- Holzer BJ. Introduction to transverse beam dynamics. In: Bailey R (ed.), CAS-CERN Accelerator School: Ion Sources, Senec, Slovakia, 2012. CERN-2013-007 (2013) pp. 27–45. doi:10.5170/CERN-2013-007.27. arXiv:1404.0923  
   引用：[ビームの輸送と制御](../../experiments/accelerators/03-beam-transport/)
 - IAEA. CRP success story: Towards the standardization of small specimen test techniques for fusion applications (F13017) (2022). https://www.iaea.org/node/102702  
   引用：[照射材の機械試験](../../experiments/testing/01-mechanical-tests/)
