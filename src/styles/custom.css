@@ -165,3 +165,35 @@ ol.rd-refs li:target { box-shadow: inset 2px 0 0 var(--sl-color-text-accent); }
 }
 .rd-cite-card[hidden] { display: none; }
 .rd-cite-card .rd-cite-num { color: var(--sl-color-gray-3); margin-inline-end: 0.4em; }
+
+/* トップの説明文：画像を置いていないので 1 列にし、パソコン幅では 1 行で */
+@media (min-width: 50rem) {
+	.hero { grid-template-columns: 100%; }
+	.hero .copy > * { max-width: none; }
+	.hero .tagline { white-space: nowrap; }
+}
+
+/* 余白：全体に広めに（行間・段落の間・見出しの上・本文の左右・目次の行） */
+:root {
+	--sl-line-height: 1.95;
+	--sl-content-gap-y: 1.4rem;
+	--sl-content-pad-x: 1.25rem;
+	--sl-nav-height: 4rem;
+}
+@media (min-width: 50rem) {
+	:root { --sl-content-pad-x: 2.75rem; }
+}
+.content-panel { padding-block: 2.25rem; }
+.sl-markdown-content :not(h1, h2, h3, h4, h5, h6) + h2:not(:where(.not-content *)) { margin-top: 2.6em; }
+.sl-markdown-content :not(h1, h2, h3, h4, h5, h6) + :is(h3, h4, h5, h6):not(:where(.not-content *)) { margin-top: 2em; }
+.sl-markdown-content li + li:not(:where(.not-content *)) { margin-top: 0.5rem; }
+.sl-markdown-content :is(th, td):not(:where(.not-content *)) { padding: 0.7rem 1rem; }
+.sl-markdown-content .starlight-aside { padding-block: 0.6rem; }
+
+/* 左の目次：行と部の間を広く */
+.sidebar-content { padding-top: 1.5rem; }
+.sidebar-content a { padding-block: 0.42em; }
+.sidebar-content .top-level > li + li { margin-top: 1rem; }
+/* 右の目次：行の間を広く */
+.right-sidebar-panel { padding-top: 1.5rem; }
+starlight-toc a { padding-block: 0.4rem; }
