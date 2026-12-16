@@ -1,0 +1,124 @@
+---
+title: 電子励起効果とイオントラック｜速い重イオンが通った跡
+description: 速い重イオンや核分裂片が絶縁体に残す細長い損傷（イオントラック）と表面の盛り上がり（ナノヒロック）を、TEM の写真、しきい値と熱スパイクのモデル、非晶質になる材料とならない材料の違い、入射の向きの効果の順に説明します。
+status: review
+sources:
+  - '石川法人, 田口富嗣, 大久保成彰. 高速重イオン照射したセラミックスにおける照射損傷メカニズム. しょうとつ 18 (3) (2021) 43–55'
+  - 'Ishikawa N, Taguchi T, Ogawa H. Comprehensive understanding of hillocks and ion tracks in ceramics irradiated with swift heavy ions. Quantum Beam Sci. 4 (2020) 43. doi:10.3390/qubs4040043'
+  - 'Ishikawa N, Fukuda S, Nakajima T, Ogawa H, Fujimura Y, Taguchi T. Ion tracks and nanohillocks created in natural zirconia irradiated with swift heavy ions. Materials 17 (2024) 547. doi:10.3390/ma17030547'
+  - 'Amekura H, Narumi K, Chiba A, Hirano Y, Yamada K, Yamamoto S, Saitoh Y. Incident angle dependent formation of ion tracks in quartz crystal with C60+ ions: big ions in small channels. Quantum Beam Sci. 6 (2022) 4. doi:10.3390/qubs6010004'
+  - 'Toulemonde M, Balanzat E, Bouffard S, Grob JJ, Hage-Ali M, Stoquert JP. Damage induced by high electronic stopping power in SiO2 quartz. Nucl. Instrum. Methods Phys. Res. B 46 (1990) 64–68'
+  - 'Ishikawa N, Taguchi T, Okubo N. Hillocks created for amorphizable and non-amorphizable ceramics irradiated with swift heavy ions: TEM study. Nanotechnology 28 (2017) 445708'
+  - 'Weber WJ, Duffy DM, Thomé L, Zhang Y. The role of electronic energy loss in ion beam modification of materials. Curr. Opin. Solid State Mater. Sci. 19 (2015) 1–11. doi:10.1016/j.cossms.2014.09.003'
+sidebar:
+  label: 電子励起効果とイオントラック
+  order: 4
+---
+
+import PaperFigure from '../../../../components/figures/PaperFigure.astro';
+import ThermalSpikeCalc from '../../../../components/figures/ThermalSpikeCalc.astro';
+
+<div class="rd-summary">
+
+<p class="rd-summary-title">このページの要点</p>
+
+数十 MeV 以上の速い重イオンはおもに電子を励起してエネルギーを失います。絶縁体のセラミックスでは、この電子の励起が通り道に沿った細長い損傷（イオントラック）を残します。
+
+- **しきい値**：トラックができるのは、電子的阻止能 $S_e$ がある値を超えたときだけ。
+- **熱スパイク**：通り道のまわりが一瞬で融点を超えて溶け、冷えて固まった跡がトラックになる、という考え方で、多くの材料のトラックの太さを説明できる。
+- **材料による違い**：溶けた部分がそのまま非晶質になる材料と、冷えるあいだに結晶に戻る材料がある。戻る材料では、トラックは細く、結晶のままになる。
+- **ナノヒロック**：表面には、溶けた物質が押し出されてできる直径 10 nm ほどの盛り上がりが残る。
+- **入射の向き**：結晶の向きにそって入ると、トラックが長くなることがある。
+
+</div>
+
+## 電子的阻止が主になるイオン
+
+イオンが固体の中で失うエネルギーは、原子核との衝突（核的阻止）と、電子の励起（電子的阻止）に分けられます（「阻止能」のページ）。数十 MeV 以上の重いイオン（速い重イオン、swift heavy ion）では、電子的阻止がほとんどすべてを占めます。原子炉の燃料の中でできる核分裂片も、100 MeV ほどの速い重イオンです（石川ら 2021）。
+
+金属では、励起された電子のエネルギーが自由電子ですぐに広がることや、金属の結合では原子が並び直しやすいことから、トラックはできにくくなります（Ishikawa ら 2020）。絶縁体のセラミックスでは、通り道に沿った狭い範囲に、密にエネルギーがたまります。その結果、原子をはじき出す衝突がほとんどなくても、イオンの通り道に沿って細長い損傷が残ります。これをイオントラック（ion track）と呼びます（石川ら 2021）。イオントラックは穴ではなく、格子の乱れた部分や、欠陥の集まりです。
+
+電子の励起による損傷の効率は電子的阻止能に対して大きく非線形です。Toulemonde ら（1990）は石英（α-SiO₂）にいろいろなイオンを当て、同じ吸収線量あたりの損傷の効率が、電子的阻止能が大きくなると 4 桁以上増え、電子線を当てたときより 5 桁大きくなることを示しました。電子の励起が狭い範囲に密に集まると効く、ということです。
+
+## イオントラックの見え方
+
+イオントラックは透過電子顕微鏡（TEM）で見えます。照射の向きから見ると円く、斜めから見ると線のように見えます（石川ら 2021）。Ishikawa ら（2020）は薄い試料に 200 MeV の Au イオンを斜め 45° で当て、トラックと表面の盛り上がりを同じ視野で観察しました。
+
+<PaperFigure src="ishikawa2020_fig1.png" alt="LiNbO3、ZrSiO4、GGG にできたイオントラックの TEM 像。斜めに走る線がトラック" caption="200 MeV の Au イオンを斜めに当てた (a) LiNbO₃、(b) ZrSiO₄、(c) Gd₃Ga₅O₁₂（GGG）の TEM 像（明視野、低い倍率）。斜めに走る線の 1 本 1 本が、イオン 1 個のトラック。これらの材料では、トラックは通り道に沿って一様な非晶質の柱になる。白い線は 50 nm。" source="Ishikawa N, Taguchi T, Ogawa H. Quantum Beam Sci. 4 (2020) 43, Fig. 1. doi:10.3390/qubs4040043" changes="図をそのまま掲載" />
+
+非晶質になる材料のトラックの直径は、次のとおりです（Ishikawa ら 2020, Table 1）。
+
+| 材料 | トラックの直径 [nm] | ヒロックの直径 [nm] | ヒロックの高さ [nm] | $S_e$ [keV/nm] |
+|---|---|---|---|---|
+| LiNbO₃ | 11.7 ± 1.3 | 13.2 ± 1.5 | 5.8 ± 1.2 | 28.1 |
+| ZrSiO₄ | 9.5 ± 0.5 | 11.6 ± 1.1 | 5.3 ± 0.8 | 29.6 |
+| Gd₃Ga₅O₁₂ | 11.3 ± 0.9 | 14.7 ± 2.0 | 4.7 ± 1.0 | 34.2 |
+
+（200 MeV Au、斜め 45°、室温、1 × 10¹¹ ions/cm²）
+
+同じくらいの電子的阻止能でも、核子 1 個あたりのエネルギーが低い（速度が遅い）イオンのほうがトラックは太くなります。これを速度効果と呼びます。遅いイオンがはじき出す電子はエネルギーが小さく遠くまで飛ばないので、狭い範囲にエネルギーが集まるためと考えられています（Ishikawa ら 2017）。たとえば ZrSiO₄ では、2.9 GeV の Pb（$S_e$ = 33.6 keV/nm）で約 8 nm なのに、200 MeV の Au（29.6 keV/nm）で 9.5 nm でした（Ishikawa ら 2020）。
+
+## しきい値と熱スパイク
+
+トラックがなぜできるかには、いくつかの考え方がありますが、最も有力なのは熱スパイクのモデルです（石川ら 2021）。イオンが電子を励起し、そのエネルギーが電子から原子の振動に移って、通り道のまわりが融点を超えて溶けます。溶けた部分は周りに熱を奪われてピコ秒（10⁻¹² s）ほどの短い時間で固まり、その跡がトラックになる、という考え方です。
+
+電子と原子の温度を別々に扱って熱の伝わり方を解く非弾性熱スパイクのモデル（二温度モデル）と、より簡単な解析的なモデルがあります（Ishikawa ら 2017）。解析的なモデル（Szenes のモデル）では、溶ける範囲の半径 $R_e$ は次のように表されます（Ishikawa ら 2024, Eq. 3–5）。$S_e$ がしきい値 $S_{et}$ より小さいときは溶けず、$R_e = 0$ です。
+
+$$
+R_e^2 = a(0)^2 \ln\frac{S_e}{S_{et}} \quad (S_{et} \le S_e < 2.7S_{et}), \qquad
+R_e^2 = \frac{a(0)^2 S_e}{2.7S_{et}} \quad (S_e > 2.7S_{et})
+$$
+
+$$
+S_{et} = \frac{\pi \rho c\,(T_m - T_\mathrm{ir})\,a(0)^2}{g}
+$$
+
+$S_{et}$ はトラックができ始める電子的阻止能（しきい値）、$\rho$ は密度、$c$ は比熱、$T_m$ は融点、$T_\mathrm{ir}$ は照射の温度、$a(0)$ は温まる範囲の半径（絶縁体で 4.5 nm）、$g$ は電子的阻止のうち熱になる割合（核子あたり 2 MeV より遅いイオンで 0.4、8 MeV より速いイオンで 0.17）です（Ishikawa ら 2024; Ishikawa ら 2017）。融点が高く、体積あたりの熱容量（密度と比熱の積）の大きい材料ほど、しきい値が高くなります。この計算で求まるのは溶ける範囲の大きさで、非晶質になる材料ではそれがトラックの太さになります。結晶に戻る材料では、トラックはこれより細くなります（次の節）。
+
+<ThermalSpikeCalc />
+
+## 非晶質になる材料とならない材料
+
+熱スパイクのモデルは、溶けた部分がそのまま非晶質になる材料（Y₃Fe₅O₁₂、ZrSiO₄、LiNbO₃、Gd₃Ga₅O₁₂ など）では、トラックの太さとしきい値をよく予測します。一方、CaF₂、CeO₂、UO₂ などでは、トラックがモデルの予測より細く、内側も非晶質にならず、結晶の並びがほぼ残ります。MgO では、トラックが見えにくいほど損傷が回復します（石川ら 2021）。
+
+石川ら（2021）は、これらの材料でも一度は溶け、冷えるあいだに周りの結晶をお手本にして結晶に戻る（再結晶化する）と考えています。結晶に戻りきらなかった中心の細い部分だけが、トラックとして残ります。照射に強い材料とは、溶けないのではなく、溶けても結晶に戻る力が強い材料だ、という見方です。その性質として、イオン結合が強いことと、結晶の構造が単純なことを挙げています（石川ら 2021）。結合の性質と非晶質化の関係は、「セラミックスに特有の論点」と「非晶質化」のページでも説明しました。
+
+<PaperFigure src="ishikawa2020_fig8.png" alt="4 種類の材料でトラックとヒロックができる過程の模式図" caption="トラックとヒロックができる過程の模式図。①通り道が溶け、表面に押し出される。②内側が固まる。③表面に出た部分が固まる。(a) CeO₂ と (b) フッ化物では、内側も表面も結晶に戻る（トラックは細い）。(a) では表面の盛り上がりが球の形に、(b) では半球の形になる。(c) SrTiO₃ では、内側は結晶に戻るが表面の盛り上がりは非晶質になる。(d) 非晶質になる材料では、どちらも非晶質になる。" source="Ishikawa N, Taguchi T, Ogawa H. Quantum Beam Sci. 4 (2020) 43, Fig. 8. doi:10.3390/qubs4040043" changes="図をそのまま掲載" />
+
+SrTiO₃ はその中間です。同じ 200 MeV の Au（$S_e$ = 28.6 keV/nm）で、トラックの直径は 3〜5 nm と細く結晶に戻っていますが、表面の盛り上がりは 12〜15 nm で非晶質でした。表面から酸素が抜けて、結晶に戻りにくくなった可能性が挙げられています（Ishikawa ら 2020）。
+
+### 結晶の向きを映すトラック
+
+単斜晶の天然のジルコニア（ZrO₂）に 340 MeV の Au イオンを当てると、トラックは非晶質にならず、幅約 10 nm のひずんだ領域として見えました。多くの結晶粒で、トラックの断面は円ではなく長方形で、辺は結晶の特定の面に沿っていました。このひずみは、溶けた部分が結晶の向きに沿って結晶に戻るときに残ったものと考えられています。中心にはそれより細い、まわりより密度の低い芯がありました。溶けた物質が表面に押し出された跡です（Ishikawa ら 2024）。
+
+<PaperFigure src="ishikawa2024_fig2.png" alt="天然ジルコニアのイオントラックの TEM 像。長方形や平行四辺形のひずみのコントラストが並ぶ" caption="340 MeV の Au イオンを垂直に当てた天然のジルコニアの TEM 像（明視野）。トラックが、円ではなく長方形や平行四辺形のひずみのコントラストとして見える。(a) の左の挿入図は母材の格子（(−111) 面の間隔 0.317 nm）、右の挿入図は単斜晶の結晶の模型。" source="Ishikawa N, Fukuda S, Nakajima T, Ogawa H, Fujimura Y, Taguchi T. Materials 17 (2024) 547, Fig. 2. doi:10.3390/ma17030547" changes="図をそのまま掲載" />
+
+## ナノヒロック：表面の盛り上がり
+
+トラックが表面に出るところには、直径 10 nm ほどの盛り上がり（ナノヒロック）ができます。溶けた部分は体積が増えるので、表面の側に押し出されるためです（石川ら 2021）。以前は原子間力顕微鏡（AFM）で測られていましたが、探針の先の丸みがヒロックと同じくらいの大きさなので、高さは正しく測れても、直径を大きく見積もっていました。たとえば Y₃Fe₅O₁₂ では、トラックの直径の 1.5〜4.8 倍と報告されていました（石川ら 2021）。石川らは薄い試料に斜めにイオンを当て、試料の端にできたヒロックを TEM で横から見る方法で、ヒロックとトラックの大きさを直接比べました。
+
+<PaperFigure src="ishikawa2020_fig3.png" alt="LiNbO3、ZrSiO4、GGG の表面にできたナノヒロックの TEM 像" caption="200 MeV の Au イオンを斜めに当てた (a) LiNbO₃、(b) ZrSiO₄、(c) GGG の試料の端にできたヒロックの TEM 像（明視野、高い倍率）。表面から鐘のような形の盛り上がりが出ている。白い線は 20 nm。" source="Ishikawa N, Taguchi T, Ogawa H. Quantum Beam Sci. 4 (2020) 43, Fig. 3. doi:10.3390/qubs4040043" changes="図をそのまま掲載" />
+
+非晶質になる材料では、ヒロックの直径はトラックとほぼ同じで、少しだけ大きく、高さは直径のほぼ半分でした（Ishikawa ら 2020）。結晶に戻る材料では、ヒロックの直径は熱スパイクで予測される溶ける範囲と一致し、トラックだけが細くなっていました（石川ら 2021）。表面に押し出された部分は結晶に戻っても外形の大きさは変わりません。一方、内側のトラックは周りから結晶に戻るので細くなります。ヒロックの大きさは、一度溶けたことを示す手がかりの 1 つです。
+
+## 入射の向きと結晶の向き
+
+結晶の中には、原子の列のあいだにすき間（チャネル）が並んでいる方向があります。その向きにそって入ったイオンは原子にあまりぶつからずに深く進みます（チャネリング）。Amekura ら（2022）は 60 個の C 原子からなるクラスターイオン C₆₀ を石英に当て、石英の c 軸にそって入射したとき（0°）と、7° 傾けたときでトラックの長さを比べました。
+
+<PaperFigure src="amekura2022_fig2.png" alt="6 MeV の C60 イオンを当てた石英の断面の TEM 像。0 度入射ではトラックが長く、7 度入射では短い" caption="6 MeV の C₆₀ イオンを 5 × 10¹¹ ions/cm² 当てた石英の断面の TEM 像。(a) 入射の角度 0°（c 軸にそって入射）、(b) 7°。表面の Pt の印から下に、トラックが並んでいる。0° ではトラックが長く、7° では短い。" source="Amekura H, Narumi K, Chiba A, Hirano Y, Yamada K, Yamamoto S, Saitoh Y. Quantum Beam Sci. 6 (2022) 4, Fig. 2. doi:10.3390/qubs6010004" changes="図をそのまま掲載" />
+
+C₆₀ は全体で 6 MeV（C 原子 1 個あたり 100 keV）と遅いイオンですが、60 個の C 原子が同時に入るので電子的阻止能が足し合わさり（約 18 keV/nm）、トラックができます。6 MeV の C₆₀ では、トラックの平均の長さは 0° で 202 ± 30 nm、7° で 124 ± 19 nm と、約 2 倍違いました。C₆₀ の直径（0.7 nm）は石英の大きいほうのチャネル（約 0.49 nm）より大きいので、ふつうのチャネリングとは違いますが、似た効果が出ています（Amekura ら 2022）。また、C₆₀ は固体の中で原子との衝突でばらばらになり、小さなかけら（C 原子 7 個より少ないもの）になると電子的阻止能がしきい値（約 2 keV/nm）を下回ります。そのため、イオンが止まる深さ（約 400 nm）より手前でトラックは途切れます。c 軸にそって入ると、原子との衝突が減ってばらばらになりにくく、深くまでトラックが続くと考えられます（Amekura ら 2022）。単原子のイオンでは、チャネリングすると電子的阻止能も下がるので、損傷はかえって減ります（Toulemonde ら 1990）。
+
+## 回復にも効く電子の励起
+
+電子の励起は損傷をつくるだけではありません。SiC のように、電子的阻止能が数 keV/nm 以上のイオンを当てると、完全には非晶質になっていない損傷が回復する材料もあります（Weber ら 2015）。損傷と回復のどちらが起こるかは、材料と電子的阻止能の大きさで変わります。詳しくは「セラミックスに特有の論点」のページで説明しました。
+
+## 参考文献
+
+- Amekura H, Narumi K, Chiba A, Hirano Y, Yamada K, Yamamoto S, Saitoh Y. Incident angle dependent formation of ion tracks in quartz crystal with C₆₀⁺ ions: big ions in small channels. *Quantum Beam Sci.* 6 (2022) 4. doi:10.3390/qubs6010004
+- Ishikawa N, Taguchi T, Ogawa H. Comprehensive understanding of hillocks and ion tracks in ceramics irradiated with swift heavy ions. *Quantum Beam Sci.* 4 (2020) 43. doi:10.3390/qubs4040043
+- Ishikawa N, Taguchi T, Okubo N. Hillocks created for amorphizable and non-amorphizable ceramics irradiated with swift heavy ions: TEM study. *Nanotechnology* 28 (2017) 445708.
+- Ishikawa N, Fukuda S, Nakajima T, Ogawa H, Fujimura Y, Taguchi T. Ion tracks and nanohillocks created in natural zirconia irradiated with swift heavy ions. *Materials* 17 (2024) 547. doi:10.3390/ma17030547
+- Toulemonde M, Balanzat E, Bouffard S, Grob JJ, Hage-Ali M, Stoquert JP. Damage induced by high electronic stopping power in SiO₂ quartz. *Nucl. Instrum. Methods Phys. Res. B* 46 (1990) 64–68.
+- Weber WJ, Duffy DM, Thomé L, Zhang Y. The role of electronic energy loss in ion beam modification of materials. *Curr. Opin. Solid State Mater. Sci.* 19 (2015) 1–11. doi:10.1016/j.cossms.2014.09.003
+- 石川法人, 田口富嗣, 大久保成彰. 高速重イオン照射したセラミックスにおける照射損傷メカニズム. *しょうとつ* 18 (3) (2021) 43–55.

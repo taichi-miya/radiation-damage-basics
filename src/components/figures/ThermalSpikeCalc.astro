@@ -1,0 +1,83 @@
+---
+// 解析的熱スパイクモデル（Szenes）によるトラックの直径：Ishikawa ら 2024, Eq. 1–5。
+// S_et = π ρ c T0 a(0)² / g、T0 = Tm − Tirr。R_e² = a(0)² ln(Se/S_et)（Se < 2.7 S_et）、R_e² = a(0)² Se / (2.7 S_et)（Se > 2.7 S_et）。
+// 初期値は同じ論文の単斜晶 ZrO₂（ρ = 5680 kg/m³、c = 0.47 kJ/(K·kg)、Tm = 2988 K、a(0) = 4.5 nm、g = 0.4、340 MeV Au で Se = 36.1 keV/nm → D = 12.3 nm）。
+import Figure from './Figure.astro';
+---
+<Figure caption="解析的な熱スパイクのモデルで、溶ける範囲の直径（非晶質になる材料ではトラックの直径）を計算する。電子的阻止能 S<sub>e</sub> がしきい値 S<sub>et</sub> を超えると、通り道のまわりが融点を超えて溶け、直径は S<sub>e</sub> とともに大きくなる。初期値は単斜晶 ZrO₂（照射温度は室温として 300 K）で、340 MeV の Au（S<sub>e</sub> = 36.1 keV/nm）では直径 12.3 nm になる。ZrO₂ は結晶に戻る材料なので、実際に見えるのは幅約 10 nm のひずみの領域とナノヒロック。物性値を書き換えると、ほかの材料でも見積もれる。" source="Ishikawa ら 2024, Eq. 1–5（Szenes のモデル）と、同じ論文の ZrO₂ の物性値から計算。" wide>
+	<div class="rd-tsc">
+		<div class="row">
+			<label><span>S<sub>e</sub> [keV/nm]</span><input data-k="se" type="number" step="0.1" value="36.1" /></label>
+			<label><span>密度 ρ [kg/m³]</span><input data-k="rho" type="number" value="5680" /></label>
+			<label><span>比熱 c [J/(K·kg)]</span><input data-k="c" type="number" value="470" /></label>
+			<label><span>融点 T<sub>m</sub> [K]</span><input data-k="tm" type="number" value="2988" /></label>
+			<label><span>照射温度 [K]</span><input data-k="ti" type="number" value="300" /></label>
+			<label><span>効率 g</span><input data-k="g" type="number" step="0.01" value="0.4" /></label>
+			<label><span>a(0) [nm]</span><input data-k="a" type="number" step="0.1" value="4.5" /></label>
+		</div>
+		<div class="out" aria-live="polite">
+			<div><span class="k">しきい値 S<sub>et</sub></span><span class="v" data-o="set">–</span></div>
+			<div><span class="k">溶ける範囲の直径</span><span class="v strong" data-o="d">–</span></div>
+		</div>
+		<svg viewBox="0 0 640 260" class="plot" role="img" aria-label="電子的阻止能とトラックの直径のグラフ">
+			<g data-o="g"></g>
+			<path data-o="c" class="c" />
+			<circle data-o="p" r="5" class="pt" />
+			<text x="345" y="252" class="ax">電子的阻止能 S<tspan font-size="10" dy="3">e</tspan><tspan dy="-3"> [keV/nm]</tspan></text>
+			<text x="16" y="120" class="ax" transform="rotate(-90 16 120)">溶ける範囲の直径 [nm]</text>
+		</svg>
+	</div>
+</Figure>
+
+<script>
+	const KEV = 1.602e-16;
+	const L = 70, R = 620, T = 10, B = 215, XM = 60, YM = 20;
+	const X = (s: number) => L + (s / XM) * (R - L), Y = (d: number) => B - (d / YM) * (B - T);
+	const diam = (se: number, set: number, a: number) => {
+		if (se <= set) return 0;
+		const r2 = se < 2.7 * set ? a * a * Math.log(se / set) : (a * a * se) / (2.7 * set);
+		return 2 * Math.sqrt(r2);
+	};
+	for (const root of document.querySelectorAll<HTMLElement>('.rd-tsc')) {
+		const q = (k: string) => Number(root.querySelector<HTMLInputElement>(`[data-k="${k}"]`)!.value);
+		const o = (k: string) => root.querySelector<SVGElement & HTMLElement>(`[data-o="${k}"]`)!;
+		let g = '';
+		for (let s = 0; s <= XM; s += 10) g += `<line x1="${X(s)}" x2="${X(s)}" y1="${T}" y2="${B}" class="gl"/><text x="${X(s)}" y="${B + 18}" class="tk">${s}</text>`;
+		for (let d = 0; d <= YM; d += 5) g += `<line x1="${L}" x2="${R}" y1="${Y(d)}" y2="${Y(d)}" class="gl"/><text x="${L - 6}" y="${Y(d) + 4}" class="tk end">${d}</text>`;
+		o('g').innerHTML = g;
+		const run = () => {
+			const a = q('a'), t0 = q('tm') - q('ti');
+			const ok = q('g') > 0 && t0 > 0 && a > 0;
+			const set = !ok ? NaN : (Math.PI * q('rho') * q('c') * t0 * (a * 1e-9) ** 2) / q('g') / KEV / 1e9; // keV/nm
+			const se = q('se'), d = diam(se, set, a);
+			o('set').textContent = Number.isFinite(set) ? `${set.toFixed(1)} keV/nm` : '–';
+			o('d').textContent = !ok ? '入力を確かめてください' : d > 0 ? `${d.toFixed(1)} nm` : 'できない（S_e がしきい値より小さい）';
+			let p = '';
+			for (let i = 0; i <= 300; i++) { const s = (XM * i) / 300; p += `${i ? 'L' : 'M'}${X(s).toFixed(1)},${Y(Math.min(YM, diam(s, set, a))).toFixed(1)}`; }
+			o('c').setAttribute('d', p);
+			const pt = o('p'); pt.setAttribute('cx', String(X(Math.min(XM, se)))); pt.setAttribute('cy', String(Y(Math.min(YM, d))));
+		};
+		root.addEventListener('input', run);
+		run();
+	}
+</script>
+
+<style>
+	.rd-tsc { width: 100%; max-width: 44rem; font-size: var(--sl-text-sm); }
+	.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: 0.6rem 0.9rem; }
+	label { display: flex; flex-direction: column; gap: 0.25rem; color: var(--sl-color-gray-2); }
+	input { font: inherit; color: var(--sl-color-white); background: var(--sl-color-bg); border: 1px solid var(--sl-color-gray-5); border-radius: 0.25rem; padding: 0.3rem 0.4rem; min-width: 0; }
+	input:focus-visible { outline: 2px solid var(--sl-color-text-accent); outline-offset: 1px; }
+	.out { margin-top: 0.8rem; display: grid; gap: 0.3rem; }
+	.out div { display: flex; justify-content: space-between; border-bottom: 1px dotted var(--sl-color-gray-5); padding-bottom: 0.2rem; }
+	.k { color: var(--sl-color-gray-2); }
+	.v { color: var(--sl-color-white); font-variant-numeric: tabular-nums; }
+	.v.strong { color: var(--sl-color-text-accent); font-weight: 700; }
+	.plot { width: 100%; height: auto; margin-top: 0.6rem; font-family: inherit; }
+	.plot :global(.gl) { stroke: var(--sl-color-gray-6); stroke-width: 1; }
+	.plot :global(.tk) { fill: var(--sl-color-gray-3); font-size: 12px; text-anchor: middle; }
+	.plot :global(.tk.end) { text-anchor: end; }
+	.ax { fill: var(--sl-color-gray-2); font-size: 13px; text-anchor: middle; }
+	.c { fill: none; stroke: var(--sl-color-text-accent); stroke-width: 2.5; }
+	.pt { fill: var(--sl-color-bg); stroke: var(--sl-color-text-accent); stroke-width: 2.5; }
+</style>
