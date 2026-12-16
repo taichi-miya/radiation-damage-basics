@@ -1,0 +1,109 @@
+---
+title: 微小試験｜ナノインデンテーション・マイクロピラー・マイクロカンチレバーで照射層を測る
+description: イオン照射でできる薄い損傷層の機械的な性質を測る微小試験を、押し込み試験の基本、押し込み寸法効果と Nix–Gao のプロット、下地の影響、断面の押し込みとひずみ速度ジャンプ、マイクロピラー圧縮、マイクロカンチレバーとピラーの割裂による破壊靱性の順に説明します。
+status: review
+sources:
+  - 'Pethica JB. Microhardness tests with penetration depths less than ion implanted layer thickness. In: Proc. 3rd Int. Conf. on Modification of Surface Properties of Metals by Ion Implantation, UMIST, Manchester (1982) 147–156'
+  - 'Xiao X, Yu L. Nano-indentation of ion-irradiated nuclear structural materials: a review. Nucl. Mater. Energy 22 (2020) 100721. doi:10.1016/j.nme.2019.100721'
+  - 'Kasada R, Konishi S, Hamaguchi D, Ando M, Tanigawa H. Evaluation of strain-rate sensitivity of ion-irradiated austenitic steel using strain-rate jump nanoindentation tests. Fusion Eng. Des. 109–111 (2016) 1507–1510. doi:10.1016/j.fusengdes.2015.11.041'
+  - 'Ast J, Ghidelli M, Durst K, Göken M, Sebastiani M, Korsunsky AM. A review of experimental approaches to fracture toughness evaluation at the micro-scale. Mater. Des. 173 (2019) 107762. doi:10.1016/j.matdes.2019.107762'
+  - 'Kasada R, Takayama Y, Yabuuchi K, Kimura A. A new approach to evaluate irradiation hardening of ion-irradiated ferritic alloys by nano-indentation techniques. Fusion Eng. Des. 86 (2011) 2658–2661'
+  - 'Was GS. Fundamentals of Radiation Materials Science: Metals and Alloys. Springer (2007), §12.2.8. ISBN 978-3-540-49471-3'
+  - 'Li J, Huang H, Lei G, Huang Q, Liu R, Li D, Yan L. Evolution of amorphization and nanohardness in SiC under Xe ion irradiation. J. Nucl. Mater. 454 (2014) 173–177. doi:10.1016/j.jnucmat.2014.07.036'
+  - '中野伸祐, 武藤俊介, 田辺哲朗. セラミック材料のイオン照射に伴う力学特性変化の微小押し込み試験法による評価. 日本金属学会誌 69 (2005) 815–824'
+  - 'Shin C, Jin H, Sung H, Kim DJ, Choi YS, Oh K. Evaluation of irradiation effects on fracture strength of silicon carbide using micropillar compression tests. Exp. Mech. 53 (2013) 687–697. doi:10.1007/s11340-012-9678-1'
+  - 'Leide AJ, Todd RI, Armstrong DEJ. Measurement of swelling-induced residual stress in ion implanted SiC, and its effect on micromechanical properties. Acta Mater. 196 (2020) 78'
+sidebar:
+  label: 微小試験
+  order: 2
+---
+
+import NixGaoPlot from '../../../../components/figures/NixGaoPlot.astro';
+
+<div class="rd-summary">
+
+<p class="rd-summary-title">このページの要点</p>
+
+イオン照射でできる損傷層は薄いので、その性質はごく小さな体積を変形させる微小試験で測ります。
+
+- **押し込み試験（ナノインデンテーション）**：荷重と押し込み深さを連続して測り、硬さと弾性率を求める。金属では、硬さは降伏応力のおよそ 3 倍。
+- **押し込み寸法効果**：浅い押し込みほど硬さが大きく出る。Nix–Gao のプロットで整理し、深い押し込みでの硬さを求める。
+- **下地の影響**：変形する範囲は押し込み深さの数倍に広がるので、押し込みが深いと照射していない下地の影響が入る。
+- **小さな試験片**：集束イオンビーム（FIB）で削り出した柱を押しつぶしたり、片持ちの梁を曲げたりして、強度や破壊靱性を測る。
+
+</div>
+
+試験の全体と、ふつうの大きさの試験片で測る方法は[「照射材の機械試験」](../../../experiments/testing/01-mechanical-tests/)のページで扱います。
+
+## なぜ微小試験か
+
+イオン照射で損傷ができるのは、多くの場合、表面から数 µm までです。軽いイオンを高いエネルギーで当てても、数十〜数百 µm です。ふつうの硬さ試験で押し込むと、圧子が損傷層を突き抜けて、下の照射していない部分の硬さを測ってしまいます。Pethica（1982）は、押し込みの深さを静電容量で連続して測る装置をつくり、厚さ約 200 nm のイオン注入層を、深さ 100 nm 以下の押し込みで測りました。今のナノインデンテーションの始まりの 1 つです。
+
+損傷層の性質を測るには、主に次の 2 つの方法があります。
+
+- **押し込み試験**：試料の表面や断面に、ダイヤモンドの圧子を押し込む。試料の準備が簡単で、多くの点を速く測れる。
+- **微小な試験片の試験**：FIB で損傷層から小さな柱や梁を削り出し、圧縮や曲げの試験をする。応力の状態が単純で、強度や破壊靱性を直接測れる。
+
+## 押し込み試験の基本
+
+ナノインデンテーションでは、三角錐のバーコビッチ圧子などを押し込みながら、荷重と深さを連続して記録します。硬さ $H$ は、最大の荷重 $F$ を圧子と試料の接触面積 $A$ で割った値です（$H = F/A$）。ナノインデンテーションでは、接触面積として、圧子の形と接触の深さから計算した投影面積を使います。押し込みながら小さな振動を加えて、深さとともに硬さと弾性率を連続して求める方法（連続剛性測定、CSM）もよく使われます。
+
+金属では、同じ単位で表した硬さは降伏応力のおよそ 3 倍になります（Tabor の関係、Was 2007, §12.2.8）。ただし、この係数は材料や圧子の形で変わり、照射で変形のしかたが変わると変わることもあります。
+
+照射した金属では同じ深さまで押し込むのに要る荷重が大きくなります。また、塑性変形が急に始まる現象（ポップイン）が、照射でできた欠陥の集まりが転位の源になるために、目立たなくなります（Xiao・Yu 2020）。硬い照射層が柔らかい下地の上にあると、圧痕のまわりに材料が盛り上がり（パイルアップ）、接触面積を小さく見積もってしまうことがあります。
+
+## 押し込み寸法効果と Nix–Gao のプロット
+
+均一な材料でも、浅く押し込むほど硬さが大きく出ます。これを押し込み寸法効果（indentation size effect、ISE）と呼びます。圧子の下で形の勾配に合わせて転位がたまる（幾何学的に必要な転位）ことが原因です。押し込み深さ $h$ での硬さ $H$ は、次の Nix–Gao の式で表せます（Xiao・Yu 2020, Eq. 2）。
+
+$$
+H = H_0\sqrt{1 + \frac{h^*}{h}}
+$$
+
+$H_0$ は押し込みが十分深いときの硬さ、$h^*$ は材料と圧子で決まる長さです。この式から、$H^2$ を $1/h$ に対して描くと直線になり、切片から $H_0$ が求まります。
+
+照射した試料では、このプロットがある深さで折れ曲がります。浅い押し込みでは照射層の直線に乗りますが、深くなって変形が下地に届くと、下地の直線へ近づくためです（Xiao・Yu 2020）。折れ曲がりより浅い点だけで直線を引けば、照射層の硬さを近似的に求められます。この方法は Kasada ら（2011）の研究にもとづきます（Xiao・Yu 2020）。照射層が下地より柔らかいと、折れ曲がりは逆向きになります。Li ら（2014）は、Xe イオンを当てた SiC で、照射層が硬いときは下向き、非晶質になって柔らかくなったときは上向きに折れ曲がることを示しました。ただし、Li らも書いているように、損傷が深さで変わる層に Nix–Gao の式を当てはめることには、理論の裏付けが十分ではありません。
+
+<NixGaoPlot />
+
+## 下地の影響と押し込みの深さ
+
+押し込みで塑性変形する範囲の半径は、多くの金属で押し込み深さの 5〜10 倍です（Xiao・Yu 2020）。セラミックスでは硬さに効く厚さを最大の押し込み深さの 3〜5 倍とする解析があります（中野ら 2005）。照射層だけの硬さを測るには、この範囲が照射層に収まる浅さで押し込む必要があります。押し込み深さと照射層の厚さの関係は、[「機械特性の変化」](../../../ceramics/phenomena/06-mechanical/)のページの動く図で確かめられます。
+
+損傷の量は深さで変わるので、浅い押し込みでも、さまざまな損傷の量を平均した値を測っていることになります。これを解くために、層を何層かに分けて有限要素法で解析する方法（中野ら 2005）や、試料の断面に押し込む方法があります。断面の押し込みでは、照射した面からの距離を変えながら同じ深さで押し込むので、押し込み寸法効果をそろえたまま、損傷の深さ分布に沿った硬さを測れます（Xiao・Yu 2020）。
+
+イオン照射した層は下地に押さえられて圧縮の残留応力を持つことがあり、この応力も見かけの硬さを大きくします（[「機械特性の変化」](../../../ceramics/phenomena/06-mechanical/)のページ）。
+
+## ひずみ速度を変える押し込み
+
+押し込みの速さを途中で急に変えると、硬さがひずみ速度にどれだけよるか（ひずみ速度感受性）を測れます。押し込みのひずみ速度は $\dot\varepsilon = \dot h/h$ で、ひずみ速度感受性は $m = d\ln H / d\ln\dot\varepsilon$ で表します（Kasada ら 2016）。Kasada ら（2016）は、10.5 MeV の Fe イオンを 300 °C で当てたオーステナイト鋼の単結晶にこの方法を使いました。硬さには押し込み寸法効果が出ましたが、$m$ にはほとんど出ませんでした。浅い押し込みでは、照射で硬くなるとともに、$m$ がわずかに小さくなりました。
+
+## マイクロピラー圧縮
+
+FIB や、リソグラフィとエッチングで、直径数 µm 以下の柱（マイクロピラー）をつくり、先の平らな圧子で押しつぶすのがマイクロピラー圧縮です。柱の中の応力はほぼ一様な圧縮なので、押し込み試験より解釈が簡単です。柱の横は自由な表面なので、下地からの押さえの影響も小さくなります。
+
+Shin ら（2013）は、SiC の柱をイオンが突き抜けるように照射して、照射した部分だけの圧縮の破壊強度を測りました（[「機械特性の変化」](../../../ceramics/phenomena/06-mechanical/)のページ）。柱をつくる FIB のイオン自体が表面に損傷を残すので、柱が小さいほどその影響に注意が要ります（Ast ら 2019）。
+
+## マイクロカンチレバーとピラーの割裂
+
+破壊靱性も小さな試験片で測れます（Ast ら 2019）。
+
+- **マイクロカンチレバー**：FIB で片持ちの梁をつくり、根もとに切り欠きを入れて、先端を押して曲げる。切り欠きから割れが進むときの荷重と梁の寸法から、破壊靱性を求める。2005 年ごろから使われ始めた。
+- **ピラーの割裂（pillar splitting）**：縦長の柱の上から鋭い圧子を押し込み、柱が割れる荷重 $P_c$ と柱の半径 $R$ から、$K_c = \gamma P_c / R^{3/2}$ で破壊靱性を求める。$\gamma$ は圧子の形と、材料の弾性率と硬さの比などで決まる係数で、有限要素法で求める。割れが不安定に進むほど脆い材料に向いている。
+
+マイクロカンチレバーは、残留応力を測るのにも使えます。Leide ら（2020）は、イオン照射した SiC の層から削り出した梁の曲がりを有限要素法で解析し、照射層の圧縮の残留応力を約 −3.9 GPa と求めました。
+
+FIB のイオンは、表面近くに損傷を残します（シリコンでは 30 keV のイオンで深さ約 50 nm まで）。それでも、FIB で入れた切り欠きから進む割れは、自然の割れとよく似たふるまいをすることが確かめられています。微小な試験片の破壊靱性は、大きな試験片の値と一致しないこともあり、試験片の大きさの効果を含めて調べられています（Ast ら 2019）。
+
+## 参考文献
+
+- Ast J, Ghidelli M, Durst K, Göken M, Sebastiani M, Korsunsky AM. A review of experimental approaches to fracture toughness evaluation at the micro-scale. *Mater. Des.* 173 (2019) 107762. doi:10.1016/j.matdes.2019.107762
+- Kasada R, Konishi S, Hamaguchi D, Ando M, Tanigawa H. Evaluation of strain-rate sensitivity of ion-irradiated austenitic steel using strain-rate jump nanoindentation tests. *Fusion Eng. Des.* 109–111 (2016) 1507–1510. doi:10.1016/j.fusengdes.2015.11.041
+- Kasada R, Takayama Y, Yabuuchi K, Kimura A. A new approach to evaluate irradiation hardening of ion-irradiated ferritic alloys by nano-indentation techniques. *Fusion Eng. Des.* 86 (2011) 2658–2661.
+- Leide AJ, Todd RI, Armstrong DEJ. Measurement of swelling-induced residual stress in ion implanted SiC, and its effect on micromechanical properties. *Acta Mater.* 196 (2020) 78.
+- Li J, Huang H, Lei G, Huang Q, Liu R, Li D, Yan L. Evolution of amorphization and nanohardness in SiC under Xe ion irradiation. *J. Nucl. Mater.* 454 (2014) 173–177. doi:10.1016/j.jnucmat.2014.07.036
+- Pethica JB. Microhardness tests with penetration depths less than ion implanted layer thickness. In: *Proc. 3rd Int. Conf. on Modification of Surface Properties of Metals by Ion Implantation*, UMIST, Manchester (1982) 147–156.
+- Shin C, Jin H, Sung H, Kim DJ, Choi YS, Oh K. Evaluation of irradiation effects on fracture strength of silicon carbide using micropillar compression tests. *Exp. Mech.* 53 (2013) 687–697. doi:10.1007/s11340-012-9678-1
+- Was GS. *Fundamentals of Radiation Materials Science: Metals and Alloys*. Springer (2007), §12.2.8 The Correlation Between Hardness and Yield Strength. ISBN 978-3-540-49471-3
+- Xiao X, Yu L. Nano-indentation of ion-irradiated nuclear structural materials: a review. *Nucl. Mater. Energy* 22 (2020) 100721. doi:10.1016/j.nme.2019.100721
+- 中野伸祐, 武藤俊介, 田辺哲朗. セラミック材料のイオン照射に伴う力学特性変化の微小押し込み試験法による評価. *日本金属学会誌* 69 (2005) 815–824.

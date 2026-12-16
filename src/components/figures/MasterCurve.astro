@@ -1,0 +1,85 @@
+---
+// マスターカーブ K_Jc(med) = 30 + 70 exp[0.019 (T - T0)]（Was 2007, Eq. 13.62）と、照射による T0 のずれ。
+import Figure from './Figure.astro';
+---
+<Figure caption="フェライト鋼の破壊靱性の中央値を温度に対して描いたマスターカーブ。基準温度 T0 は、厚さ 1 インチ（1T）の試験片で中央値が 100 MPa·m^1/2 になる温度。照射しても曲線の形はほとんど変わらず、T0 が高温側へずれるだけとみなせる（Wallin 1993）。この式が使えるのは、T0 の前後の遷移域。つまみで、照射前の T0 と、照射による T0 のずれ ΔT0 を変えられる。" source="Was 2007, Eq. 13.62 から計算。曲線の形が照射で変わらないことは Wallin 1993 による。" wide>
+	<div class="rd-mcv">
+		<div class="row">
+			<label class="sl"><span>照射前の T0：<b data-o="t0">–</b> °C</span><input type="range" data-k="t0" min="-120" max="0" step="5" value="-80" /></label>
+			<label class="sl"><span>照射による ΔT0：<b data-o="dt">–</b> °C</span><input type="range" data-k="dt" min="0" max="200" step="5" value="100" /></label>
+		</div>
+		<p class="out" aria-live="polite" data-o="msg"></p>
+		<svg viewBox="0 0 640 300" class="fig" role="img" aria-label="マスターカーブと照射によるずれ">
+			<g data-o="ax"></g>
+			<line data-o="h100" class="ref" />
+			<path data-o="c0" class="c0" />
+			<path data-o="c1" class="c1" />
+			<text x="350" y="292" class="lb">温度 [°C]</text>
+			<text x="16" y="140" class="lb" transform="rotate(-90 16 140)">破壊靱性の中央値 [MPa·m^1/2]</text>
+			<text data-o="l0" class="tag">照射前</text>
+			<text data-o="l1" class="tag acc">照射後</text>
+		</svg>
+	</div>
+</Figure>
+
+<script>
+	const L = 70, R = 610, T = 20, B = 250, TMIN = -200, TMAX = 200, KMAX = 300;
+	const px = (t: number) => L + ((t - TMIN) / (TMAX - TMIN)) * (R - L);
+	const py = (k: number) => B - (Math.min(k, KMAX) / KMAX) * (B - T);
+	const kmed = (t: number, t0: number) => 30 + 70 * Math.exp(0.019 * (t - t0));
+	const ns = 'http://www.w3.org/2000/svg';
+	const el = (tag: string, a: Record<string, string | number>, txt?: string) => {
+		const e = document.createElementNS(ns, tag);
+		for (const k in a) e.setAttribute(k, String(a[k]));
+		if (txt) e.textContent = txt;
+		return e;
+	};
+	for (const root of document.querySelectorAll<HTMLElement>('.rd-mcv')) {
+		const o = (s: string) => root.querySelector<SVGElement & HTMLElement>(`[data-o="${s}"]`)!;
+		const ax = o('ax');
+		ax.append(el('line', { x1: L, x2: R, y1: B, y2: B, class: 'ax' }), el('line', { x1: L, x2: L, y1: T, y2: B, class: 'ax' }));
+		for (let k = 0; k <= KMAX; k += 50) ax.append(el('line', { x1: L - 5, x2: L, y1: py(k), y2: py(k), class: 'ax' }), el('text', { x: L - 8, y: py(k) + 4, class: 'tk end' }, String(k)));
+		for (let t = TMIN; t <= TMAX; t += 50) ax.append(el('line', { x1: px(t), x2: px(t), y1: B, y2: B + 5, class: 'ax' }), el('text', { x: px(t), y: B + 18, class: 'tk' }, String(t)));
+		const h = o('h100'); h.setAttribute('x1', String(L)); h.setAttribute('x2', String(R)); h.setAttribute('y1', String(py(100))); h.setAttribute('y2', String(py(100)));
+		const curve = (t0: number) => {
+			let s = '';
+			for (let i = 0; i <= 160; i++) {
+				const t = TMIN + ((TMAX - TMIN) * i) / 160, k = kmed(t, t0);
+				if (k > KMAX) break;
+				s += `${s ? 'L' : 'M'}${px(t).toFixed(1)},${py(k).toFixed(1)}`;
+			}
+			return s;
+		};
+		const run = () => {
+			const t0 = Number(root.querySelector<HTMLInputElement>('[data-k="t0"]')!.value);
+			const dt = Number(root.querySelector<HTMLInputElement>('[data-k="dt"]')!.value);
+			o('t0').textContent = String(t0); o('dt').textContent = String(dt);
+			o('c0').setAttribute('d', curve(t0)); o('c1').setAttribute('d', curve(t0 + dt));
+			o('l0').setAttribute('x', String(px(t0) - 6)); o('l0').setAttribute('y', String(py(100) - 8));
+			o('l1').setAttribute('x', String(px(t0 + dt) + 6)); o('l1').setAttribute('y', String(py(100) + 18));
+			const kb = kmed(t0, t0 + dt);
+			o('msg').textContent = `T0 は ${t0} °C → ${t0 + dt} °C。照射前の T0（${t0} °C）での破壊靱性の中央値は 100 → ${Math.round(kb)} MPa·m^1/2。`;
+		};
+		root.addEventListener('input', run);
+		run();
+	}
+</script>
+
+<style>
+	.rd-mcv { width: 100%; max-width: 44rem; font-size: var(--sl-text-sm); }
+	.row { display: flex; flex-wrap: wrap; gap: 0.6rem 1.25rem; }
+	.sl { flex: 1; min-width: 12rem; display: flex; flex-direction: column; gap: 0.3rem; color: var(--sl-color-gray-2); }
+	.sl input { accent-color: var(--sl-color-text-accent); }
+	.sl b { color: var(--sl-color-white); font-variant-numeric: tabular-nums; }
+	.out { margin: 0.5rem 0 0; color: var(--sl-color-gray-2); }
+	.fig { width: 100%; height: auto; margin-top: 0.4rem; font-family: inherit; }
+	.fig :global(.ax) { stroke: var(--sl-color-gray-3); stroke-width: 1; }
+	.fig :global(.tk) { fill: var(--sl-color-gray-3); font-size: 12px; text-anchor: middle; }
+	.fig :global(.tk.end) { text-anchor: end; }
+	.lb { fill: var(--sl-color-gray-2); font-size: 13px; text-anchor: middle; }
+	.ref { stroke: var(--sl-color-gray-5); stroke-width: 1; stroke-dasharray: 3 3; }
+	.c0 { stroke: var(--sl-color-gray-3); stroke-width: 2; fill: none; }
+	.c1 { stroke: var(--sl-color-text-accent); stroke-width: 2.5; fill: none; }
+	.tag { fill: var(--sl-color-gray-2); font-size: 12px; text-anchor: end; }
+	.tag.acc { fill: var(--sl-color-text-accent); text-anchor: start; }
+</style>

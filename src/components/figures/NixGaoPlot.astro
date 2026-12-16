@@ -1,0 +1,78 @@
+---
+// Nix–Gao の H² – 1/h プロット（Xiao・Yu 2020, Eq. 2）と、照射層が薄いときの折れ曲がりの模式図。
+// 照射材：浅いところは照射層の Nix–Gao 直線、深くなると下地の直線へ近づく（重みは模式的）。数値は例。
+import Figure from './Figure.astro';
+---
+<Figure caption="押し込み寸法効果を表す Nix–Gao のプロット。硬さの 2 乗 H² を押し込み深さの逆数 1/h に対して描くと、均一な材料では直線になり、切片から深い押し込みでの硬さ H0 が求まる。照射した材料では、浅い（右側の）点は照射層の直線に乗るが、押し込みが深くなって変形が下地に届くと、下地の直線へ近づいて折れ曲がる。つまみで照射層の厚さを変えると、折れ曲がる位置が動く。数値はすべて例。" source="Nix–Gao の式は Xiao・Yu 2020（Eq. 2）による。折れ曲がりは同総説と Li ら 2014 の観察を模式的に表したもの。" wide>
+	<div class="rd-ng">
+		<label class="sl"><span>照射層の厚さ：<b data-o="t">–</b> µm</span><input type="range" data-k="t" min="1" max="4" step="0.1" value="2" /></label>
+		<p class="out" aria-live="polite" data-o="msg"></p>
+		<svg viewBox="0 0 640 300" class="fig" role="img" aria-label="Nix–Gao のプロット">
+			<g data-o="ax"></g>
+			<path data-o="u" class="u" />
+			<path data-o="ext" class="ext" />
+			<g data-o="pts"></g>
+			<text x="340" y="292" class="lb">1/h [µm⁻¹]（右ほど浅い押し込み）</text>
+			<text x="16" y="140" class="lb" transform="rotate(-90 16 140)">H² [GPa²]</text>
+			<circle cx="420" cy="196" r="4" class="pt" /><text x="430" y="200" class="lg">照射した材料（測定点の例）</text>
+			<line x1="412" x2="428" y1="214" y2="214" class="u" /><text x="430" y="218" class="lg">照射していない材料</text>
+			<line x1="412" x2="428" y1="232" y2="232" class="ext" /><text x="430" y="236" class="lg">浅い点からの外挿（照射層）</text>
+		</svg>
+	</div>
+</Figure>
+
+<script>
+	const L = 70, R = 610, T = 20, B = 250, X1 = 10, Y1 = 40;
+	const HS = 2, HI = 3, HSTAR = 0.3, F = 5;
+	const px = (x: number) => L + (x / X1) * (R - L);
+	const py = (y: number) => B - (Math.min(y, Y1) / Y1) * (B - T);
+	const ns = 'http://www.w3.org/2000/svg';
+	const el = (tag: string, a: Record<string, string | number>, txt?: string) => {
+		const e = document.createElementNS(ns, tag);
+		for (const k in a) e.setAttribute(k, String(a[k]));
+		if (txt) e.textContent = txt;
+		return e;
+	};
+	for (const root of document.querySelectorAll<HTMLElement>('.rd-ng')) {
+		const o = (s: string) => root.querySelector<SVGElement & HTMLElement>(`[data-o="${s}"]`)!;
+		const ax = o('ax');
+		ax.append(el('line', { x1: L, x2: R, y1: B, y2: B, class: 'ax' }), el('line', { x1: L, x2: L, y1: T, y2: B, class: 'ax' }));
+		for (let y = 0; y <= Y1; y += 10) ax.append(el('line', { x1: L - 5, x2: L, y1: py(y), y2: py(y), class: 'ax' }), el('text', { x: L - 8, y: py(y) + 4, class: 'tk end' }, String(y)));
+		for (let x = 0; x <= X1; x += 2) ax.append(el('line', { x1: px(x), x2: px(x), y1: B, y2: B + 5, class: 'ax' }), el('text', { x: px(x), y: B + 18, class: 'tk' }, String(x)));
+		const line = (h0: number) => `M${px(0)},${py(h0 * h0)}L${px(X1)},${py(h0 * h0 * (1 + HSTAR * X1))}`;
+		o('u').setAttribute('d', line(HS));
+		o('ext').setAttribute('d', line(HI));
+		const run = () => {
+			const t = Number(root.querySelector<HTMLInputElement>('[data-k="t"]')!.value);
+			o('t').textContent = t.toFixed(1);
+			const g = o('pts'); g.replaceChildren();
+			for (let i = 1; i <= 24; i++) {
+				const x = (X1 * i) / 25, h = 1 / x;
+				const w = F * h <= t ? 1 : Math.exp(-3 * ((F * h) / t - 1));
+				const H2 = (w * HI * HI + (1 - w) * HS * HS) * (1 + HSTAR * x);
+				g.append(el('circle', { cx: px(x), cy: py(H2), r: 3.5, class: 'pt' }));
+			}
+			const hc = t / F;
+			o('msg').textContent = `押し込みが深さ約 ${hc.toFixed(2)} µm（1/h ≈ ${(1 / hc).toFixed(1)} µm⁻¹）を超えると、変形が下地に届き始め、点が照射層の直線から外れる（変形の範囲を深さの 5 倍とした例）。`;
+		};
+		root.addEventListener('input', run);
+		run();
+	}
+</script>
+
+<style>
+	.rd-ng { width: 100%; max-width: 44rem; font-size: var(--sl-text-sm); }
+	.sl { display: flex; flex-direction: column; gap: 0.3rem; color: var(--sl-color-gray-2); max-width: 22rem; }
+	.sl input { accent-color: var(--sl-color-text-accent); }
+	.sl b { color: var(--sl-color-white); font-variant-numeric: tabular-nums; }
+	.out { margin: 0.5rem 0 0; color: var(--sl-color-gray-2); }
+	.fig { width: 100%; height: auto; margin-top: 0.4rem; font-family: inherit; }
+	.fig :global(.ax) { stroke: var(--sl-color-gray-3); stroke-width: 1; }
+	.fig :global(.tk) { fill: var(--sl-color-gray-3); font-size: 12px; text-anchor: middle; }
+	.fig :global(.tk.end) { text-anchor: end; }
+	.fig :global(.pt) { fill: color-mix(in srgb, var(--sl-color-text-accent) 50%, transparent); stroke: var(--sl-color-text-accent); stroke-width: 1; }
+	.lb { fill: var(--sl-color-gray-2); font-size: 13px; text-anchor: middle; }
+	.lg { fill: var(--sl-color-gray-2); font-size: 12px; }
+	.u { stroke: var(--sl-color-gray-3); stroke-width: 1.8; fill: none; }
+	.ext { stroke: var(--sl-color-text-accent); stroke-width: 1.2; stroke-dasharray: 5 4; fill: none; }
+</style>

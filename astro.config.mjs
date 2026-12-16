@@ -40,6 +40,7 @@ export default defineConfig({
 					{ label: '加速器とビーム', items: [{ autogenerate: { directory: 'experiments/accelerators' } }] },
 					{ label: '照射の実際', items: [{ autogenerate: { directory: 'experiments/practice' } }] },
 					{ label: '施設と中性子照射', items: [{ autogenerate: { directory: 'experiments/facilities' } }] },
+					{ label: '照射後の試験', items: [{ autogenerate: { directory: 'experiments/testing' } }] },
 				] },
 				{ label: '付録', collapsed: true, items: [{ autogenerate: { directory: 'appendix' } }] },
 			],

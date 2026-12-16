@@ -67,6 +67,10 @@ TREE = [
         ("02-neutron-irradiation", "中性子照射の方法"),
         ("03-research-reactors", "材料照射に使う研究用原子炉（常陽・JMTR・HFIR・BR2 など）"),
     ]),
+    ("experiments/testing", [
+        ("01-mechanical-tests", "照射材の機械試験"),
+        ("02-micro-tests", "微小試験"),
+    ]),
     ("appendix", [
         ("01-glossary", "用語集（日英対訳）"),
         ("02-symbols", "記号表"),
