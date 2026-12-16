@@ -1,0 +1,73 @@
+---
+// 押し込み試験の深さと照射層の厚さ。押し込みで変形する範囲（塑性域など、硬さに効く範囲）は押し込み深さ h の数倍に広がる。
+// 目安：金属で塑性域の半径は h の 5〜10 倍（Xiao・Yu 2020）、セラミックスで硬さに効く厚さは最大押し込み深さの 3〜5 倍（中野ら 2005）。
+import Figure from './Figure.astro';
+---
+<Figure caption="押し込み試験（ナノインデンテーション）で、照射した層だけの硬さを測るには、押し込みを浅くする必要がある。押し込みで塑性変形する範囲（硬さに効く範囲）は押し込み深さ h より何倍も深くまで広がり、照射していない下地まで届くと、測った硬さは下地の影響を受ける。つまみで押し込み深さと照射層の厚さを変えると、変形する範囲（濃い色）が照射層（網かけ）のどれだけを占めるかが分かる。何倍まで広がるかは材料と圧子で変わるので、倍率も変えられる。弾性率に効く弾性的なひずみはさらに遠くまで及ぶので、弾性率は硬さより浅い押し込みから下地の影響を受ける。" source="倍率の目安は Xiao・Yu 2020（金属で 5〜10 倍）と中野ら 2005（セラミックスで 3〜5 倍）、弾性率の話は Leide ら 2020 による。図は模式図。" wide>
+	<div class="rd-id">
+		<div class="row">
+			<label class="sl"><span>押し込み深さ h：<b data-o="h">–</b> nm</span><input type="range" data-k="h" min="50" max="1500" step="10" value="300" /></label>
+			<label class="sl"><span>照射層の厚さ：<b data-o="t">–</b> µm</span><input type="range" data-k="t" min="0.5" max="5" step="0.1" value="2" /></label>
+			<label class="sl"><span>変形が広がる倍率：<b data-o="f">–</b> 倍</span><input type="range" data-k="f" min="3" max="10" step="0.5" value="5" /></label>
+		</div>
+		<p class="out" aria-live="polite" data-o="msg"></p>
+		<svg viewBox="0 0 640 300" class="fig" role="img" aria-label="押し込み深さと照射層の模式図">
+			<defs>
+				<pattern id="rdid-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" class="hl" /></pattern>
+				<clipPath id="rdid-clip"><rect x="20" y="40" width="600" height="250" /></clipPath>
+			</defs>
+			<rect x="20" y="40" width="600" height="250" class="sub" />
+			<rect data-o="layer" x="20" y="40" width="600" height="0" fill="url(#rdid-hatch)" class="layer" />
+			<path data-o="zone" class="zone" clip-path="url(#rdid-clip)" />
+			<path data-o="tip" class="tip" />
+			<line x1="20" x2="620" y1="40" y2="40" class="surf" />
+			<text x="24" y="32" class="lb">表面</text>
+			<text data-o="ll" x="612" class="lb end">照射した層</text>
+			<text x="612" y="282" class="lb end">照射していない下地</text>
+		</svg>
+	</div>
+</Figure>
+
+<script>
+	const S = 50; // 1 µm を 50 px
+	for (const root of document.querySelectorAll<HTMLElement>('.rd-id')) {
+		const q = (k: string) => Number(root.querySelector<HTMLInputElement>(`[data-k="${k}"]`)!.value);
+		const o = (k: string) => root.querySelector<SVGElement & HTMLElement>(`[data-o="${k}"]`)!;
+		const run = () => {
+			const h = q('h') / 1000, t = q('t'), f = q('f');
+			o('h').textContent = String(q('h')); o('t').textContent = t.toFixed(1); o('f').textContent = f.toFixed(1);
+			const ly = Math.min(250, t * S);
+			o('layer').setAttribute('height', String(ly));
+			o('ll').setAttribute('y', String(40 + Math.min(ly, 240) - 6));
+			const cx = 320, hp = h * S, r = f * h * S;
+			o('zone').setAttribute('d', `M${cx - r},40 A${r},${r} 0 0 0 ${cx + r},40 Z`);
+			o('tip').setAttribute('d', `M${cx - hp * 2.8},40 L${cx},${40 + hp} L${cx + hp * 2.8},40`);
+			const reach = f * h;
+			o('msg').textContent = reach <= t
+				? `変形する範囲は深さ約 ${reach.toFixed(2)} µm まで。照射層（${t.toFixed(1)} µm）の中に収まっている。`
+				: `変形する範囲は深さ約 ${reach.toFixed(2)} µm まで。照射層（${t.toFixed(1)} µm）を超えて下地に届くので、測った硬さは下地の影響を受ける。`;
+			o('msg').classList.toggle('warn', reach > t);
+		};
+		root.addEventListener('input', run);
+		run();
+	}
+</script>
+
+<style>
+	.rd-id { width: 100%; max-width: 44rem; font-size: var(--sl-text-sm); }
+	.row { display: flex; flex-wrap: wrap; gap: 0.6rem 1.25rem; }
+	.sl { flex: 1; min-width: 11rem; display: flex; flex-direction: column; gap: 0.3rem; color: var(--sl-color-gray-2); }
+	.sl input { accent-color: var(--sl-color-text-accent); }
+	.sl b { color: var(--sl-color-white); font-variant-numeric: tabular-nums; }
+	.out { margin: 0.5rem 0 0; color: var(--sl-color-gray-2); }
+	.out.warn { color: var(--sl-color-text-accent); }
+	.fig { width: 100%; height: auto; margin-top: 0.4rem; font-family: inherit; }
+	.sub { fill: color-mix(in srgb, var(--sl-color-gray-6) 50%, transparent); }
+	.layer { stroke: none; }
+	.hl { stroke: color-mix(in srgb, var(--sl-color-text-accent) 45%, transparent); stroke-width: 2; }
+	.zone { fill: color-mix(in srgb, var(--sl-color-text-accent) 30%, transparent); stroke: var(--sl-color-text-accent); stroke-width: 1.5; }
+	.tip { fill: var(--sl-color-gray-2); stroke: var(--sl-color-white); stroke-width: 1; }
+	.surf { stroke: var(--sl-color-gray-2); stroke-width: 2; }
+	.lb { fill: var(--sl-color-gray-2); font-size: 12.5px; }
+	.lb.end { text-anchor: end; }
+</style>

@@ -1,0 +1,58 @@
+---
+// 照射による機械特性の変化を、いくつかの論文の値から並べた図（自作のまとめ）。
+// 中性子：Clinard ら 1984（EBR-II、曲げ強度）、Clinard ら 1985（EBR-II、ビッカース押し込みの破壊靱性）。
+// イオン：Li ら 2014（7 MeV Xe、室温、6H-SiC のナノ硬さ）、Leide ら 2020（Ne、300 °C、6H-SiC の硬さ。押さえによる残留応力を含む）。
+import Figure from './Figure.astro';
+const rows = [
+	{ g: '曲げ強度（中性子）', n: 'MgAl₂O₄ 単結晶（680 K）', v: 92, src: 'Clinard ら 1984' },
+	{ g: '', n: 'MgAl₂O₄ 単結晶（815 K）', v: 75, src: 'Clinard ら 1984' },
+	{ g: '', n: 'Al₂O₃ 単結晶（680 K）', v: 9, src: 'Clinard ら 1984' },
+	{ g: '', n: 'Al₂O₃ 単結晶（815 K）', v: -5, src: 'Clinard ら 1984' },
+	{ g: '', n: 'Si₃N₄ 多結晶（680 K）', v: -17, src: 'Clinard ら 1984' },
+	{ g: '', n: 'Si₃N₄ 多結晶（815 K）', v: -6, src: 'Clinard ら 1984' },
+	{ g: '破壊靱性（中性子）', n: 'Al₂O₃ 単結晶（1100 K）', v: 110, src: 'Clinard ら 1985' },
+	{ g: '硬さ（イオン）', n: '6H-SiC（室温、0.06 dpa）', v: 20.3, src: 'Li ら 2014' },
+	{ g: '', n: '6H-SiC（300 °C、残留応力を含む）', v: 15, src: 'Leide ら 2020' },
+	{ g: '', n: '6H-SiC（室温、2 dpa、非晶質）', v: (26.49 / 35.38 - 1) * 100, src: 'Li ら 2014' },
+	{ g: '弾性率（イオン）', n: '6H-SiC（300 °C）', v: -12, src: 'Leide ら 2020' },
+];
+const L = 330, R = 610, X0 = -40, X1 = 120, T = 24, H = 30;
+const x = (v: number) => L + ((v - X0) / (X1 - X0)) * (R - L);
+---
+<Figure caption="照射による機械特性の変化（照射前に対する %）を、論文の値から並べた図。中性子照射では、MgAl₂O₄ の曲げ強度が大きく上がり、Al₂O₃ の破壊靱性は 2 倍ほどになった。一方、Al₂O₃ の曲げ強度はほとんど変わらず、Si₃N₄ の曲げ強度は下がった。イオン照射した SiC の硬さは、照射量が少ないうちは上がり、非晶質になると下がる。300 °C の Ne 照射では弾性率が下がり、硬化には、照射した層が押さえられてできる圧縮の残留応力が含まれる。材料、照射、測り方がそれぞれ違うので、細かな大小の比較はできない。" source="Clinard ら 1984（Table 1）、Clinard ら 1985（Table 1）、Li ら 2014、Leide ら 2020 の値から作成。曲げ強度は 3〜6 本の試験の平均で、ばらつきは示していない。Al₂O₃ は 2 種類のうち 1 種類の単結晶の値。" wide>
+	<svg viewBox={`0 0 640 ${T + rows.length * H + 44}`} role="img" aria-label="照射による機械特性の変化" class="rd-mc">
+		{[-40, 0, 40, 80, 120].map((t) => (
+			<g>
+				<line x1={x(t)} x2={x(t)} y1={T - 6} y2={T + rows.length * H} class={t === 0 ? 'zero' : 'gl'} />
+				<text x={x(t)} y={T + rows.length * H + 18} class="tk">{t > 0 ? `+${t}` : t}</text>
+			</g>
+		))}
+		<text x={(L + R) / 2} y={T + rows.length * H + 38} class="ax">照射による変化 [%]</text>
+		{rows.map((r, i) => {
+			const y = T + i * H;
+			const a = x(Math.min(0, r.v)), b = x(Math.max(0, r.v));
+			return (
+				<g>
+					{r.g && <text x="8" y={y + H / 2 + 4} class="grp">{r.g}</text>}
+					<text x={L - 8} y={y + H / 2 + 4} class="nm">{r.n}</text>
+					<rect x={a} y={y + 7} width={b - a} height={H - 14} class={r.v < 0 ? 'neg' : 'pos'} />
+					<text x={r.v < 0 ? a - 4 : b + 4} y={y + H / 2 + 4} class={`val ${r.v < 0 ? 'end' : ''}`}>{r.v > 0 ? '+' : ''}{Math.round(r.v)}</text>
+				</g>
+			);
+		})}
+	</svg>
+</Figure>
+
+<style>
+	.rd-mc { font-family: inherit; }
+	.gl { stroke: var(--sl-color-gray-6); stroke-width: 1; }
+	.zero { stroke: var(--sl-color-gray-3); stroke-width: 1.5; }
+	.tk { fill: var(--sl-color-gray-3); font-size: 12px; text-anchor: middle; }
+	.ax { fill: var(--sl-color-gray-2); font-size: 13px; text-anchor: middle; }
+	.grp { fill: var(--sl-color-text-accent); font-size: 12.5px; font-weight: 700; }
+	.nm { fill: var(--sl-color-white); font-size: 12.5px; text-anchor: end; }
+	.val { fill: var(--sl-color-gray-2); font-size: 12px; }
+	.val.end { text-anchor: end; }
+	.pos { fill: color-mix(in srgb, var(--sl-color-text-accent) 55%, transparent); }
+	.neg { fill: var(--sl-color-gray-4); }
+</style>

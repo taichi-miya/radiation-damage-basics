@@ -1,0 +1,121 @@
+---
+title: 機械特性の変化｜硬さ・強度・破壊靱性はどう変わるか
+description: 照射によるセラミックスの硬さ、強度、破壊靱性、弾性率の変化を、硬化と非晶質化による軟化、中性子照射での強度と靱性の例、イオン照射の薄い層を押し込み試験で測るときの注意（下地と残留応力）、ガラスの強靱化の順に説明します。
+status: review
+sources:
+  - 'Clinard FW Jr, Hurley GF, Hobbs LW, Rohr DL, Youngman RA. Structural performance of ceramics in a high-fluence fusion environment. LANL report LA-UR-83-2742 (1984)'
+  - 'Clinard FW Jr, Hurley GF, Youngman RA, Hobbs LW. The effect of elevated-temperature neutron irradiation on fracture toughness of ceramics. LANL report LA-UR-84-3137 (1985)'
+  - 'Li J, Huang H, Lei G, Huang Q, Liu R, Li D, Yan L. Evolution of amorphization and nanohardness in SiC under Xe ion irradiation. J. Nucl. Mater. 454 (2014) 173–177. doi:10.1016/j.jnucmat.2014.07.036'
+  - '中野伸祐, 武藤俊介, 田辺哲朗. セラミック材料のイオン照射に伴う力学特性変化の微小押し込み試験法による評価. 日本金属学会誌 69 (2005) 815–824'
+  - 'Leide AJ, Todd RI, Armstrong DEJ. Measurement of swelling-induced residual stress in ion implanted SiC, and its effect on micromechanical properties. Acta Mater. 196 (2020) 78'
+  - 'Leide AJ, Todd RI, Armstrong DEJ. Effect of ion irradiation on nanoindentation fracture and deformation in silicon carbide. JOM 73 (2021) 1617–1628. doi:10.1007/s11837-021-04636-8'
+  - 'Shin C, Jin H, Sung H, Kim DJ, Choi YS, Oh K. Evaluation of irradiation effects on fracture strength of silicon carbide using micropillar compression tests. Exp. Mech. 53 (2013) 687–697. doi:10.1007/s11340-012-9678-1'
+  - 'Xiao X, Yu L. Nano-indentation of ion-irradiated nuclear structural materials: a review. Nucl. Mater. Energy 22 (2020) 100721. doi:10.1016/j.nme.2019.100721'
+  - 'Ren X ほか. Irradiation-induced toughening of calcium aluminoborosilicate glasses. Mater. Today Commun. 31 (2022) 103649. doi:10.1016/j.mtcomm.2022.103649'
+sidebar:
+  label: 機械特性の変化
+  order: 6
+---
+
+import PaperFigure from '../../../../components/figures/PaperFigure.astro';
+import MechChanges from '../../../../components/figures/MechChanges.astro';
+import IndentDepth from '../../../../components/figures/IndentDepth.astro';
+
+<div class="rd-summary">
+
+<p class="rd-summary-title">このページの要点</p>
+
+照射はセラミックスの硬さ、強度、破壊靱性、弾性率を変えます。変わる向きは材料、温度、照射量でさまざまです。
+
+- **硬化と軟化**：SiC や石英では、照射量が少ないうちは点欠陥や欠陥の集まりで硬くなり、結合が切れて非晶質になるにつれて柔らかくなる。
+- **強度と靱性**：中性子照射で、MgAl₂O₄ の曲げ強度や Al₂O₃ の破壊靱性が上がった例もある。膨らみ方の違う部分がある材料は、境目から壊れることがある。
+- **薄い層の測り方**：イオン照射の層は薄いので、押し込みを浅くしないと、照射していない下地の影響を受ける。
+- **残留応力**：照射した層は下地に押さえられて圧縮の応力を持ち、見かけの硬さや割れにくさを大きくする。中性子照射の結果と同じとは限らない。
+- **ガラス**：照射で柔らかくなりながら、割れにくくなるガラスもある。
+
+</div>
+
+## セラミックスの機械特性と照射
+
+金属の照射による変化では転位の動きにくさ（硬化）と延びにくさ（脆化）が中心でした（「特性の変化」のページ）。セラミックスは、室温で引っ張ったり曲げたりすると、ほとんど延びずに割れます。そのため、次の性質の変化が問題になります。ただし、押し込みのように周りから押さえられた変形では、セラミックスでも転位が動いて局所的に塑性変形します。硬さが照射で変わるのは、このためです。
+
+- **硬さ**：押し込みに対する変形のしにくさ。
+- **強度**：壊れるまでに耐えられる応力。セラミックスでは表面や内部の小さな傷から割れが広がって壊れることが多い。
+- **破壊靱性**：割れが広がりにくい性質。
+- **弾性率**：弾性的な変形のしにくさ。
+
+<MechChanges />
+
+## 硬化と、非晶質化による軟化
+
+低い温度で非晶質になりやすい SiC や石英では、照射量が少ないうちは、点欠陥や欠陥の集まりが転位の動きを妨げて硬くなります。照射量が増えると、弾き出しで原子どうしの結合が切れたり組み替わったりして、柔らかくなる効果が強まり、やがて非晶質になります（Li ら 2014; 中野ら 2005）。非晶質にならない材料や温度では、このような軟化は起こりません。
+
+Li ら（2014）は 6H 型の SiC の単結晶に 7 MeV の Xe イオンを室温で当て、硬さを測りました。
+
+- 0.06 dpa で硬さは最も大きくなり、35.4 GPa から 42.6 GPa へ約 20% 上がりました。
+- 0.06〜0.2 dpa では、硬さはほぼ変わりませんでした。この範囲では、まだ非晶質の部分は見られませんでした。
+- 0.6 dpa で非晶質の小さな島が現れ、硬くなる効果と柔らかくなる効果が釣り合って、硬さは照射前とほぼ同じになりました。硬さが同じでも、損傷がないわけではありません。
+- 2 dpa で照射した層は完全に非晶質になり、硬さは 26.5 GPa に下がりました。
+
+中野ら（2005）も He イオンを当てた SiC と石英（α-quartz）で、0.1〜0.2 dpa ほどまで硬くなった後に柔らかくなり、柔らかくなり始める照射量が非晶質化の照射量に対応することを示しました。反対に、もともと非晶質の溶融シリカは、はじめに柔らかくなった後、少し硬くなり、約 1.5 dpa より上では照射した石英の硬さと重なりました（中野ら 2005）。
+
+## 中性子照射での強度と靱性
+
+Clinard ら（1984; 1985）は高速炉 EBR-II でセラミックスに中性子を約 2×10²⁶ n/m²（0.1 MeV 以上）まで当て、強度と破壊靱性を測りました。照射温度は、曲げ強度の試験が 680 K と 815 K、破壊靱性の試験が 925〜1100 K です。
+
+- **MgAl₂O₄（スピネル）**：点欠陥の再結合が強く、体積はほとんど変わりませんでした。曲げ強度は単結晶で 680 K の照射で 92%、815 K で 75% 上がりました。
+- **Al₂O₃（単結晶）**：680 K と 815 K の照射では、体積が約 3.3〜3.5% 増えましたが、曲げ強度に大きな変化はありませんでした。1100 K の照射では、破壊靱性が 2.1 倍になりました。このとき、結晶の向きにそろってボイドが並んでいました。割れがボイドとぶつかって向きを変えたり、枝分かれしたりして、進みにくくなったと考えられています。
+- **Si₃N₄（多結晶）**：体積が約 1% 増え、曲げ強度は 680 K の照射で 17%、815 K で 6% 下がりました。815 K の低下はばらつきの範囲かもしれないとされています。
+- **SiC と黒鉛を重ねた複合材料**：SiC は膨らみ、黒鉛は縮んだので、試料が反り、層のあいだがほぼ完全にはがれました。
+
+最後の例のように、膨らみ方の違う部分が隣り合うと、その境目に応力がかかり、壊れやすくなります。多結晶の Al₂O₃ のように、結晶の向きによって膨らみ方が違う材料では、結晶粒の境目がはがれることがあります（Clinard ら 1984）。膨張は「照射誘起膨張」のページで扱います。
+
+## イオン照射の薄い層を測る
+
+イオン照射で損傷ができるのは、多くの場合、表面から数百 nm〜数 µm までです（イオンとエネルギーによっては数十 µm）。しかも、損傷の量は深さで変わり、表面より少し深い所で最も多くなります。そのため、照射した層の性質は細い圧子で浅く押し込む試験（ナノインデンテーション）や、小さな柱を削り出して押しつぶす試験（マイクロピラー圧縮）で測ります。
+
+### 押し込みの深さ
+
+押し込んで変形する範囲は、押し込みの深さの何倍も深くまで広がります。金属では、変形する範囲の半径が押し込み深さの 5〜10 倍になるとされています（Xiao・Yu 2020）。セラミックスでは硬さに効く厚さを、最大の押し込み深さの 3〜5 倍とする解析があります（中野ら 2005）。変形する範囲が照射していない下地まで届くと、測った硬さは、照射した層と下地の平均のような値になります。
+
+<IndentDepth />
+
+押し込みが浅いと、もともと硬さが大きく出る効果（押し込み寸法効果）もあります。照射した層だけの硬さを求めるため、深さごとの硬さをモデルで解析したり（Li ら 2014; Xiao・Yu 2020）、層を何層かに分けて有限要素法で解析したりします（中野ら 2005）。試料の断面に、照射した面からの距離を変えて、同じ押し込み深さで押し込んでいく方法もあります。押し込み寸法効果をそろえたまま、損傷の量の違う所を比べられます（Xiao・Yu 2020）。
+
+### マイクロピラー圧縮
+
+Shin ら（2013）は CVD の SiC に、電子線リソグラフィとエッチングで、直径約 0.65 µm、高さ約 1.4 µm の小さな柱をたくさん作り、5.4 MeV の Si イオンを 673 K で当ててから押しつぶしました。イオンが柱を突き抜けて下で止まるようにしたので、柱の中には打ち込んだイオンが残りません。柱の上部の損傷は約 1 dpa です。柱の中ほどの断面で求めた圧縮の破壊強度は、未照射の 19.1 GPa から 21.2 GPa へ上がりました。応力の状態が単純で、照射した層だけを測れる方法です。また、柱の横は自由な表面なので、次の節で述べる下地からの押さえも避けやすくなります。なお、この値は大きな試料の曲げ強度（数百 MPa）よりずっと大きくなります。圧縮で測っていることと、小さな柱には壊れるきっかけになる大きな傷がほとんどないことによります。
+
+## 押さえによる残留応力
+
+イオン照射した層は、膨らもうとしても、厚い下地に押さえられて横には広がれません。そのため、照射した層には面内の圧縮の応力が残ります。Leide ら（2020）は 300 °C で Ne イオンを当てた 6H 型の SiC で、この残留応力が約 −3.9 GPa（圧縮）にもなることを示しました。硬さは最大で 15% 上がり、この圧縮の応力が硬化に大きく効いていると考えられています。一方、弾性率は最大で 12% 下がりました。弾性率は結合のばねの強さで決まり、残留応力の影響を直接は受けないためです（Leide ら 2020）。同じ押さえは膨らむ金属をイオン照射したときにも生じます（Leide ら 2020）。
+
+この残留応力は割れ方も変えます。照射していない SiC では押し込みの跡の角から割れが伸びますが、照射した SiC では割れが出ませんでした（Leide ら 2021）。
+
+<PaperFigure src="leide2021_fig1.png" alt="未照射と照射した SiC の押し込みの跡の電子顕微鏡写真。未照射では角から割れが伸び、照射した方では割れがない" caption="6H 型の SiC に深さ 1 µm まで押し込んだ跡の電子顕微鏡（SEM）写真。(a) 照射していない SiC では、三角形の跡の角から割れが伸びている。(b) 照射した SiC（同じ結晶の向き）では、割れが出ていない。" source="Leide AJ, Todd RI, Armstrong DEJ. JOM 73 (2021) 1617–1628, Fig. 1. doi:10.1007/s11837-021-04636-8" changes="図をそのまま掲載" />
+
+ところが、集束イオンビーム（FIB）で跡の横を少しずつ削っていくと、片側の圧縮の応力が解放され、押し込みの跡のまわりの引張の応力によって、割れが伸び出しました。割れは照射していない SiC に近い長さまで伸びました。照射で割れにくくなったように見えたのは、材料が本当に強くなったのではなく、圧縮の応力で割れが押さえられていたためでした（Leide ら 2021）。
+
+<PaperFigure src="leide2021_fig7.png" alt="照射した SiC の押し込みの跡の横を FIB で削ると、割れが伸びていく様子の電子顕微鏡写真" caption="照射した SiC の押し込みの跡の横を、FIB で少しずつ削ったときの写真。(a) 削っていくと、跡の下の角から割れ（赤い矢印）が伸びてくる。(b)(c) 割れが急に伸びる直前と直後。(d) 上の角からも 2 本の割れが伸びる。" source="Leide AJ, Todd RI, Armstrong DEJ. JOM 73 (2021) 1617–1628, Fig. 7. doi:10.1007/s11837-021-04636-8" changes="図をそのまま掲載" />
+
+Leide らは、このような残留応力があるため、この条件でイオン照射した SiC の押し込み試験の結果は、自由に膨らめる中性子照射の SiC の代わりにはならないとしています。イオンが突き抜ける薄い膜を使うなど、膨らみによる応力を避ける工夫も挙げています（Leide ら 2021）。イオン照射の結果を読むときは、照射した層が押さえられていることを忘れないようにします。
+
+## ガラスの強靱化
+
+ガラスでも、照射で機械的な性質が変わります。Ren ら（2022）はカルシウムアルミノホウケイ酸ガラスに 5 MeV の Xe イオンを当てると、ガラスは柔らかくなる（弾性率と硬さが下がる）のに、押し込みで割れが出にくくなり、破壊靱性も上がることを示しました。照射でホウ素のまわりの原子の並び方が変わり、ガラスの網目の結合の組み替えが起こりやすくなって、変形のエネルギーを逃がせるようになったと考えられています。Ren らは分子動力学の計算でも、照射したガラスの破壊エネルギー（割れを広げるのに要るエネルギー）が大きくなることを確かめています。
+
+<PaperFigure src="ren2022_fig5.png" alt="ガラスのビッカース押し込み試験の写真と模式図、照射前後の押し込みの跡の写真" caption="(a) ビッカース圧子による押し込み試験の写真と模式図。(b) 15 N で押し込んだ跡の光学顕微鏡写真。照射前のガラス（左）では角から割れが伸びているが、照射したガラス（右）では割れが出ていない。" source="Ren X, Du T, Peng H, Jensen LR, Biscio CAN, Fajstrup L, Bauchy M, Smedskjaer MM. Mater. Today Commun. 31 (2022) 103649, Fig. 5. doi:10.1016/j.mtcomm.2022.103649" changes="図をそのまま掲載" />
+
+照射で表面が非晶質になって割れにくくなる例は、サファイアでも報告されています（「照射誘起流動・クリープ」のページ）。
+
+## 参考文献
+
+- Clinard FW Jr, Hurley GF, Hobbs LW, Rohr DL, Youngman RA. Structural performance of ceramics in a high-fluence fusion environment. LANL report LA-UR-83-2742 (1984).
+- Clinard FW Jr, Hurley GF, Youngman RA, Hobbs LW. The effect of elevated-temperature neutron irradiation on fracture toughness of ceramics. LANL report LA-UR-84-3137 (1985).
+- Leide AJ, Todd RI, Armstrong DEJ. Measurement of swelling-induced residual stress in ion implanted SiC, and its effect on micromechanical properties. *Acta Mater.* 196 (2020) 78.
+- Leide AJ, Todd RI, Armstrong DEJ. Effect of ion irradiation on nanoindentation fracture and deformation in silicon carbide. *JOM* 73 (2021) 1617–1628. doi:10.1007/s11837-021-04636-8
+- Li J, Huang H, Lei G, Huang Q, Liu R, Li D, Yan L. Evolution of amorphization and nanohardness in SiC under Xe ion irradiation. *J. Nucl. Mater.* 454 (2014) 173–177. doi:10.1016/j.jnucmat.2014.07.036
+- Ren X, Du T, Peng H, Jensen LR, Biscio CAN, Fajstrup L, Bauchy M, Smedskjaer MM. Irradiation-induced toughening of calcium aluminoborosilicate glasses. *Mater. Today Commun.* 31 (2022) 103649. doi:10.1016/j.mtcomm.2022.103649
+- Shin C, Jin H, Sung H, Kim DJ, Choi YS, Oh K. Evaluation of irradiation effects on fracture strength of silicon carbide using micropillar compression tests. *Exp. Mech.* 53 (2013) 687–697. doi:10.1007/s11340-012-9678-1
+- Xiao X, Yu L. Nano-indentation of ion-irradiated nuclear structural materials: a review. *Nucl. Mater. Energy* 22 (2020) 100721. doi:10.1016/j.nme.2019.100721
+- 中野伸祐, 武藤俊介, 田辺哲朗. セラミック材料のイオン照射に伴う力学特性変化の微小押し込み試験法による評価. *日本金属学会誌* 69 (2005) 815–824.
