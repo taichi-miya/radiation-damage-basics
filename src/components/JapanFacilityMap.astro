@@ -1,0 +1,152 @@
+---
+// 日本国内の加速器施設の地図。外部の地図タイルは使わず、日本の輪郭（japan-outline.json、Natural Earth）に点を打つ。
+// 同じ場所（place）の施設は 1 つの点にまとめ、押すと地図の横（スマホでは下）にその場所の施設を出す。
+// 停止した施設だけの点は薄く、状況不明だけの点は白抜き。データは src/data/facilities-japan.json。
+import outline from './japan-outline.json';
+import data from '../data/facilities-japan.json';
+
+type Facility = { name: string; place: string; lat: number; lon: number; accelerators: string; feature: string; status: string; url?: string };
+const { lon0, lat1, kx, scale, pad } = outline.proj;
+const xy = (lon: number, lat: number) => [(lon - lon0) * kx * scale + pad, (lat1 - lat) * scale + pad];
+
+const groups: { id: string; place: string; label: string; x: number; y: number; items: Facility[]; state: string }[] = [];
+for (const f of data.facilities as Facility[]) {
+	let g = groups.find((g) => g.place === f.place);
+	if (!g) {
+		g = { id: `rd-fac-${groups.length + 1}`, place: f.place, label: f.place.replace(/^(北海道|東京都|京都府|大阪府|.{2,3}県)/, ''), x: 0, y: 0, items: [], state: '' };
+		groups.push(g);
+	}
+	g.items.push(f);
+}
+for (const g of groups) {
+	const pts = g.items.map((f) => xy(f.lon, f.lat));
+	g.x = pts.reduce((s, p) => s + p[0], 0) / pts.length;
+	g.y = pts.reduce((s, p) => s + p[1], 0) / pts.length;
+	const st = new Set(g.items.map((f) => f.status));
+	g.state = st.has('active') ? 'active' : st.has('unknown') ? 'unknown' : 'stopped';
+}
+// 名前の置き場所：右・左・右下・右上・左下の順に試し、ほかの点や名前と重ならない所に置く（地図の座標の単位）
+const FS = 20, R = 8;
+const textW = (s: string) => [...s].reduce((w, c) => w + (/[\x20-\x7e]/.test(c) ? 0.6 : 1) * FS, 0);
+const boxes: { x0: number; y0: number; x1: number; y1: number }[] = groups.map((g) => ({ x0: g.x - R - 2, y0: g.y - R - 2, x1: g.x + R + 2, y1: g.y + R + 2 }));
+const hits = (b: { x0: number; y0: number; x1: number; y1: number }) => boxes.some((o) => b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0);
+const labels = groups.map((g, i) => {
+	const text = g.label + (g.items.length > 1 ? ` ${g.items.length}` : '');
+	const w = textW(text);
+	const own = boxes[i];
+	const tries = [
+		{ dx: R + 6, dy: FS * 0.35, anchor: 'start' },
+		{ dx: -(R + 6), dy: FS * 0.35, anchor: 'end' },
+		{ dx: R + 4, dy: FS * 1.2, anchor: 'start' },
+		{ dx: R + 4, dy: -FS * 0.6, anchor: 'start' },
+		{ dx: -(R + 4), dy: FS * 1.2, anchor: 'end' },
+	];
+	for (const t of tries) {
+		const x0 = t.anchor === 'start' ? g.x + t.dx : g.x + t.dx - w;
+		const b = { x0, y0: g.y + t.dy - FS * 0.85, x1: x0 + w, y1: g.y + t.dy + FS * 0.2 };
+		boxes[i] = { x0: 0, y0: 0, x1: 0, y1: 0 };
+		const clash = hits(b);
+		boxes[i] = own;
+		if (!clash) { boxes.push(b); return { text, ...t }; }
+	}
+	return { text, ...tries[0] };
+});
+const statusText: Record<string, string> = { active: '', stopped: '停止', unknown: '状況不明' };
+const [, , vw, vh] = outline.viewBox;
+---
+
+<figure class="rd-map not-content">
+	<div class="rd-map-body">
+		<svg viewBox={outline.viewBox.join(' ')} role="group" aria-label="日本国内の加速器施設の位置">
+			<path class="rd-map-land" d={outline.path} />
+			{groups.map((g, i) => (
+				<g class:list={['rd-map-pt', `is-${g.state}`]} data-target={g.id} tabindex="0" role="button" aria-controls={g.id}
+					aria-label={`${g.place}：${g.items.map((f) => f.name).join('、')}`} transform={`translate(${g.x.toFixed(1)} ${g.y.toFixed(1)})`}>
+					<circle class="rd-map-hit" r="24" />
+					<circle class="rd-map-ring" r={R + 5} />
+					<circle class="rd-map-dot" r={R} />
+					<text class="rd-map-label" x={labels[i].dx.toFixed(1)} y={labels[i].dy.toFixed(1)} text-anchor={labels[i].anchor}>{labels[i].text}</text>
+				</g>
+			))}
+		</svg>
+		<div class="rd-map-panel" aria-live="polite">
+			<p class="rd-map-hint" data-hint>点を押すと、その場所の施設が出ます。</p>
+			{groups.map((g) => (
+				<div id={g.id} class="rd-map-place" hidden>
+					<p class="rd-map-place-name">{g.place}</p>
+					<ul>
+						{g.items.map((f) => (
+							<li class:list={[`is-${f.status}`]}>
+								<span class="rd-map-name">{f.url ? <a href={f.url}>{f.name}</a> : f.name}</span>
+								{statusText[f.status] && <span class="rd-map-status">（{statusText[f.status]}）</span>}
+								<span class="rd-map-acc">{f.accelerators}</span>
+								<span class="rd-map-feat">{f.feature}</span>
+							</li>
+						))}
+					</ul>
+				</div>
+			))}
+		</div>
+	</div>
+	<figcaption>
+		<span class="rd-map-key"><svg viewBox="-6 -6 12 12" aria-hidden="true"><circle class="rd-map-dot is-active" r="4.5" /></svg>稼働中</span>
+		<span class="rd-map-key"><svg viewBox="-6 -6 12 12" aria-hidden="true"><circle class="rd-map-dot is-unknown" r="4.5" /></svg>状況不明</span>
+		<span class="rd-map-key"><svg viewBox="-6 -6 12 12" aria-hidden="true"><circle class="rd-map-dot is-stopped" r="4.5" /></svg>停止</span>
+		<span>数字は同じ場所の施設の数。位置は市町村の目安。地図の輪郭：Natural Earth</span>
+	</figcaption>
+</figure>
+
+<script>
+	document.querySelectorAll<HTMLElement>('.rd-map').forEach((map) => {
+		const pts = map.querySelectorAll<SVGGElement>('.rd-map-pt');
+		const select = (pt: SVGGElement) => {
+			pts.forEach((p) => p.classList.toggle('is-selected', p === pt));
+			map.querySelectorAll<HTMLElement>('.rd-map-place').forEach((d) => (d.hidden = d.id !== pt.dataset.target));
+			const hint = map.querySelector<HTMLElement>('[data-hint]');
+			if (hint) hint.hidden = true;
+		};
+		pts.forEach((pt) => {
+			pt.addEventListener('click', () => select(pt));
+			pt.addEventListener('keydown', (e) => {
+				if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(pt); }
+			});
+		});
+	});
+</script>
+
+<style>
+	.rd-map { margin: 2rem 0; }
+	.rd-map-body { display: grid; gap: 1.25rem; }
+	@media (min-width: 50rem) {
+		.rd-map-body { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; }
+	}
+	svg { display: block; width: 100%; height: auto; max-width: 26rem; overflow: visible; }
+	.rd-map-land { fill: none; stroke: var(--sl-color-gray-4); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+	.rd-map-pt { cursor: pointer; outline: none; }
+	.rd-map-hit { fill: transparent; }
+	.rd-map-ring { fill: none; stroke: transparent; stroke-width: 2.5; }
+	.rd-map-dot { stroke-width: 2.5; }
+	.rd-map-dot, .rd-map-pt.is-active .rd-map-dot { fill: var(--sl-color-text-accent); stroke: var(--sl-color-text-accent); }
+	.rd-map-pt.is-unknown .rd-map-dot, .rd-map-dot.is-unknown { fill: var(--sl-color-bg); stroke: var(--sl-color-text-accent); }
+	.rd-map-pt.is-stopped .rd-map-dot, .rd-map-dot.is-stopped { fill: var(--sl-color-gray-4); stroke: var(--sl-color-gray-4); opacity: 0.6; }
+	.rd-map-label { font-size: 20px; fill: var(--sl-color-gray-2); }
+	.rd-map-pt:hover .rd-map-label, .rd-map-pt.is-selected .rd-map-label { fill: var(--sl-color-white); }
+	.rd-map-pt:hover .rd-map-ring, .rd-map-pt:focus-visible .rd-map-ring, .rd-map-pt.is-selected .rd-map-ring { stroke: var(--sl-color-text-accent); }
+
+	.rd-map-panel { font-size: 0.88rem; line-height: 1.7; color: var(--sl-color-gray-2); }
+	.rd-map-hint { margin: 0; color: var(--sl-color-gray-3); }
+	.rd-map-place-name { margin: 0 0 0.5rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--sl-color-hairline); font-weight: 600; color: var(--sl-color-white); }
+	.rd-map-panel ul { list-style: none; margin: 0; padding: 0; }
+	.rd-map-panel li + li { margin-top: 0.9rem; }
+	.rd-map-panel li.is-stopped { opacity: 0.65; }
+	.rd-map-name { font-weight: 600; color: var(--sl-color-white); }
+	.rd-map-name a { color: inherit; text-decoration-color: var(--sl-color-gray-4); text-underline-offset: 0.2em; }
+	.rd-map-name a:hover { color: var(--sl-color-text-accent); }
+	.rd-map-status { color: var(--sl-color-gray-3); }
+	.rd-map-acc, .rd-map-feat { display: block; }
+	.rd-map-feat { color: var(--sl-color-gray-3); }
+
+	figcaption { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin-top: 1rem; font-size: 0.78rem; color: var(--sl-color-gray-3); }
+	.rd-map-key { display: inline-flex; align-items: center; gap: 0.35rem; }
+	.rd-map-key svg { width: 0.75rem; height: 0.75rem; }
+</style>
