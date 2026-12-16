@@ -11,7 +11,7 @@ def main() -> None:
     for d, pages in TREE:
         for order, (slug, title) in enumerate(pages, 1):
             p = DOCS / d / f"{slug}.md"
-            if p.exists():
+            if p.exists() or p.with_suffix(".mdx").exists():
                 continue
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(

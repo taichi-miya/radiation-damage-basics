@@ -16,16 +16,19 @@ def frontmatter(text: str) -> str:
 
 def main() -> int:
     errs = []
-    expected = {f"{d}/{s}.md" for d, pages in TREE for s, _ in pages}
-    found = {p.relative_to(DOCS).as_posix() for p in DOCS.rglob("*.md*")
-             if not p.relative_to(DOCS).as_posix().startswith("en/")}
-    found.discard("index.mdx")
+    # .md と .mdx を区別しない（地図などの部品を使うページは .mdx）
+    expected = {f"{d}/{s}" for d, pages in TREE for s, _ in pages}
+    files = {p.relative_to(DOCS).with_suffix("").as_posix(): p.relative_to(DOCS).as_posix()
+             for p in list(DOCS.rglob("*.md")) + list(DOCS.rglob("*.mdx"))
+             if not p.relative_to(DOCS).as_posix().startswith(("en/", "zz-"))}
+    files.pop("index", None)
+    found = set(files)
     for x in sorted(expected - found):
         errs.append(f"{x}: tree.py にあるがファイルが無い")
     for x in sorted(found - expected):
         errs.append(f"{x}: tree.py に無い")
     for rel in sorted(found & expected):
-        fm = frontmatter((DOCS / rel).read_text(encoding="utf-8"))
+        fm = frontmatter((DOCS / files[rel]).read_text(encoding="utf-8"))
         st = re.search(r"^status:\s*(\w+)", fm, re.M)
         status = st.group(1) if st else "stub"
         has_src = re.search(r"^sources:\s*\n\s+-\s*\S", fm, re.M)

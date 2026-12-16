@@ -8,7 +8,10 @@ DOCS = Path(__file__).resolve().parent.parent / "src" / "content" / "docs"
 
 def main() -> None:
     changed = 0
-    for p in DOCS.rglob("*.md"):
+    for p in list(DOCS.rglob("*.md")) + list(DOCS.rglob("*.mdx")):
+        rel = p.relative_to(DOCS).as_posix()
+        if rel == "index.mdx" or rel.startswith("zz-"):
+            continue
         text = p.read_text(encoding="utf-8")
         m = re.match(r"^---\r?\n(.*?)\r?\n---", text, re.S)
         if not m:
