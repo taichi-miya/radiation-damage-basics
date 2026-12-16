@@ -1,6 +1,6 @@
 ---
-title: 計算モード（K-P quick と Full cascade）
-description: TRIM の計算モードの違いと、dpa を出す目的でどちらを選ぶか
+title: SRIM の Quick calculation と Full cascade の違い｜dpa 計算ではどちらを選ぶか
+description: TRIM の計算モード（K-P quick と Full cascade）の違いと、dpa を出す目的でどちらを選ぶべきかがわかります。
 status: review
 banner:
   content: このページは確認中です（Claude が出典と照合済み・著者の確認前）。誤りに気づいたら GitHub の Issue で教えてください。
@@ -12,6 +12,7 @@ sources:
 app_keys:
   - calc_mode
 sidebar:
+  label: 計算モード
   order: 3
 ---
 

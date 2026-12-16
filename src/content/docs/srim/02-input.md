@@ -1,6 +1,6 @@
 ---
-title: 入力（イオン・標的・密度・E_d・E_latt・E_surf）
-description: TRIM の設定画面の各欄の意味と、値の決め方
+title: SRIM の入力の設定方法｜密度・はじき出しエネルギー E_d の決め方
+description: TRIM の設定画面の各欄の意味と、密度・はじき出しエネルギー E_d・結合エネルギーの値の決め方がわかります。
 status: review
 banner:
   content: このページは確認中です（Claude が出典と照合済み・著者の確認前）。誤りに気づいたら GitHub の Issue で教えてください。
@@ -13,6 +13,7 @@ app_keys:
   - density
   - ed
 sidebar:
+  label: 入力
   order: 2
 ---
 

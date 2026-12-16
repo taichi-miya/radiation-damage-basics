@@ -1,6 +1,6 @@
 ---
-title: 出力ファイルの読み方
-description: TRIM の主な出力ファイルの列の意味と単位
+title: SRIM の出力ファイルの見方｜VACANCY.txt・RANGE.txt の列と単位
+description: VACANCY.txt・RANGE.txt など TRIM の主な出力ファイルの列の意味と単位がわかります。
 status: review
 banner:
   content: このページは確認中です（Claude が出典と照合済み・著者の確認前）。誤りに気づいたら GitHub の Issue で教えてください。
@@ -11,6 +11,7 @@ app_keys:
   - outputs
   - vacancy
 sidebar:
+  label: 出力ファイル
   order: 4
 ---
 

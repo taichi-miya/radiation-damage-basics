@@ -1,6 +1,6 @@
 ---
-title: 解析の実務（dpa・深さ範囲・化合物）
-description: SRIM の出力から dpa を出し、どの深さの値を報告するかを決める
+title: SRIM で dpa を計算する方法｜式・深さの選び方・化合物の注意
+description: SRIM の出力から dpa を計算する式、どの深さの値を報告するか、化合物で注意することがわかります。
 status: review
 banner:
   content: このページは確認中です（Claude が出典と照合済み・著者の確認前）。誤りに気づいたら GitHub の Issue で教えてください。
@@ -12,6 +12,7 @@ app_keys:
   - dpa
   - depth_range
 sidebar:
+  label: dpa の計算と解析
   order: 5
 ---
 

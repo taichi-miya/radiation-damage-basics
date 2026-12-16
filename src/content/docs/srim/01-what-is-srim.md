@@ -1,7 +1,9 @@
 ---
-title: SRIM の中身（二体衝突近似の仮定と限界）
+title: SRIM/TRIM とは？二体衝突近似の仕組みと限界をわかりやすく解説
+description: SRIM/TRIM が何を計算しているのか、二体衝突近似の仮定と、結果を信じてよい範囲・いけない範囲がわかります。
 status: stub
 sidebar:
+  label: SRIM の中身
   order: 1
 ---
 
