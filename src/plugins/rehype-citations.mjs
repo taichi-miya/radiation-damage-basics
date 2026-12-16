@@ -13,12 +13,12 @@ const NAME = String.raw`[A-Z][\p{L}'’]+(?:[\-–][A-Z][\p{L}'’]+)*`; // Kinc
 const YEAR = String.raw`(?:19|20)\d{2}`;
 // 括弧の中の引用：Ziegler ら 2008 / Stoller et al. 2013 / Ziegler と Biersack 1985 / Ziegler・Biersack 1985 / Ziegler 2008
 const CITE_IN_PAREN = new RegExp(
-	String.raw`(${NAME})(?:\s*(?:ら|et\s+al\.?)|\s*(?:と|・|and|&)\s*${NAME})?\s*(${YEAR})[a-z]?`,
+	String.raw`(${NAME})(?:\s*(?:ら|et\s+al\.?)|\s*(?:と|・|and|&)\s*${NAME})?\s*(${YEAR})(?![\d–\-~〜])[a-z]?`, // 「Annual Report 2012–2013」のような年の範囲は引用にしない
 	'gu',
 );
 // 日本語の姓（漢字・かな）。後ろの「ら」「ほか」は照合のときに外す
 const JA = String.raw`[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}々ー]`;
-const JA_IN_PAREN = new RegExp(String.raw`(${JA}+)\s*(${YEAR})(?!\d)[a-z]?`, 'gu');
+const JA_IN_PAREN = new RegExp(String.raw`(${JA}+)\s*(${YEAR})(?![\d–\-~〜])[a-z]?`, 'gu');
 const JA_BEFORE = new RegExp(String.raw`(${JA}+)\s*$`, 'u');
 // 括弧の直前の著者名（「Stoller ら（2013）」の形）
 const NAME_BEFORE = new RegExp(String.raw`(${NAME})(?:\s*(?:ら|et\s+al\.?)|\s*(?:と|・|and|&)\s*${NAME})?\s*$`, 'u');
