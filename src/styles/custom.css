@@ -121,3 +121,47 @@ mobile-starlight-toc .toggle {
 	color: var(--sl-color-gray-2);
 }
 mobile-starlight-toc details[open] .toggle { color: var(--sl-color-text-accent); }
+
+/* 検索窓：ヘッダーの中央ではなく右に寄せ、明暗の切り替えの隣に置く */
+@media (min-width: 50rem) {
+	.rd-header-default .header > :nth-child(2) { justify-content: flex-end; }
+}
+
+/* 引用の番号：小さく薄く。カーソルを合わせると文献のカード（Header.astro のスクリプト） */
+sup.rd-cite {
+	font-size: 0.68em;
+	line-height: 0;
+	margin-inline-start: 0.1em;
+	color: var(--sl-color-gray-3);
+}
+sup.rd-cite a {
+	color: inherit;
+	text-decoration: none;
+	padding: 0 0.1em;
+}
+sup.rd-cite a:hover,
+sup.rd-cite a:focus-visible { color: var(--sl-color-text-accent); }
+
+/* 参考文献の一覧：番号つき、少し小さめの文字 */
+ol.rd-refs { font-size: 0.9rem; padding-inline-start: 1.8rem; }
+ol.rd-refs li { padding-inline-start: 0.2rem; scroll-margin-top: calc(var(--sl-nav-height) + var(--sl-mobile-toc-height) + 1rem); }
+ol.rd-refs li::marker { color: var(--sl-color-gray-3); }
+ol.rd-refs li:target { box-shadow: inset 2px 0 0 var(--sl-color-text-accent); }
+
+/* 文献のカード：塗らず、ページと同じ地に細い線の枠 */
+.rd-cite-card {
+	position: fixed;
+	z-index: 100;
+	max-width: min(26rem, calc(100vw - 1.5rem));
+	padding: 0.6rem 0.8rem;
+	background: var(--sl-color-bg);
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: 0.4rem;
+	box-shadow: var(--sl-shadow-sm);
+	font-size: 0.82rem;
+	line-height: 1.6;
+	color: var(--sl-color-gray-2);
+	overflow-wrap: anywhere;
+}
+.rd-cite-card[hidden] { display: none; }
+.rd-cite-card .rd-cite-num { color: var(--sl-color-gray-3); margin-inline-end: 0.4em; }

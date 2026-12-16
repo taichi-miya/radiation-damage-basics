@@ -83,6 +83,48 @@ const hasToc = Boolean(route.toc);
 		});
 	});
 	sync();
+
+	// 引用の番号（sup.rd-cite a）にカーソルを合わせる・キーで選ぶと、参考文献の一覧の項目をカードで出す。
+	// 指で触る画面では出さず、押すと一覧へ移る。
+	const card = document.createElement('div');
+	card.className = 'rd-cite-card';
+	card.setAttribute('role', 'tooltip');
+	card.id = 'rd-cite-card';
+	card.hidden = true;
+	document.body.append(card);
+	let hideTimer = 0;
+	const hide = () => { card.hidden = true; };
+	const show = (a: HTMLAnchorElement) => {
+		const li = document.getElementById(a.hash.slice(1));
+		if (!li) return;
+		clearTimeout(hideTimer);
+		card.innerHTML = `<span class="rd-cite-num">[${a.dataset.ref}]</span>${li.innerHTML}`;
+		card.hidden = false;
+		a.setAttribute('aria-describedby', card.id);
+		const r = a.getBoundingClientRect();
+		const w = card.offsetWidth, h = card.offsetHeight, m = 12;
+		const left = Math.min(Math.max(m, r.left + r.width / 2 - w / 2), innerWidth - w - m);
+		const below = r.bottom + 6;
+		const top = below + h + m > innerHeight && r.top - h - 6 > m ? r.top - h - 6 : below;
+		card.style.left = `${left}px`;
+		card.style.top = `${top}px`;
+	};
+	const citeOf = (t: EventTarget | null) => (t instanceof Element ? t.closest<HTMLAnchorElement>('sup.rd-cite a') : null);
+	document.addEventListener('pointerover', (e) => {
+		if (e.pointerType === 'touch') return;
+		const a = citeOf(e.target);
+		if (a) show(a);
+		else if (card.contains(e.target as Node)) clearTimeout(hideTimer);
+	});
+	document.addEventListener('pointerout', (e) => {
+		if (citeOf(e.target) || card.contains(e.target as Node)) {
+			clearTimeout(hideTimer);
+			hideTimer = window.setTimeout(hide, 250);
+		}
+	});
+	document.addEventListener('focusin', (e) => { const a = citeOf(e.target); if (a) show(a); else hide(); });
+	document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+	addEventListener('scroll', hide, { passive: true });
 </script>
 
 <style>
