@@ -17,7 +17,15 @@ sidebar:
   order: 3
 ---
 
-**このページの要点：** dpa を出して他の実験（とくに中性子照射）と比べたいなら、**K-P quick** を選びます。Full cascade は計算が重いうえに、出力ファイル VACANCY.txt の空孔数が K-P quick より多く出て（鉄では約 2 倍）、dpa の値としては信頼できません（Stoller ら 2013）。
+<div class="rd-summary">
+
+<p class="rd-summary-title">このページの要点</p>
+
+dpa を出して他の実験（とくに中性子照射）と比べたいなら、**K-P quick** を選びます。
+
+- **Full cascade の問題**：計算が重いうえに、出力ファイル VACANCY.txt の空孔数が K-P quick より多く出て（鉄では約 2 倍）、dpa の値としては信頼できない（Stoller ら 2013）。
+
+</div>
 
 ## 計算モードの一覧
 

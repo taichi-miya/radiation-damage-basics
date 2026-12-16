@@ -14,7 +14,17 @@ sidebar:
   order: 0
 ---
 
-**このページの要点：** SRIM は srim.org から入手し、Windows で動かします。SRIM は古い Visual Basic で作られているので、今の Windows には足りない部品があります。付属の SRIM-Setup で部品を入れてから、SRIM.exe を起動します。最初の計算では、イオン・エネルギー・標的・層の厚さ・密度を入れて「Save Input & Run TRIM」を押します。
+<div class="rd-summary">
+
+<p class="rd-summary-title">このページの要点</p>
+
+SRIM は srim.org から入手し、Windows で動かします。
+
+- **入手**：srim.org から。
+- **準備**：SRIM は古い Visual Basic で作られているので、今の Windows には足りない部品がある。付属の SRIM-Setup で部品を入れてから、SRIM.exe を起動する。
+- **最初の計算**：イオン・エネルギー・標的・層の厚さ・密度を入れて「Save Input & Run TRIM」を押す。
+
+</div>
 
 ## 入手
 

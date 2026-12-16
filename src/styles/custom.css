@@ -197,3 +197,22 @@ ol.rd-refs li:target { box-shadow: inset 2px 0 0 var(--sl-color-text-accent); }
 /* 右の目次：行の間を広く */
 .right-sidebar-panel { padding-top: 1.5rem; }
 starlight-toc a { padding-block: 0.4rem; }
+
+/* このページの要点：薄い背景と左の線で本文と分ける */
+.sl-markdown-content .rd-summary {
+	background: color-mix(in srgb, var(--sl-color-text-accent) 7%, transparent);
+	border-inline-start: 3px solid var(--sl-color-text-accent);
+	border-radius: 0 0.4rem 0.4rem 0;
+	padding: 1rem 1.25rem 1.1rem;
+	margin-block: 1.5rem 2rem;
+}
+.sl-markdown-content .rd-summary > :first-child { margin-top: 0; }
+.sl-markdown-content .rd-summary .rd-summary-title {
+	font-weight: 700;
+	font-size: var(--sl-text-sm);
+	color: var(--sl-color-text-accent);
+	margin-bottom: 0.25rem;
+}
+.sl-markdown-content .rd-summary ul,
+.sl-markdown-content .rd-summary ol { padding-inline-start: 1.25rem; }
+.sl-markdown-content .rd-summary li + li { margin-top: 0.3rem; }

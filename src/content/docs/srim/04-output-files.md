@@ -15,7 +15,16 @@ sidebar:
   order: 4
 ---
 
-**このページの要点：** 空孔の数を取るときは、VACANCY.txt の**どの列を足すかが計算モードで違います**。K-P quick では「イオンによる空孔」と「反跳原子による空孔」の 2 列を足します。Full cascade では元素ごとの列を足し、2 列目の Knock-Ons は足しません。
+<div class="rd-summary">
+
+<p class="rd-summary-title">このページの要点</p>
+
+空孔の数を取るときは、VACANCY.txt の**どの列を足すかが計算モードで違います**。
+
+- **K-P quick**：「イオンによる空孔」と「反跳原子による空孔」の 2 列を足す。
+- **Full cascade**：元素ごとの列を足し、2 列目の Knock-Ons は足さない。
+
+</div>
 
 ## 出力ファイルの一覧
 
