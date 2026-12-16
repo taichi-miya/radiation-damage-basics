@@ -29,3 +29,9 @@
 
 - 文章・図（`src/content/`・`outlines/`・`drafts/`）: [CC BY 4.0](LICENSE-CONTENT)（© 2026 Taichi Miyagishi）
 - コード: [MIT](LICENSE)
+
+## 本人が直すとき
+
+- **ブラウザで（いちばん簡単）**：各ページの下の「ページを編集」→ GitHub の画面で直して「Commit changes」。1 分ほどでサイトに出る。スマホでもできる。
+- **手元で**：`src/content/docs/` の `.md` をエディタで直し、`.\公開.ps1 "ひとこと"`（検査→commit→push）。
+- 確認が済んだページは、先頭の `status: review` を `status: done` にし、`banner:` の 2 行を消す。

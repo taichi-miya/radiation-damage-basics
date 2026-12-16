@@ -12,6 +12,7 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: { ja: 'はじめての照射損傷 ― 金属とセラミックス', en: "Basics of Radiation Damage in Solids: Metals and Ceramics — A Beginner's Guide" },
+			editLink: { baseUrl: 'https://github.com/taichi-miya/radiation-damage-basics/edit/main/' },
 			defaultLocale: 'root',
 			locales: {
 				root: { label: '日本語', lang: 'ja' },
