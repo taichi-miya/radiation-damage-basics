@@ -1,0 +1,159 @@
+---
+title: SiO₂（石英とシリカガラス）｜膨らむ結晶と縮むガラス
+description: 原子炉の中の光ファイバー、水晶の発振器、コンクリートの骨材として照射を受ける SiO₂ について、結晶の石英とガラスのシリカの違い、石英の非晶質化と膨張、シリカガラスの緻密化とその温度依存、色中心と光ファイバーの損失、石英の Al 不純物、照射でできる小さなすき間の順に説明します。
+status: review
+sources:
+  - 'Primak W, Kampwirth R. The radiation compaction of vitreous silica. J. Appl. Phys. 39 (1968) 5651–5658. doi:10.1063/1.1656029'
+  - 'Primak W. Threshold for radiation effects in silica. Phys. Rev. B 6 (1972) 4846–4851'
+  - 'Petrie CM, Birri A, Blue TE. High-dose temperature-dependent neutron irradiation effects on the optical transmission and dimensional stability of amorphous fused silica. J. Non-Cryst. Solids 525 (2019) 119668. doi:10.1016/j.jnoncrysol.2019.119668'
+  - 'Tsuchiya B, Kondo S, Tsurui T, Toh K, Nagata S, Shikama T. Correlation between radiation-induced defects, and optical properties of pure fused silica-core optical fiber, under gamma-ray irradiation in air at 1273 K. J. Nucl. Mater. 417 (2011) 810–813. doi:10.1016/j.jnucmat.2010.12.164'
+  - 'Halliburton LE, Koumvakalis N, Markes ME, Martin JJ. Radiation effects in crystalline SiO2: the role of aluminum. J. Appl. Phys. 52 (1981) 3565–3574. doi:10.1063/1.329138'
+  - 'Luu VN ほか. Changes in properties of alpha-quartz and feldspars under 3 MeV Si-ion irradiation. J. Nucl. Mater. 545 (2021) 152734. doi:10.1016/j.jnucmat.2020.152734'
+  - 'Okada N, Ohkubo T, Maruyama I, Murakami K, Suzuki K. Characterization of irradiation-induced novel voids in α-quartz. AIP Adv. 10 (2020) 125212. doi:10.1063/5.0029299'
+  - 'Le Pape Y, Alsaid MHF, Giorla AB. Rock-forming minerals radiation-induced volumetric expansion – revisiting literature data. J. Adv. Concr. Technol. 16 (2018) 191–209. doi:10.3151/jact.16.191'
+sidebar:
+  label: SiO₂
+  order: 5
+---
+
+import PaperFigure from '../../../../components/figures/PaperFigure.astro';
+import SilicaCompaction from '../../../../components/figures/SilicaCompaction.astro';
+import SilicaModel from '../../../../components/figures/SilicaModel.astro';
+
+<div class="rd-summary">
+
+<p class="rd-summary-title">このページの要点</p>
+
+SiO₂ には結晶の石英とガラスのシリカ（溶融シリカ）があり、照射への応え方が反対です。原子炉の中の光ファイバー、水晶の発振器、原子力発電所のコンクリートの骨材として、照射の影響が問題になります。
+
+- **石英は膨らむ**：照射で非晶質になり、中性子照射では最大 17.8% 膨らむ。非晶質になってからも、イオン照射でできる段差は増え続ける。
+- **ガラスは縮む**：シリカガラスは中性子照射で約 3% 縮み（緻密化）、そこで飽和する。照射温度が高いほど縮み方は小さい。
+- **縮み方は照射の種類で違う**：電子線や γ 線では電離で縮み、中性子ではカスケードでの原子の激しい振動とその急冷で縮むと考えられている。
+- **光の損失**：照射でできる色中心が光を吸収し、光ファイバーの信号を弱める。
+
+</div>
+
+## 石英とシリカガラス
+
+SiO₂ は Si の原子 1 個を O の原子 4 個が囲んだ四面体（SiO₄）が、頂点の O を共有して立体的につながった物質です。並び方が周期的にそろったものが結晶の石英（α 石英）で、そろっていないものがシリカガラス（溶融シリカ）です。
+
+原子力では、SiO₂ は次のようなところで照射を受けます。
+
+- **原子炉の中の光ファイバー**：温度、ひずみ、放射線の量などを測るセンサーや、信号を送る線に使う。光の損失の点では、純粋なシリカガラスの芯に、F を加えたシリカガラスの外側の層（クラッド）を組み合わせた光ファイバーが照射に強いとされている（Petrie ら 2019）。
+- **水晶の発振器**：石英の結晶は時計や通信の発振器、フィルター、加速度計に使う。放射線を受けると、振動の周波数が変わったり、振動が減衰しやすくなったりする（Halliburton ら 1981）。
+- **コンクリートの骨材**：石英は、コンクリートの骨材（砂や砂利）をつくる岩石の主な鉱物の一つ。原子炉のまわりのコンクリートで、骨材の膨張がひび割れの原因になる（[「照射誘起膨張」](../../../ceramics/phenomena/02-swelling/)のページ）。
+
+## 石英は膨らみ、ガラスは縮む
+
+石英とシリカガラスは、照射で反対の向きに体積が変わります。
+
+- **石英**：中性子照射で最大 17.8% 膨らみます。密度にすると約 15% の低下です（Zubov・Ivanov と Primak の結果。Le Pape ら 2018 による引用）。
+- **シリカガラス**：中性子照射で縮み、密度が上がります。60 °C 未満の照射では、体積の縮みは 2.5〜2.9% で飽和しました（Primak 1958 の結果。Petrie ら 2019 による引用）。
+
+照射した石英の密度（2.65 g/cm³ から 15% 下がって約 2.25 g/cm³）は、照射したシリカガラスの密度に近いとされています（Le Pape ら 2018 による引用）。ただし、密度が近くても、原子の並び方まで同じとは限りません（このページの最後の節）。
+
+Luu ら（2021）は、石英の単結晶に 44 °C で 3 MeV の Si イオンを当てて、照射した部分の盛り上がり（段差）と硬さを調べました。
+
+- **非晶質化**：2×10¹⁴ ions/cm² で、電子線の回折の斑点が消えて輪になり、照射した層は非晶質になりました。
+- **段差**：非晶質になったあとも段差は増え続け、6×10¹⁵ ions/cm² で約 405 nm になって飽和しました。照射した層の厚さで割ると、体積の膨張は約 18.1% と見積もられます。
+- **硬さとヤング率**：硬さは非晶質になった時点で 14.8 GPa から約 9.4 GPa に下がり、シリカガラスの硬さ（約 9.2 GPa）とほぼ同じになりました。ヤング率は非晶質になってからも下がり続け、112 GPa から最大の照射量で約 80 GPa になりました。
+- **小さな空洞**：非晶質になった層には直径約 4 nm の空洞らしい像が見えましたが、その体積は 1% 未満と見積もられています。
+
+非晶質になったあとも段差が増え続ける理由について、Luu ら（2021）は原子のつながりがゆるむことや空洞を挙げ、Luu ら（2020）は押さえられた層が照射でできる流動で表面の向きに流れ出すことを挙げています（[「照射誘起膨張」](../../../ceramics/phenomena/02-swelling/)のページ）。
+
+## シリカガラスの緻密化
+
+Primak と Kampwirth（1968）は、シリカガラスに中性子、電子線（40〜600 keV）、γ 線、140 keV の H、D、He のイオンを当てて、体積の縮み方を比べました。
+
+- **中性子と He、D**：縮みは照射量に比例して増え、中性子では飽和します。飽和の曲線は $A[1 - \exp(-BD)]$（$D$ は照射量）の形によく合いました。
+- **電子線、γ 線、H**：縮みは照射量の 0.5〜0.7 乗に比例しました。
+- **温度**：0〜100 °C では、縮み方は温度にほとんどよりませんでした。
+
+40 keV の電子は O や Si にはじき出しエネルギーより小さいエネルギーしか渡せません。それでも 40〜600 keV の電子と γ 線で効き方がほぼ同じだったので、電子線と γ 線による縮みは、はじき出しではなく電離で起こると考えられています。電離で Si と O の結合が一時的にゆるみ、O がガラスの中のすき間（自由体積）に動いて、そのまま固定されるという説明です。一方、中性子による縮みは、はじき出された原子が止まるときの激しい原子の振動と、その急冷で起こると考えられています（Primak・Kampwirth 1968）。
+
+Primak（1972）は、イオン照射での縮み方を、原子核との衝突で失うエネルギーと比べました。シリカガラスの縮みには、はじき出しのしきい値（約 25 eV）よりずっと小さいエネルギーの受け渡しで足り、はじき出しではなく原子の励起で起こると結論しています（しきい値が無視できるとまでは言い切れない、と留保しています）。同じ方法で、低いエネルギーのイオンで石英が乱れる以前の測定（Hines・Arndt 1960）を解析し直すと、約 25 eV のしきい値が得られ、石英が乱れるには原子のはじき出しが要るという考えを支持しました（Primak 1972）。ただし、速い重イオンを当てると、石英は電子の励起だけでも非晶質のトラックをつくります（[「電子励起効果とイオントラック」](../../../ceramics/phenomena/04-electronic-excitation/)のページ）。
+
+### 照射温度で変わる縮み方
+
+Petrie ら（2019）は、シリカガラスの板を研究炉 HFIR で、高速中性子（0.1 MeV 以上）2.4×10²¹ n/cm²（Si の $E_d$ を 15 eV、O を 28 eV として 5.2 dpa）まで、95 °C、298 °C、688 °C で照射しました。
+
+<SilicaCompaction />
+
+照射温度が高いほど、縮み方は小さくなりました。Petrie らは、飽和する縮みと、飽和までに要する照射量の両方が温度で変わるとして、Primak のモデルを広げました（Petrie ら 2019, Eq. 5–7）。
+
+$$
+C(\Phi, T) = C_\infty(T)\left[1 - \exp\left(-\frac{\Phi}{\Phi_S(T)}\right)\right]
+$$
+
+$$
+C_\infty = 0.023 + 6.30\times10^{-6}\,T - 2.60\times10^{-8}\,T^2, \qquad \Phi_S = 3.42\times10^{19}\exp\left(-\frac{0.036\ \mathrm{eV}}{kT}\right)\ \mathrm{n/cm^2}
+$$
+
+$C$ は体積の縮み、$\Phi$ は高速中性子の照射量、$T$ は温度 [K]、$k$ はボルツマン定数です。$C_\infty$ は飽和する縮みで、3 つの温度の測定値をちょうど通る 2 次式として決めています（3 つの試料とも飽和していたと仮定）。$\Phi_S$ は、縮みが飽和値の約 63% に達する照射量で、Primak（60 °C）と Cheymol ら（250 °C）の測定から決めています。368〜961 K の外では使わないよう、Petrie らは注意しています。
+
+<SilicaModel />
+
+縮みは、光ファイバーに刻んだ回折格子（ファイバー・ブラッグ・グレーティング）で温度を測るセンサーの読みをずらします。Petrie ら（2019）の計算では、照射量 10²² n/cm² で、100 °C では温度にして 100 °C を超えるずれ、700 °C でも約 20 °C のずれが残ります。
+
+陽子照射で引っ張りながら測った研究では、縮みは体積で約 4% と見積もられています（[「照射誘起膨張」](../../../ceramics/phenomena/02-swelling/)のページ）。求め方が違うので、ここの中性子の値とはそのまま比べられません。
+
+## 色中心と光ファイバーの損失
+
+照射で SiO₂ の結合が切れると、光を吸収する欠陥（色中心）ができます。Petrie ら（2019）が使ったシリカガラスのおもな色中心の値は、次のとおりです（Skuja らの値。Petrie ら 2019 による引用）。
+
+| 色中心 | 構造 | 吸収の位置 |
+|---|---|---|
+| E′ 中心 | Si に結合の手が 1 本余ったもの（≡Si•） | 5.8 eV（約 214 nm） |
+| 過酸化ラジカル（POR） | ≡Si–O–O• | 5.3 eV（約 234 nm） |
+| 非架橋酸素正孔中心（NBOHC） | Si 1 個とだけ結合した O（橋をかけない O）に不対電子があるもの（≡Si–O•） | 4.7 eV 付近 |
+| 酸素欠乏中心（ODC） | O が足りない部分（≡Si–Si≡ など） | 5.0 eV、7.6 eV |
+
+Petrie ら（2019）の照射では、どの試料でも 4.5〜6.0 eV（207〜276 nm）に吸収の最大がありました。95 °C の照射での吸収は、2000 倍以上少ない照射量の研究とあまり変わらず、色中心の量は飽和に近づいている可能性があります。688 °C の照射では吸収の最大が下がり、とくに水酸基（OH）を多く含むガラスで大きく下がりました。ただし 688 °C では、試料を支えた合金から Cr が入った可能性もある、と Petrie らは述べています。
+
+Tsuchiya ら（2011）は、純粋なシリカガラスの芯の光ファイバーの一部（約 300 mm）を、空気中で 1273 K（1000 °C）に加熱しながら、γ 線（0.16 mGy/s）を 250 時間当てて、光の透過をその場で測りました。
+
+- **900 nm より短い波長**：透過が下がりました。Tsuchiya らは、損失を NBOHC（650 nm）や ODC（460 nm）の位置に帰属しています。ただし、照射しないで加熱しただけのファイバーのほうが損失はむしろ大きく、熱の効果や光の漏れも寄与しています。
+- **1390 nm**：Si–OH が増え、その吸収と発光が強くなりました。燃えた被覆から入った水素や、空気中の水分との反応によると推測されています。
+- **細かな結晶**：照射したファイバーの芯とクラッドには、直径約 10 nm の SiO₂ の結晶ができていました。照射せずに 200 時間加熱したファイバーでは見つかりませんでした。とくに芯とクラッドの境目の結晶は、光を散らして透過と発光に大きく影響したと考えられています。
+
+高温の照射環境で使うときは、空気と水を避け、不活性ガスか真空の中で使うべきだ、と Tsuchiya らは述べています。
+
+## 石英の中の Al 不純物
+
+石英が電離放射線を受けたときの点欠陥の変化は、不純物の Al に大きく左右されます。Al³⁺ は Si⁴⁺ の席に入りやすく、電荷を補うために、すぐそばに H⁺、Li⁺、Na⁺ などのイオンや、O に捕まった正孔をともないます（Halliburton ら 1981）。
+
+Halliburton ら（1981）は、人工の石英に 1.7 MeV の電子線を当て、Al のまわりの変化を電子スピン共鳴（ESR）と赤外吸収で調べました。電界をかけて不純物のイオンを入れ替える処理をしていない石英では、次のようになりました。
+
+- **200 K より高い温度で照射**：Al のそばの Li⁺ や Na⁺ が離れ、代わりに H⁺（Al–OH⁻）や、そばの O に正孔が捕まったもの（[Al_e+]⁰ と書く）が Al のそばにつきます。
+- **77 K で照射**：Li⁺ や Na⁺ は動けないので、この入れ替わりは起こりません。
+- **500〜650 K に加熱**：Li⁺ や Na⁺ が戻って、照射前の状態に戻ります。
+
+H⁺ はどの温度でも照射で動きます。高品質の人工石英でも、Al の量は 1.5〜15 ppm と 1 桁ほどばらつきます。発振器の周波数が放射線で一時的に変わるのは、格子間の H⁺ が照射で動くためとする提案があります（King と Sander の提案。Halliburton ら 1981 による引用）。
+
+## 照射した石英の中の小さなすき間
+
+照射で非晶質になった石英は、融かして急に冷やしてつくったシリカガラスとは中身が違う可能性があります。Okada ら（2020）は、分子動力学法で、中性子の衝突をまねて石英の原子にエネルギーを与え続け、構造の変化を追いました。
+
+<PaperFigure src="okada2020_fig1.png" alt="与えたエネルギーとともに、石英の密度と結晶の割合が下がり、大きなすき間の体積が増えるグラフ" caption="分子動力学法で計算した α 石英の密度（青）、結晶の割合（赤）、直径 7 Å 以上の大きなすき間の体積の割合（緑）と、原子 1 個あたりに与えたエネルギー（横軸）。結晶の割合は密度よりも速く下がり、約 15 eV/atom でほぼ 0 になる。大きなすき間は約 4 eV/atom から現れ、25 eV/atom を超えると、2〜10% のあいだで揺らぎながら飽和する。計算の密度は実験の値より低めに出ている。" source="Okada N, Ohkubo T, Maruyama I, Murakami K, Suzuki K. AIP Adv. 10 (2020) 125212, Fig. 1. doi:10.1063/5.0029299" changes="図の部分を切り出して掲載" />
+
+Okada らは、変化を 3 つの段階に分けました。横軸の 1 eV/atom は、高速中性子の照射量にすると、おおよそ 1.3×10¹⁹ n/cm² にあたります（7.5 eV/atom ≈ 10²⁰ n/cm² という Okada らの換算から）。
+
+1. **0〜4 eV/atom**：ばらばらの点欠陥が増え、結晶の割合が密度よりも速く下がる。
+2. **4〜25 eV/atom**：結合の数がおかしな原子の割合が一定になり、直径 7 Å（0.7 nm）以上のすき間が増えていく。結晶の割合は約 15 eV/atom でほぼ 0 になる。
+3. **25 eV/atom より上**：大きなすき間の体積の割合（約 5%）と密度が、揺らぎながら飽和する。
+
+計算では、この 0.7 nm 以上のすき間は、融かして冷やしたシリカガラスにはありませんでした。すき間のまわりの SiO₄ は大きくゆがんでいて水と反応しやすいので、照射した石英が水に溶ける速さが大きく上がるという実験の結果を理解する手がかりになる、と Okada らは述べています。
+
+石英やシリカに速い重イオンを当てたときのイオントラックは[「電子励起効果とイオントラック」](../../../ceramics/phenomena/04-electronic-excitation/)のページで、重イオンでガラスが流れるように変形する現象は[「照射誘起流動・クリープ」](../../../ceramics/phenomena/03-radiation-induced-flow/)のページで扱います。
+
+## 参考文献
+
+- Halliburton LE, Koumvakalis N, Markes ME, Martin JJ. Radiation effects in crystalline SiO₂: the role of aluminum. *J. Appl. Phys.* 52 (1981) 3565–3574. doi:10.1063/1.329138
+- Le Pape Y, Alsaid MHF, Giorla AB. Rock-forming minerals radiation-induced volumetric expansion – revisiting literature data. *J. Adv. Concr. Technol.* 16 (2018) 191–209. doi:10.3151/jact.16.191
+- Luu VN, Murakami K, Samouh H, Maruyama I, Suzuki K, Prak Tom P, Chen L, Kano S, Yang H, Abe H, Suzuki M. Swelling of alpha-quartz induced by MeV ions irradiation: critical dose and swelling mechanism. *J. Nucl. Mater.* 539 (2020) 152266. doi:10.1016/j.jnucmat.2020.152266
+- Luu VN, Murakami K, Samouh H, Maruyama I, Ohkubo T, Prak Tom P, Chen L, Kano S, Yang H, Abe H, Suzuki K, Suzuki M. Changes in properties of alpha-quartz and feldspars under 3 MeV Si-ion irradiation. *J. Nucl. Mater.* 545 (2021) 152734. doi:10.1016/j.jnucmat.2020.152734
+- Okada N, Ohkubo T, Maruyama I, Murakami K, Suzuki K. Characterization of irradiation-induced novel voids in α-quartz. *AIP Adv.* 10 (2020) 125212. doi:10.1063/5.0029299
+- Petrie CM, Birri A, Blue TE. High-dose temperature-dependent neutron irradiation effects on the optical transmission and dimensional stability of amorphous fused silica. *J. Non-Cryst. Solids* 525 (2019) 119668. doi:10.1016/j.jnoncrysol.2019.119668
+- Primak W. Threshold for radiation effects in silica. *Phys. Rev. B* 6 (1972) 4846–4851.
+- Primak W, Kampwirth R. The radiation compaction of vitreous silica. *J. Appl. Phys.* 39 (1968) 5651–5658. doi:10.1063/1.1656029
+- Tsuchiya B, Kondo S, Tsurui T, Toh K, Nagata S, Shikama T. Correlation between radiation-induced defects, and optical properties of pure fused silica-core optical fiber, under gamma-ray irradiation in air at 1273 K. *J. Nucl. Mater.* 417 (2011) 810–813. doi:10.1016/j.jnucmat.2010.12.164

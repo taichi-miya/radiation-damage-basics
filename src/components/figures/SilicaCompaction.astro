@@ -1,0 +1,57 @@
+---
+// 中性子照射したシリカガラス（溶融シリカ）の体積の縮み（緻密化）と照射温度。
+// Petrie ら 2019 の Table 2（2.4×10²¹ n/cm²）と、同論文の序論で引用された Primak（60 °C 未満、飽和値）と 291 °C の値。
+import Figure from './Figure.astro';
+const pts = [
+	{ t: 95, c: 2.2, e: 0.13 },
+	{ t: 298, c: 1.83, e: 0.1 },
+	{ t: 688, c: 0.52, e: 0.11 },
+];
+const L = 70, R = 560, B = 220, T = 24;
+const x = (t: number) => L + (t / 800) * (R - L);
+const y = (c: number) => T + (c / 3.2) * (B - T);
+---
+<Figure caption="中性子照射したシリカガラス（溶融シリカ）の体積の縮み（緻密化）と照射温度。下ほど大きく縮む。丸は Petrie ら（2019）が高速中性子 2.4×10²¹ n/cm² まで照射した値。四角の帯は、Primak（1958）が 60 °C 未満で測った飽和の値（2.5〜2.9%）と、Remy ら（2016）が 291 °C で 2.8〜4.8×10¹⁹ n/cm² まで照射した値（0.7〜1.0%。温度を測っておらず、飽和していなかった可能性がある、と Petrie らは指摘している）。照射温度が高いほど、縮み方が小さくなる。" source="Petrie ら 2019 の Table 2 と、同論文が引用した Primak 1958、Remy ら 2016 の値から作成。">
+	<svg viewBox="0 0 640 270" class="rd-sc" role="img" aria-label="シリカガラスの照射による体積の縮みと照射温度">
+		{[0, 1, 2, 3].map((c) => (
+			<g>
+				<line x1={L - 5} x2={L} y1={y(c)} y2={y(c)} class="ax" />
+				<text x={L - 9} y={y(c) + 4} class="tk end">{c === 0 ? '0' : `−${c}`}</text>
+			</g>
+		))}
+		<line x1={L} x2={L} y1={T} y2={B} class="ax" />
+		<line x1={L} x2={R} y1={T} y2={T} class="ax" />
+		{[0, 200, 400, 600, 800].map((t) => (
+			<g>
+				<line x1={x(t)} x2={x(t)} y1={B} y2={B + 5} class="ax" />
+				<text x={x(t)} y={B + 19} class="tk">{t}</text>
+			</g>
+		))}
+		<line x1={L} x2={R} y1={B} y2={B} class="ax" />
+		<text x={(L + R) / 2} y={B + 40} class="lb">照射温度 [°C]</text>
+		<text x="20" y={(T + B) / 2} class="lb" transform={`rotate(-90 20 ${(T + B) / 2})`}>体積の変化 [%]</text>
+		<rect x={x(0)} y={y(2.5)} width={x(60) - x(0)} height={y(2.9) - y(2.5)} class="band" />
+		<text x={x(62) + 4} y={y(2.85)} class="pl">Primak（60 °C 未満、飽和）</text>
+		<rect x={x(285)} y={y(0.7)} width={x(297) - x(285)} height={y(1.0) - y(0.7)} class="band" />
+		<text x={x(300) + 4} y={y(0.8)} class="pl">291 °C（照射量は約 1/50〜1/90）</text>
+		{pts.map((p) => (
+			<g>
+				<line x1={x(p.t)} x2={x(p.t)} y1={y(p.c - p.e)} y2={y(p.c + p.e)} class="eb" />
+				<circle cx={x(p.t)} cy={y(p.c)} r="5.5" class="m" />
+				<text x={x(p.t) + 10} y={y(p.c) + 16} class="pl">−{p.c}%</text>
+			</g>
+		))}
+	</svg>
+</Figure>
+
+<style>
+	.rd-sc { width: 100%; height: auto; font-family: inherit; }
+	.ax { stroke: var(--sl-color-gray-3); stroke-width: 1; }
+	.tk { fill: var(--sl-color-gray-3); font-size: 12px; text-anchor: middle; }
+	.tk.end { text-anchor: end; }
+	.lb { fill: var(--sl-color-gray-2); font-size: 13px; text-anchor: middle; }
+	.pl { fill: var(--sl-color-gray-2); font-size: 11.5px; }
+	.eb { stroke: var(--sl-color-gray-3); stroke-width: 1; }
+	.band { fill: color-mix(in srgb, var(--sl-color-text-accent) 20%, transparent); stroke: var(--sl-color-text-accent); stroke-width: 1; }
+	.m { stroke: var(--sl-color-text-accent); stroke-width: 1.5; fill: none; }
+</style>

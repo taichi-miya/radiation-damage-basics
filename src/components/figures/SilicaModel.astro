@@ -1,0 +1,74 @@
+---
+// シリカガラスの中性子照射による緻密化のモデル（Petrie ら 2019 の Eq. 5–7。Primak のモデルを温度依存に広げたもの）。
+// C(Φ,T) = C∞(T)[1 − exp(−Φ/ΦS(T))]、C∞ = 0.023 + 6.30e-6 T − 2.60e-8 T²、ΦS = 3.42e19 exp(−0.036 eV / kT)。T は 368〜961 K。
+import Figure from './Figure.astro';
+const L = 70, R = 600, B = 230, T = 20;
+---
+<Figure caption="シリカガラスが中性子照射で縮む量（体積の縮み）を、照射量と照射温度から計算するモデル。照射量が増えると縮みは増え、ある値で飽和する。照射温度が高いほど、飽和する縮みは小さく、飽和までに要する照射量は多くなる。つまみで照射温度を選ぶと、その温度の曲線を描く（点線は 95 °C の曲線）。モデルは 95〜688 °C の測定にもとづく。" source="Petrie ら 2019 の式（Eq. 5–7）から作成。" wide>
+	<div class="rd-smd">
+		<label class="sl"><span>照射温度：<b data-o="t">–</b> °C　→　飽和する縮み：<b data-o="c">–</b>%</span><input type="range" data-k="t" min="95" max="688" step="1" value="300" /></label>
+		<svg viewBox="0 0 640 290" class="fig" role="img" aria-label="シリカガラスの緻密化のモデル">
+			{[0, 0.5, 1, 1.5, 2, 2.5].map((c) => (
+				<g>
+					<line x1={L - 5} x2={L} y1={T + (c / 2.5) * (B - T)} y2={T + (c / 2.5) * (B - T)} class="ax" />
+					<text x={L - 9} y={T + (c / 2.5) * (B - T) + 4} class="tk end">{c === 0 ? '0' : `−${c}`}</text>
+				</g>
+			))}
+			<line x1={L} x2={L} y1={T} y2={B} class="ax" />
+			<line x1={L} x2={R} y1={B} y2={B} class="ax" />
+			{[17, 18, 19, 20, 21, 22].map((e, k) => (
+				<g>
+					<line x1={L + (k / 5) * (R - L)} x2={L + (k / 5) * (R - L)} y1={B} y2={B + 5} class="ax" />
+					<text x={L + (k / 5) * (R - L)} y={B + 20} class="tk">10<tspan dy="-6" font-size="9">{e}</tspan></text>
+				</g>
+			))}
+			<text x={(L + R) / 2} y={B + 44} class="lb">高速中性子の照射量 [n/cm²]（対数目盛）</text>
+			<text x="18" y={(T + B) / 2} class="lb" transform={`rotate(-90 18 ${(T + B) / 2})`}>体積の変化 [%]</text>
+			<path data-o="ref" class="ref" />
+			<path data-o="cv" class="cv" />
+		</svg>
+	</div>
+</Figure>
+
+<script>
+	const L = 70, R = 600, B = 230, T = 20;
+	const k = 8.617e-5;
+	const cinf = (tk: number) => 0.023 + 6.3e-6 * tk - 2.6e-8 * tk * tk;
+	const phis = (tk: number) => 3.42e19 * Math.exp(-0.036 / (k * tk));
+	const path = (tc: number) => {
+		const tk = tc + 273;
+		const pts: string[] = [];
+		for (let i = 0; i <= 100; i++) {
+			const lf = 17 + (5 * i) / 100;
+			const c = 100 * cinf(tk) * (1 - Math.exp(-Math.pow(10, lf) / phis(tk)));
+			pts.push(`${i ? 'L' : 'M'}${(L + ((lf - 17) / 5) * (R - L)).toFixed(1)},${(T + (c / 2.5) * (B - T)).toFixed(1)}`);
+		}
+		return pts.join('');
+	};
+	for (const root of document.querySelectorAll<HTMLElement>('.rd-smd')) {
+		const inp = root.querySelector<HTMLInputElement>('[data-k="t"]')!;
+		root.querySelector('[data-o="ref"]')!.setAttribute('d', path(95));
+		const run = () => {
+			const tc = Number(inp.value);
+			root.querySelector('[data-o="t"]')!.textContent = String(tc);
+			root.querySelector('[data-o="c"]')!.textContent = `−${(100 * cinf(tc + 273)).toFixed(2)}`;
+			root.querySelector('[data-o="cv"]')!.setAttribute('d', path(tc));
+		};
+		inp.addEventListener('input', run);
+		run();
+	}
+</script>
+
+<style>
+	.rd-smd { width: 100%; max-width: 44rem; font-size: var(--sl-text-sm); }
+	.sl { display: flex; flex-direction: column; gap: 0.3rem; color: var(--sl-color-gray-2); }
+	.sl input { accent-color: var(--sl-color-text-accent); max-width: 22rem; }
+	.sl b { color: var(--sl-color-white); font-variant-numeric: tabular-nums; }
+	.fig { width: 100%; height: auto; margin-top: 0.5rem; font-family: inherit; }
+	.ax { stroke: var(--sl-color-gray-3); stroke-width: 1; }
+	.tk { fill: var(--sl-color-gray-3); font-size: 12px; text-anchor: middle; }
+	.tk.end { text-anchor: end; }
+	.lb { fill: var(--sl-color-gray-2); font-size: 13px; text-anchor: middle; }
+	.cv { fill: none; stroke: var(--sl-color-text-accent); stroke-width: 2; }
+	.ref { fill: none; stroke: var(--sl-color-gray-4); stroke-width: 1.2; stroke-dasharray: 4 3; }
+</style>
