@@ -11,7 +11,7 @@ export default defineConfig({
 	markdown: { remarkPlugins: [remarkMath], rehypePlugins: [rehypeKatex] },
 	integrations: [
 		starlight({
-			title: { ja: '照射損傷の教科書（仮）', en: 'Radiation Damage Textbook (draft)' },
+			title: { ja: 'はじめての照射損傷 ― 金属とセラミックス', en: "Basics of Radiation Damage in Solids: Metals and Ceramics — A Beginner's Guide" },
 			defaultLocale: 'root',
 			locales: {
 				root: { label: '日本語', lang: 'ja' },

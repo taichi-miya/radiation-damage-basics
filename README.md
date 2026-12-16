@@ -1,4 +1,6 @@
-# 照射損傷の教科書（仮）
+# はじめての照射損傷 ― 金属とセラミックス
+
+*Basics of Radiation Damage in Solids: Metals and Ceramics — A Beginner's Guide*
 
 照射損傷の基礎・SRIM/TRIM の日本語マニュアル・セラミックスの照射効果を、出典つきでまとめる Web 教科書（Astro Starlight）。
 
