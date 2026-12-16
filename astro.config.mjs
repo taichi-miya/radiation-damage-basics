@@ -4,12 +4,14 @@ import starlight from '@astrojs/starlight';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import rehypeCitations from './src/plugins/rehype-citations.mjs';
+import rehypeMathHeadings from './src/plugins/rehype-math-headings.mjs';
+import { rehypeHeadingIds } from '@astrojs/markdown-remark';
 
 // GitHub Pages では DOCS_SITE / DOCS_BASE を Actions から渡す
 export default defineConfig({
 	site: process.env.DOCS_SITE,
 	base: process.env.DOCS_BASE ?? '/',
-	markdown: { remarkPlugins: [remarkMath], rehypePlugins: [rehypeKatex, rehypeCitations] },
+	markdown: { remarkPlugins: [remarkMath], rehypePlugins: [rehypeKatex, rehypeCitations, rehypeHeadingIds, rehypeMathHeadings] },
 	integrations: [
 		starlight({
 			title: 'はじめての照射損傷 ― 金属とセラミックス',
