@@ -1,0 +1,64 @@
+---
+// のぞき窓に使う材料の光の透過範囲（厚さ 1〜2 mm の窓。Harrick Scientific の表）。横軸は波長の対数。
+// 赤外線カメラのおもな波長帯（3〜5 µm、8〜14 µm）と、ウィーンの変位則で求めた熱放射のピークの波長（λ = 2898 µm·K / T）を重ねる。
+import Figure from './Figure.astro';
+const rows: { n: string; r: [number, number][] }[] = [
+	{ n: 'ホウケイ酸ガラス・BK7', r: [[0.32, 2.3]] },
+	{ n: '石英ガラス（SiO₂）', r: [[0.175, 2.2], [2.9, 3.6]] },
+	{ n: 'サファイア（Al₂O₃）', r: [[0.15, 5.0]] },
+	{ n: 'CaF₂', r: [[0.15, 8.0]] },
+	{ n: 'BaF₂', r: [[0.2, 11]] },
+	{ n: 'ZnS', r: [[0.45, 14]] },
+	{ n: 'ZnSe', r: [[0.5, 20]] },
+	{ n: 'Ge', r: [[2.0, 17]] },
+];
+const x0 = 190, x1 = 620, lo = Math.log10(0.1), hi = Math.log10(30);
+const px = (w: number) => x0 + ((Math.log10(w) - lo) / (hi - lo)) * (x1 - x0);
+const top = 50, rh = 28, bottom = top + rows.length * rh;
+const ry = (k: number) => top + k * rh + rh / 2;
+const ticks = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20];
+const peaks = [{ t: '1000 °C', l: 2898 / 1273, a: 'end' }, { t: '500 °C', l: 2898 / 773, a: 'start' }, { t: '室温', l: 2898 / 295, a: 'middle' }];
+---
+<Figure caption="のぞき窓に使うおもな材料が光を通す波長の範囲（厚さ 1〜2 mm の窓）。灰色の帯は赤外線カメラや放射温度計がよく使う 2 つの波長帯（3〜5 µm と 8〜14 µm）、点線は、その温度の物体が出す熱放射がいちばん強い波長（ウィーンの変位則）。ガラスや石英ガラスは、8〜14 µm の赤外線を通さないので、この帯のカメラで測るには ZnSe や Ge などの窓が要る。" source="透過範囲は Harrick Scientific の光学材料の表による。カメラの波長帯は一般的な値、熱放射のピークの波長は計算した。" wide>
+	<svg viewBox="0 0 640 330" class="rd-win" role="img" aria-label="窓材料の透過範囲">
+		<rect x={px(3)} y={top - 8} width={px(5) - px(3)} height={bottom - top + 8} class="band" />
+		<rect x={px(8)} y={top - 8} width={px(14) - px(8)} height={bottom - top + 8} class="band" />
+		<text x={(px(3) + px(5)) / 2} y={top - 14} class="bt">3〜5 µm</text>
+		<text x={(px(8) + px(14)) / 2} y={top - 14} class="bt">8〜14 µm</text>
+		{peaks.map((p) => (
+			<g>
+				<line x1={px(p.l)} x2={px(p.l)} y1={top - 8} y2={bottom} class="pk" />
+				<text x={px(p.l) + (p.a === 'end' ? -3 : p.a === 'start' ? 3 : 0)} y={bottom + 34} class="pt" text-anchor={p.a}>{p.t}</text>
+			</g>
+		))}
+		{rows.map((r, k) => (
+			<g>
+				<text x={x0 - 10} y={ry(k) + 4} class="nm">{r.n}</text>
+				<line x1={x0} x2={x1} y1={ry(k)} y2={ry(k)} class="guide" />
+				{r.r.map(([a, b]) => <rect x={px(a)} y={ry(k) - 6} width={px(Math.min(b, 30)) - px(a)} height="12" class="bar" />)}
+			</g>
+		))}
+		<line x1={x0} x2={x1} y1={bottom} y2={bottom} class="ax" />
+		{ticks.map((t) => (
+			<g>
+				<line x1={px(t)} x2={px(t)} y1={bottom} y2={bottom + 5} class="ax" />
+				<text x={px(t)} y={bottom + 18} class="tk">{t}</text>
+			</g>
+		))}
+		<text x={(x0 + x1) / 2} y={bottom + 54} class="hd">波長 [µm]（点線は熱放射のピークの波長）</text>
+	</svg>
+</Figure>
+
+<style>
+	.rd-win { width: 100%; height: auto; font-family: inherit; }
+	.hd { fill: var(--sl-color-gray-2); font-size: 13px; text-anchor: middle; }
+	.nm { fill: var(--sl-color-gray-2); font-size: 12px; text-anchor: end; }
+	.ax { stroke: var(--sl-color-gray-3); stroke-width: 1; }
+	.guide { stroke: var(--sl-color-gray-6); stroke-width: 1; }
+	.tk { fill: var(--sl-color-gray-3); font-size: 11px; text-anchor: middle; }
+	.pt { fill: var(--sl-color-gray-3); font-size: 11px; }
+	.bt { fill: var(--sl-color-gray-3); font-size: 11px; text-anchor: middle; }
+	.band { fill: var(--sl-color-gray-6); opacity: 0.6; }
+	.pk { stroke: var(--sl-color-gray-3); stroke-width: 1; stroke-dasharray: 3 3; }
+	.bar { fill: color-mix(in srgb, var(--sl-color-text-accent) 55%, transparent); stroke: var(--sl-color-text-accent); stroke-width: 1; }
+</style>
