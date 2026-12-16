@@ -1,0 +1,165 @@
+---
+title: 照射誘起流動・クリープ｜照射中の固体が流れるように変形する
+description: 照射中に非晶質の SiO₂ などが低い温度でも流れるように変形する現象を、照射でできる粘性、イオンハンマリング（異方的な変形）、熱スパイクの考え方、実験での測り方、結晶性セラミックスでの結果と未解決の問題の順に説明します。
+status: review
+sources:
+  - 'Snoeks E, Polman A, Volkert CA. Densification, anisotropic deformation, and plastic flow of SiO2 during MeV heavy ion irradiation. Appl. Phys. Lett. 65 (1994) 2487–2489. doi:10.1063/1.112646'
+  - 'Snoeks E, Weber T, Cacciato A, Polman A. MeV ion irradiation-induced creation and relaxation of mechanical stress in silica. J. Appl. Phys. 78 (1995) 4723–4732. doi:10.1063/1.359820'
+  - 'Brongersma ML, Snoeks E, Polman A. Temperature dependence of MeV heavy ion irradiation-induced viscous flow in SiO2. Appl. Phys. Lett. 71 (1997) 1628–1630. doi:10.1063/1.119999'
+  - 'Benyagoub A, Löffler S, Rammensee M, Klaumünzer S, Saemann-Ischenko G. Plastic deformation in SiO2 induced by heavy-ion irradiation. Nucl. Instrum. Methods Phys. Res. B 65 (1992) 228–231. doi:10.1016/0168-583X(92)95039-T'
+  - 'van Dillen T, Polman A, van Kats CM, van Blaaderen A. Ion beam-induced anisotropic plastic deformation at 300 keV. Appl. Phys. Lett. 83 (2003) 4315–4317. doi:10.1063/1.1629793'
+  - 'Otani K, Chen X, Hutchinson JW, Chervinsky JF, Aziz MJ. Three-dimensional morphology evolution of SiO2 patterned films under MeV ion irradiation. J. Appl. Phys. 100 (2006) 023535. doi:10.1063/1.2215269'
+  - 'Mayer TM, Chason E, Howard AJ. Roughening instability and ion-induced viscous relaxation of SiO2 surfaces. J. Appl. Phys. 76 (1994) 1633–1643. doi:10.1063/1.357748'
+  - '日置辰視, 伊藤明生, 野田正治, 土井晴夫, 川本淳一, 上垣外修己. イオン照射によるサファイアの亀裂の癒着と非晶質層の耐亀裂性. 粉体および粉末冶金 35 (1988) 271–277. doi:10.2497/jjspm.35.271'
+  - 'Brenier R, Canut B, Gea L, Ramos SMM, Thevenard P, Rankin J, Romana L, Boatner LA. Plastic flow induced by ionization processes in ion-damaged MgO. Nucl. Instrum. Methods Phys. Res. B 80/81 (1993) 1210–1214. doi:10.1016/0168-583X(93)90768-2'
+  - 'Zhu Z, Jung P. Dimensional changes of Al2O3 and SiC, proton irradiated under tensile stress. J. Nucl. Mater. 212–215 (1994) 1081–1086. doi:10.1016/0022-3115(94)90999-7'
+  - 'Amekura H, Khan SA, Kulriya PK, Kabiraj D. Irradiation temperature dependence of shape elongation of metal nanoparticles in silica: counterevidence to ion hammering related scenario. Quantum Beam Sci. 7 (2023) 12. doi:10.3390/qubs7020012'
+sidebar:
+  label: 照射誘起流動・クリープ
+  order: 3
+---
+
+import StressRelaxation from '../../../../components/figures/StressRelaxation.astro';
+import ColloidHammering from '../../../../components/figures/ColloidHammering.astro';
+
+<div class="rd-summary">
+
+<p class="rd-summary-title">このページの要点</p>
+
+非晶質の SiO₂ にイオンを当てると、90 K のような低い温度でも、応力に比例して流れるように変形します。これを照射誘起流動と呼びます。
+
+- **照射でできる粘性**：変形のしやすさは照射の速さによらない「照射誘起の粘性」$\eta_\mathrm{rad}$ で表せる。SiO₂ に 4 MeV の Xe をふつうの速さで当てると、熱だけなら 1500 K ほどでなる柔らかさに相当する。
+- **イオンハンマリング**：重いイオンを当てると、体積を保ったまま、ビームに垂直な向きに伸び、平行な向きに縮む。飽和せずに続く。
+- **しくみ**：イオンの通り道のまわり数 nm が 10 ps ほど熱くなって柔らかくなり、そこで応力が緩む（熱スパイク）、という考え方で多くが説明できる。
+- **結晶か非晶質か**：イオンハンマリングは SiO₂ だけでなく金属ガラスでも起こる。現象を分けるのは、金属かセラミックスかより、結晶か非晶質か。結晶性セラミックスで流動がどこまで起こるかは、まだよく分かっていない。
+
+</div>
+
+## 照射誘起流動とは
+
+ガラスは高い温度では流れるように変形しますが、室温ではほとんど変形しません。ところが、非晶質の SiO₂ にイオンを当てると、室温や 90 K のような低い温度でも、膜の応力が緩み、溝の形が変わるほど変形します（Snoeks ら 1994; Brongersma ら 1997）。照射中だけ固体が流れるようになるこの現象を、照射誘起流動（radiation-induced flow）と呼びます。SiO₂ のほかに、金属ガラスや多成分のガラスなど、非晶質の固体で広く見られます（Benyagoub ら 1992; Snoeks ら 1995）。
+
+照射中の SiO₂ の変形には次の 3 つが重なっています（Snoeks ら 1994; Otani ら 2006）。
+
+- **緻密化**：照射の初めに、密度が 3% ほど増えて飽和する。向きによらない変形。
+- **粘性流動**：応力に比例する速さで変形し、応力を緩める（ニュートン流体と同じふるまい）。
+- **異方的な変形（イオンハンマリング）**：体積を保ったまま、ビームに垂直な向きに伸び、平行な向きに縮む。照射を続けても飽和しない。
+
+このうち粘性流動とイオンハンマリングが、このページの主題です。
+
+## 照射でできる粘性
+
+Snoeks ら（1994）は Si 基板の上の SiO₂ 膜に 4 MeV の Xe イオンを当てながら、基板の反りを測って膜の応力を求めました。応力は膜の縮み（緻密化）で一度引っ張りの向きに変わったあと、圧縮の向きの一定の値に落ち着きます。照射の前に、膜をわざと別の応力の状態にしておいても、照射を続けると同じ値に近づきます。照射しないで曲げたまま置いておいても新たな反りはつかず、照射を止めると応力の変化も止まるので、これは熱による流動ではありません（Snoeks ら 1994; Snoeks ら 1995）。
+
+この変化は、粘性流動が応力をゼロに戻そうとする働きと、イオンハンマリングが応力を生み続ける働きの釣り合いで説明されます。緻密化が終わったあとの応力の変化は、次の式で表されます（Brongersma ら 1997, Eq. 1。Snoeks ら 1994 も同じ形の式を使っている）。
+
+$$
+\frac{d\sigma}{d\phi} = Y\left(A - \frac{\sigma}{6\eta_\mathrm{rad}}\right)
+$$
+
+$\sigma$ は膜の面内の応力（ここでは圧縮を正にとる）、$\phi$ は照射量（フルエンス）、$Y$ は膜の二軸の弾性率（SiO₂ で $1 \times 10^{11}$ Pa）、$A$ は照射量あたりの面内のひずみ（イオンハンマリングの速さ。単位は cm²/ion）です。$\eta_\mathrm{rad}$ は照射誘起の粘性で、ふつうの粘性 $\eta$ と照射の速さ（フラックス）$d\phi/dt$ の積です（Brongersma ら 1997）。
+
+$$
+\eta_\mathrm{rad} = \eta\,\frac{d\phi}{dt}
+$$
+
+応力の変化は照射量だけで決まり、照射の速さによらないので、$\eta_\mathrm{rad}$ は照射の速さによらない量になります。単位は Pa·ion/cm² です。応力は $\sigma_\mathrm{sat} = 6A\eta_\mathrm{rad}$ に近づきます。
+
+<StressRelaxation />
+
+値の目安は次のとおりです。
+
+- **4 MeV Xe、室温**：$\eta_\mathrm{rad} = (1.67 \pm 0.17) \times 10^{23}$ Pa·ion/cm²、$A = (5.0 \pm 1.5) \times 10^{-17}$ cm²/ion（Snoeks ら 1994）。
+- **4 MeV Xe、90〜300 K**：$\eta_\mathrm{rad} = 2.9 \times 10^{23}$ Pa·ion/cm²、$A = 2.5 \times 10^{-17}$ cm²/ion（90 K）。照射の速さ（約 $10^{11}$ ions/(cm²·s)）で割ると $\eta = 2.9 \times 10^{12}$ Pa·s になり、熱だけで流すなら 1500 K ほどの SiO₂ の粘性に当たります（Brongersma ら 1997）。
+- **温度**：$\eta_\mathrm{rad}$ は 300 K より下ではほとんど温度によらず、300 K より上では見かけの活性化エネルギー 0.2 eV で小さくなります。結合を切って並び直す流動としては小さすぎる値で、真の活性化エネルギーではないと考えられています（Brongersma ら 1997）。
+
+同じ 4 MeV の Xe でも、論文によって $\eta_\mathrm{rad}$ や $A$ が数倍違うことがあり、膜の厚さなどの条件が効いていると考えられています。いろいろなイオン（H、He、Ne、Xe、Er、Si、Au）で比べると、$\eta_\mathrm{rad}$ はイオンの核的阻止能（単位長さあたりに原子核との衝突で失うエネルギー）にほぼ反比例します（Snoeks ら 1995）。一方、H や He での表面の平らになり方と、Si や Au のデータをあわせて、流れやすさ $1/\eta_\mathrm{rad}$ がイオン 1 個あたりのはじき出しの数の平方根に比例する、という整理もあります（Mayer ら 1994）。どちらの整理がよいかは決着していません。
+
+## イオンハンマリング
+
+重いイオンを当てると、非晶質の材料は体積を保ったまま、ビームに垂直な向きに伸び、平行な向きに縮みます。叩いて平たくするのに似ているので、イオンハンマリング（ion hammering）と呼ばれます。溶融シリカに数百 MeV の重イオンを当てた実験では、初めに密度が約 3% 増えたあと、飽和せずに変形が続きました（Benyagoub ら 1992）。
+
+球形のシリカの粒子（コロイド）に当てると、変形の様子がよく分かります。粒子はビームの向きにつぶれ、扁平な楕円体になります（van Dillen ら 2003）。
+
+<ColloidHammering />
+
+van Dillen ら（2003）の結果は次のとおりです。
+
+- 85 K で 1 × 10¹⁵ ions/cm² 当てると、粒子の長い径と短い径の比（アスペクト比）は 4 MeV の Xe で 3.21、300 keV の Xe でも 1.43 になりました。体積は変わりませんでした。
+- 同じ照射量なら、横の直径は電子的阻止能が大きいほど大きくなりました。それ以前の実験からは、電子的阻止能に 2 keV/nm ほどのしきい値があるとされていましたが（Benyagoub ら 1992）、van Dillen らの結果は、しきい値がないことと合っています。
+- 照射の温度を 85 K から 380 K に上げると、横の伸びは約 4.5 分の 1 になりました。温度が高いほど変形しにくくなります。
+
+### 結晶はまず非晶質になる
+
+結晶の石英（α-quartz）に同じように重イオンを当てると、まず非晶質になり、そのあとで溶融シリカとほぼ同じように変形しました。イオンハンマリングが起こるには、非晶質であることが必要だと考えられています（Benyagoub ら 1992）。
+
+### 形の予測
+
+Otani ら（2006）は Si 基板の上の SiO₂ の細い帯（幅 5 µm、高さ約 1.4 µm）に 3 MeV の O イオンを当て、断面の形の変化を測りました。帯は基板との境目では幅が変わらず、上のほうほど横に張り出して低くなりました。弾性と粘性をあわせ持つ材料の式に、緻密化とイオンハンマリングの項を足した 3 次元の式を有限要素法で解くと、変形の速さ $A$ を 1 つ合わせるだけで、測った形をよく再現できました。ただし、得られた $A$（$7.0 \times 10^{-17}$ cm²/ion）は、電子的阻止能がほぼ同じ 4 MeV Xe の別の測定値（$1.2 \times 10^{-17}$ cm²/ion）の 6 倍でした。Otani らは、膜の厚さが違うために深さ方向の平均のしかたが違うことを、最も有力な理由として挙げていますが、確かめられてはいません（Otani ら 2006）。
+
+## しくみの考え方：熱スパイク
+
+照射誘起流動とイオンハンマリングは、イオンの通り道のまわりが一瞬だけ熱くなる熱スパイクで説明されることが多くあります。イオンが通ると、そのまわりの原子にエネルギーが与えられて温度が急に上がり、粘性が下がります。その短いあいだに、まわりの応力（せん断応力）が緩み、冷えると変形がそのまま残ります（Brongersma ら 1997）。
+
+Brongersma ら（1997）はイオンの通り道に沿って与えられたエネルギーが熱伝導で広がるとして温度の分布を計算し、応力が緩む範囲を求めました。
+
+- 応力が緩むのは、通り道から約 3 nm 以内で、約 10 ps で終わります。
+- この計算は照射誘起の粘性の温度による変化をよく説明します。ただし、大きさは実測の約 4.7 分の 1 に出ます。
+
+イオンハンマリングは粘弾性の熱スパイクのモデルで説明されています。イオンの通り道に沿った細長い円柱が熱くなって膨らもうとしますが、まわりに押さえられて、円柱は大きな圧縮の応力を受けます。円柱が熱くて柔らかいあいだに、この応力が緩むように変形し、そのまま冷えて固まります。積み重なると、全体としてビームに垂直な向きに伸び、平行な向きに縮みます（van Dillen ら 2003）。照射の温度が高いと、まわりの粘性も低くなり、円柱に残ったひずみが緩みやすくなるので、変形しにくくなります（van Dillen ら 2003）。
+
+一方、照射誘起の粘性は原子核との衝突でできた欠陥で決まり、電子の励起の寄与は小さい、とする結果もあります（Snoeks ら 1995; Mayer ら 1994）。流動を担う欠陥が何か、熱スパイクと衝突でできた欠陥のどちらが主か、はまだ決着していません。
+
+## 金属の照射クリープとの関係
+
+金属でも、応力をかけたまま照射すると、熱だけでは起こらない低い温度でもゆっくり変形します（照射クリープ、「特性の変化」のページ）。どちらも照射中だけ変形しやすくなり、変形の速さが照射の速さに比例する（照射量あたりの変形は照射の速さによらない）点も似ています。違いは変形のしくみです。
+
+- **結晶の照射クリープ**：結晶の中の点欠陥が拡散し、応力の向きに応じて転位などに吸い込まれることで起こると考えられている。
+- **非晶質の照射誘起流動**：結晶の転位はなく、イオンの通り道ごとの局所的な流れが積み重なって起こる。
+
+この区別を分けるのは、金属かセラミックスかより、結晶か非晶質かです。イオンハンマリングはもともと非晶質の金属（金属ガラス）でおもに調べられてきました（Benyagoub ら 1992）。反対に、結晶のセラミックスでも、UO₂ などの燃料では照射クリープが知られています（Zhu・Jung 1994）。
+
+結晶性のセラミックスについては、照射クリープの測定は多くありません。Zhu・Jung（1994）は多結晶の Al₂O₃ と SiC に 20〜100 MPa の引っ張りの応力をかけたまま、235〜505 °C で 10.7 MeV の陽子を約 0.02 dpa まで当てました。伸びは応力にほとんどよらなかったので、照射クリープではなく、欠陥がたまって膨らんだ（スエリング）と解釈しています。ただし、装置の分解能から考えると、UO₂ と同じ程度の照射クリープ（1 Pa の応力をかけて 1 dpa 照射したときのひずみが約 $10^{-10}$）があっても見分けられなかった、とも述べています（Zhu・Jung 1994）。SiC などのその後の測定は「材料別」のページで扱います。
+
+## 実験で流動を見る方法
+
+照射誘起流動は次のような方法で測られてきました。
+
+- **基板の反り**：基板の上の膜に照射しながら、レーザーで基板の曲がり具合を測り、膜の応力を求める。照射誘起の粘性 $\eta_\mathrm{rad}$ と変形の速さ $A$ が求まる（Snoeks ら 1994; Brongersma ら 1997）。
+- **溝や帯の断面の形**：膜に溝や帯を加工しておき、照射の前後で断面の形を電子顕微鏡で比べる。Snoeks ら（1994）は SiO₂ 膜の深さ 1 µm、幅 5 µm の溝が、4 MeV の Xe を 1 × 10¹⁶ ions/cm² 当てるとほぼ埋まることを示しました。
+- **粒子の形**：大きさのそろった球形の粒子を並べて照射し、電子顕微鏡で縦横比を測る（van Dillen ら 2003）。
+- **表面の粗さ**：表面の細かな凹凸が照射で平らになっていく速さを X 線の反射などで測る（Mayer ら 1994）。
+
+## 研究の意義と未解決の問題
+
+### 亀裂の修復
+
+照射による変形はセラミックスの表面の亀裂をふさぐことにも使えます。日置ら（1988）はビッカース圧子で亀裂を入れて曲げ強度を約半分にしたサファイアに、300 keV の Ni イオンや 400 keV の Mn イオンを 5 × 10¹⁷ ions/cm² 当て、強度が元の約 90% まで戻ることを示しました。表面が非晶質になって膨らみ、亀裂の口がふさがって、照射による原子の混ざり合いで癒着したためと考えられています。粘性流動やイオンハンマリングとは別のしくみですが、照射で表面の形が変わることを使っている点は共通しています。戻ったのは半径 7 µm ほど（表面での長さ約 14 µm）の亀裂までで、それより大きい亀裂ではあまり戻りませんでした。照射で非晶質になった層を表面につくっておくと、圧子を押し込んでも亀裂ができにくくなることも示されています（日置ら 1988）。
+
+### 結晶性セラミックスでの流動
+
+結晶性のセラミックスで照射誘起流動がどこまで起こるかは、まだよく分かっていません。手がかりになる例を挙げます。
+
+- **MgO**：あらかじめ重いイオンで損傷させた MgO に、エネルギーの 99% を電子の励起に使う 2 MeV の He イオンを当てると、表面が単独の照射の和より大きく盛り上がりました。損傷した層は下地に押さえられて面内に圧縮されていますが、電離によって塑性流動が起こると、表面の向きに変形して圧縮が緩むので、かえって盛り上がります。欠陥の電荷が変わることによる体積の変化もあわせて効いていると解釈されています。原子が長い距離を動いた跡はありませんでした（Brenier ら 1993）。
+- **石英**：結晶の石英は非晶質になってからイオンハンマリングで変形しました（Benyagoub ら 1992）。
+- **Al₂O₃ と SiC**：0.02 dpa までの陽子の照射では、照射クリープは見分けられませんでした（Zhu・Jung 1994）。
+
+結晶のままで流れるのか、非晶質化や欠陥のたまった状態を通して流れるのかを確かめることが、課題の 1 つです。
+
+### イオンハンマリングで説明できない現象
+
+シリカの中に埋め込んだ金属のナノ粒子に、速い重イオンを当てると、粒子がビームの向きに細長く伸びます。これは、まわりのシリカのイオンハンマリングの力で起こると説明されてきました。Amekura ら（2023）は V のナノ粒子で照射の温度を 300 K から 591 K まで上げても、伸び方が変わらないか少し大きくなることを示しました。シリカのイオンハンマリングは温度が上がると弱くなるので、これと合いません。このほかにも次の 2 つがイオンハンマリングの説明と合いません。イオンハンマリングでは、何本ものイオンの通り道が重なって応力がたまる必要がありますが、伸びは通り道がほとんど重ならない少ない照射量から始まります。また、斜めに当てたとき、イオンハンマリングなら伸びる向きが入射の向きからずれるはずですが、実際には入射の向きと一致します。これらから、Amekura らは、金属ナノ粒子の伸びはイオンハンマリングでは説明できないとしています。別の考え方として、1 本のイオンの通り道で融けた金属が、通り道にできた密度の低い部分へ流れ込む、という計算（二温度分子動力学）も紹介されています（Amekura ら 2023）。シリカ自体のイオンハンマリングを否定するものではありませんが、似た現象でもしくみが同じとは限らないことを示す例です。
+
+## 参考文献
+
+- Amekura H, Khan SA, Kulriya PK, Kabiraj D. Irradiation temperature dependence of shape elongation of metal nanoparticles in silica: counterevidence to ion hammering related scenario. *Quantum Beam Sci.* 7 (2023) 12. doi:10.3390/qubs7020012
+- Benyagoub A, Löffler S, Rammensee M, Klaumünzer S, Saemann-Ischenko G. Plastic deformation in SiO₂ induced by heavy-ion irradiation. *Nucl. Instrum. Methods Phys. Res. B* 65 (1992) 228–231. doi:10.1016/0168-583X(92)95039-T
+- Brenier R, Canut B, Gea L, Ramos SMM, Thevenard P, Rankin J, Romana L, Boatner LA. Plastic flow induced by ionization processes in ion-damaged MgO. *Nucl. Instrum. Methods Phys. Res. B* 80/81 (1993) 1210–1214. doi:10.1016/0168-583X(93)90768-2
+- Brongersma ML, Snoeks E, Polman A. Temperature dependence of MeV heavy ion irradiation-induced viscous flow in SiO₂. *Appl. Phys. Lett.* 71 (1997) 1628–1630. doi:10.1063/1.119999
+- Mayer TM, Chason E, Howard AJ. Roughening instability and ion-induced viscous relaxation of SiO₂ surfaces. *J. Appl. Phys.* 76 (1994) 1633–1643. doi:10.1063/1.357748
+- Otani K, Chen X, Hutchinson JW, Chervinsky JF, Aziz MJ. Three-dimensional morphology evolution of SiO₂ patterned films under MeV ion irradiation. *J. Appl. Phys.* 100 (2006) 023535. doi:10.1063/1.2215269
+- Snoeks E, Polman A, Volkert CA. Densification, anisotropic deformation, and plastic flow of SiO₂ during MeV heavy ion irradiation. *Appl. Phys. Lett.* 65 (1994) 2487–2489. doi:10.1063/1.112646
+- Snoeks E, Weber T, Cacciato A, Polman A. MeV ion irradiation-induced creation and relaxation of mechanical stress in silica. *J. Appl. Phys.* 78 (1995) 4723–4732. doi:10.1063/1.359820
+- van Dillen T, Polman A, van Kats CM, van Blaaderen A. Ion beam-induced anisotropic plastic deformation at 300 keV. *Appl. Phys. Lett.* 83 (2003) 4315–4317. doi:10.1063/1.1629793
+- Zhu Z, Jung P. Dimensional changes of Al₂O₃ and SiC, proton irradiated under tensile stress. *J. Nucl. Mater.* 212–215 (1994) 1081–1086. doi:10.1016/0022-3115(94)90999-7
+- 日置辰視, 伊藤明生, 野田正治, 土井晴夫, 川本淳一, 上垣外修己. イオン照射によるサファイアの亀裂の癒着と非晶質層の耐亀裂性. *粉体および粉末冶金* 35 (1988) 271–277. doi:10.2497/jjspm.35.271

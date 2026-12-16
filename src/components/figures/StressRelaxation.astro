@@ -1,0 +1,80 @@
+---
+// 照射中の SiO₂ 膜の応力：σ(φ) = σ_sat + (σ0 − σ_sat) exp(−Y φ / (6 η_rad))、σ_sat = 6 A η_rad。
+// Snoeks ら 1994, Eq. 2（積分応力 S を膜厚で割った応力の形）。Y = 1×10¹¹ Pa（酸化膜の二軸弾性率）。
+// 初期値は同じ論文の室温 4 MeV Xe の値（η_rad = 1.67×10²³ Pa·ion/cm²、A = 5.0×10⁻¹⁷ cm²/ion）。
+import Figure from './Figure.astro';
+---
+<Figure caption="照射中の SiO₂ 膜の応力の変化（緻密化が終わった後）。始めの応力が引っ張り（負）でも圧縮（正）でも、照射を続けると同じ値 σ<sub>sat</sub> に近づく。粘性流動が応力をゼロに戻そうとし、イオンハンマリングが応力を生み続けるので、2 つが釣り合ったところで止まる。照射でできた粘性 η<sub>rad</sub> を小さくすると早く近づき、変形の速さ A を大きくすると止まる値が上がる。" source="Snoeks ら 1994, Eq. 2 から計算。初期値は同じ論文の室温 4 MeV Xe の値。" wide>
+	<div class="rd-sr">
+		<div class="row">
+			<label class="sl"><span>η<sub>rad</sub>：<b data-o="eta">–</b> ×10²³ Pa·ion/cm²</span><input type="range" data-k="eta" min="0.5" max="5" step="0.01" value="1.67" /></label>
+			<label class="sl"><span>A：<b data-o="a">–</b> ×10⁻¹⁷ cm²/ion</span><input type="range" data-k="a" min="0" max="10" step="0.1" value="5" /></label>
+		</div>
+		<p class="out" aria-live="polite">σ<sub>sat</sub> = <b data-o="sat">–</b> MPa、応力が差の 1/e まで近づく照射量 = <b data-o="tau">–</b> ×10¹³ ions/cm²</p>
+		<svg viewBox="0 0 640 300" class="plot" role="img" aria-label="照射量と応力のグラフ">
+			<g data-o="grid"></g>
+			<line data-o="satl" class="satl" />
+			<path data-o="c1" class="c" />
+			<path data-o="c2" class="c c2" />
+			<text x="345" y="292" class="ax">照射量 [10¹³ ions/cm²]</text>
+			<text x="16" y="140" class="ax" transform="rotate(-90 16 140)">応力 [MPa]（正が圧縮）</text>
+		</svg>
+	</div>
+</Figure>
+
+<script>
+	const Y = 1e11; // Pa
+	const L = 70, R = 620, T = 10, B = 260, XMAX = 6, YMIN = -100, YMAX = 200;
+	const X = (p: number) => L + (p / XMAX) * (R - L);
+	const Yp = (s: number) => B - ((s - YMIN) / (YMAX - YMIN)) * (B - T);
+	for (const root of document.querySelectorAll<HTMLElement>('.rd-sr')) {
+		const q = (k: string) => root.querySelector<HTMLInputElement>(`[data-k="${k}"]`)!;
+		const o = (k: string) => root.querySelector<SVGElement & HTMLElement>(`[data-o="${k}"]`)!;
+		let g = '';
+		for (let p = 0; p <= XMAX; p++) g += `<line x1="${X(p)}" x2="${X(p)}" y1="${T}" y2="${B}" class="gl"/><text x="${X(p)}" y="${B + 18}" class="tk">${p}</text>`;
+		for (let s = YMIN; s <= YMAX; s += 50) g += `<line x1="${L}" x2="${R}" y1="${Yp(s)}" y2="${Yp(s)}" class="gl${s === 0 ? ' zero' : ''}"/><text x="${L - 6}" y="${Yp(s) + 4}" class="tk end">${s}</text>`;
+		o('grid').innerHTML = g;
+		const run = () => {
+			const eta = Number(q('eta').value) * 1e23, a = Number(q('a').value) * 1e-17;
+			const sat = (6 * a * eta) / 1e6; // MPa
+			const tau = (6 * eta) / Y; // ions/cm² … 単位：Pa·ion/cm² ÷ Pa
+			o('eta').textContent = (eta / 1e23).toFixed(2);
+			o('a').textContent = (a / 1e-17).toFixed(1);
+			o('sat').textContent = sat.toFixed(0);
+			o('tau').textContent = (tau / 1e13).toFixed(2);
+			const path = (s0: number) => {
+				let d = '';
+				for (let i = 0; i <= 200; i++) {
+					const p = (XMAX * i) / 200, s = sat + (s0 - sat) * Math.exp((-p * 1e13) / tau);
+					d += `${i ? 'L' : 'M'}${X(p).toFixed(1)},${Yp(Math.max(YMIN, Math.min(YMAX, s))).toFixed(1)}`;
+				}
+				return d;
+			};
+			o('c1').setAttribute('d', path(180));
+			o('c2').setAttribute('d', path(-80));
+			const sl = o('satl');
+			sl.setAttribute('x1', String(L)); sl.setAttribute('x2', String(R));
+			sl.setAttribute('y1', String(Yp(Math.min(YMAX, sat)))); sl.setAttribute('y2', String(Yp(Math.min(YMAX, sat))));
+		};
+		root.addEventListener('input', run);
+		run();
+	}
+</script>
+
+<style>
+	.rd-sr { width: 100%; max-width: 44rem; font-size: var(--sl-text-sm); }
+	.row { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; }
+	.sl { flex: 1; min-width: 14rem; display: flex; flex-direction: column; gap: 0.3rem; color: var(--sl-color-gray-2); }
+	.sl input { accent-color: var(--sl-color-text-accent); }
+	.sl b, .out b { color: var(--sl-color-white); font-variant-numeric: tabular-nums; }
+	.out { margin: 0.6rem 0 0; color: var(--sl-color-gray-2); }
+	.plot { width: 100%; height: auto; margin-top: 0.5rem; font-family: inherit; }
+	.plot :global(.gl) { stroke: var(--sl-color-gray-6); stroke-width: 1; }
+	.plot :global(.gl.zero) { stroke: var(--sl-color-gray-4); }
+	.plot :global(.tk) { fill: var(--sl-color-gray-3); font-size: 12px; text-anchor: middle; }
+	.plot :global(.tk.end) { text-anchor: end; }
+	.ax { fill: var(--sl-color-gray-2); font-size: 13px; text-anchor: middle; }
+	.c { fill: none; stroke: var(--sl-color-text-accent); stroke-width: 2.5; }
+	.c2 { stroke-dasharray: 6 4; }
+	.satl { stroke: var(--sl-color-gray-3); stroke-width: 1.5; stroke-dasharray: 3 3; }
+</style>

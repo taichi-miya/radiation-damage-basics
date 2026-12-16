@@ -1,0 +1,70 @@
+---
+// イオンハンマリング：球形のシリカ粒子が、ビームに垂直な向きに広がり、平行な向きに縮んで扁平な楕円体になる。
+// 体積一定で、横の直径 d_T = d0 exp(Aφ)、縦の直径 d_L = d0 exp(−2Aφ)（横のひずみ ε_T = exp(Aφ) − 1, van Dillen ら 2003）。
+// A は van Dillen ら 2003 の 85 K・1×10¹⁵ cm⁻² での縦横比（300 keV で 1.43、4 MeV で 3.21）から、縦横比 = exp(3Aφ) として求めた値。
+import Figure from './Figure.astro';
+---
+<Figure caption="イオンハンマリングでシリカの球形粒子が変形する様子。イオンは上から当たる。体積を保ったまま、ビームに垂直な向きに広がり、ビームの向きに縮んで、扁平な楕円体になる。照射量を増やすほど平たくなり、飽和しない。2 つのエネルギーの変形の速さ A は、van Dillen ら（2003）が 85 K で測った縦横比から求めた値。" source="van Dillen ら 2003 の横のひずみの式と縦横比（300 keV で 1.43、4 MeV で 3.21。いずれも 1×10¹⁵ ions/cm²、85 K）から計算した。" wide>
+	<div class="rd-ch">
+		<div class="row">
+			<label><span>Xe イオンのエネルギー</span>
+				<select data-k="e">
+					<option value="1.19e-16">300 keV</option>
+					<option value="3.89e-16" selected>4 MeV</option>
+				</select>
+			</label>
+			<label class="sl"><span>照射量：<b data-o="phi">–</b> ×10¹⁵ ions/cm²</span><input type="range" data-k="phi" min="0" max="2" step="0.01" value="1" /></label>
+		</div>
+		<p class="out" aria-live="polite">縦横比 <b data-o="ar">–</b>（横の直径 ×<b data-o="dt">–</b>、縦の直径 ×<b data-o="dl">–</b>）</p>
+		<svg viewBox="0 0 640 260" class="fig" role="img" aria-label="粒子の形の変化">
+			<g class="beam">
+				{[0, 1, 2, 3, 4].map((i) => <line x1={250 + i * 35} y1="8" x2={250 + i * 35} y2="48" marker-end="url(#rdch-a)" />)}
+			</g>
+			<defs><marker id="rdch-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" /></marker></defs>
+			<text x="440" y="34" class="lbl">イオン</text>
+			<circle cx="320" cy="150" r="70" class="orig" />
+			<ellipse data-o="el" cx="320" cy="150" rx="70" ry="70" class="el" />
+			<line x1="60" y1="236" x2="580" y2="236" class="sub" />
+			<text x="600" y="240" class="lbl">基板</text>
+		</svg>
+	</div>
+</Figure>
+
+<script>
+	for (const root of document.querySelectorAll<HTMLElement>('.rd-ch')) {
+		const q = (k: string) => root.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-k="${k}"]`)!;
+		const o = (k: string) => root.querySelector<SVGElement & HTMLElement>(`[data-o="${k}"]`)!;
+		const run = () => {
+			const a = Number(q('e').value), phi = Number(q('phi').value) * 1e15;
+			const ft = Math.exp(a * phi), fl = Math.exp(-2 * a * phi);
+			o('phi').textContent = (phi / 1e15).toFixed(2);
+			o('ar').textContent = (ft / fl).toFixed(2);
+			o('dt').textContent = ft.toFixed(2);
+			o('dl').textContent = fl.toFixed(2);
+			const e = o('el');
+			e.setAttribute('rx', String(70 * ft));
+			e.setAttribute('ry', String(70 * fl));
+			e.setAttribute('cy', String(236 - 70 * fl - 16));
+		};
+		root.addEventListener('input', run);
+		run();
+	}
+</script>
+
+<style>
+	.rd-ch { width: 100%; max-width: 44rem; font-size: var(--sl-text-sm); }
+	.row { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: end; }
+	label { display: flex; flex-direction: column; gap: 0.25rem; color: var(--sl-color-gray-2); }
+	.sl { flex: 1; min-width: 14rem; }
+	.sl input { accent-color: var(--sl-color-text-accent); }
+	.sl b, .out b { color: var(--sl-color-white); font-variant-numeric: tabular-nums; }
+	select { font: inherit; color: var(--sl-color-white); background: var(--sl-color-bg); border: 1px solid var(--sl-color-gray-5); border-radius: 0.25rem; padding: 0.3rem 0.4rem; }
+	select:focus-visible { outline: 2px solid var(--sl-color-text-accent); outline-offset: 1px; }
+	.out { margin: 0.6rem 0 0; color: var(--sl-color-gray-2); }
+	.fig { width: 100%; height: auto; margin-top: 0.5rem; font-family: inherit; color: var(--sl-color-gray-3); }
+	.beam line { stroke: var(--sl-color-gray-3); stroke-width: 1.5; }
+	.orig { fill: none; stroke: var(--sl-color-gray-4); stroke-width: 1.5; stroke-dasharray: 4 4; }
+	.el { fill: color-mix(in srgb, var(--sl-color-text-accent) 15%, transparent); stroke: var(--sl-color-text-accent); stroke-width: 2.5; }
+	.sub { stroke: var(--sl-color-gray-3); stroke-width: 3; }
+	.lbl { fill: var(--sl-color-gray-2); font-size: 13px; }
+</style>
