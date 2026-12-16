@@ -25,4 +25,7 @@
 - status の段階：stub（執筆前）→ draft（下書き）→ review（検証済み）→ done（確認済み）。
 - 英語版は `src/content/docs/en/` に同じパスで置く（今は日本語のみ）。
 
-ライセンス（案・未決定）：文章 CC BY 4.0、コード MIT。
+## ライセンス
+
+- 文章・図（`src/content/`・`outlines/`・`drafts/`）: [CC BY 4.0](LICENSE-CONTENT)（© 2026 Taichi Miyagishi）
+- コード: [MIT](LICENSE)
