@@ -1,0 +1,33 @@
+---
+// トップページの章の一覧：目次（sidebar）の部ごとに章を並べる。執筆前のページは薄く。
+import MenuTree from './MenuTree.astro';
+const groups = Astro.locals.starlightRoute.sidebar;
+---
+
+<nav class="rd-chapters" aria-label="章の一覧">
+	{groups.map((g: any) =>
+		g.type === 'group' ? (
+			<section>
+				<h2>{g.label}</h2>
+				<MenuTree entries={g.entries} depth={1} />
+			</section>
+		) : null
+	)}
+</nav>
+
+<style>
+	.rd-chapters {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+		gap: 1.5rem 2.5rem;
+		margin-top: 1rem;
+	}
+	.rd-chapters section { margin: 0; }
+	.rd-chapters h2 {
+		font-size: 1.05rem;
+		margin: 0 0 0.4rem;
+		padding-bottom: 0.3rem;
+		border-bottom: 1px solid var(--sl-color-hairline);
+	}
+	.rd-chapters :global(.rd-d1) { border: 0 !important; padding: 0 !important; margin: 0 !important; }
+</style>

@@ -66,3 +66,16 @@ h1#_top { font-size: clamp(1.6rem, 2.6vw, 2.1rem); line-height: 1.4; }
 		--sl-content-margin-inline: auto;
 	}
 }
+
+/* 左右の目次を閉じたとき（Header.astro のボタン）：その分だけ本文を広げる。開いているときは標準の幅 */
+@media (min-width: 50rem) {
+	html[data-rd-left='closed'] { --sl-sidebar-width: 0rem; }
+	html[data-rd-left='closed'] .sidebar-pane { display: none !important; }
+	html[data-rd-left='closed'] { --sl-content-width: 54rem; }
+}
+@media (min-width: 72rem) {
+	html[data-rd-right='closed'] .right-sidebar-container { display: none !important; }
+	html[data-rd-right='closed'] [data-has-sidebar][data-has-toc] .main-pane { width: 100% !important; }
+	html[data-rd-right='closed'] { --sl-content-width: 54rem; }
+	html[data-rd-left='closed'][data-rd-right='closed'] { --sl-content-width: 64rem; }
+}
