@@ -13,7 +13,7 @@ sidebar:
 
 このページはスクリプト（scripts/build_references.py）で各ページから作っています。
 
-全 145 件。
+全 147 件。
 
 - Amekura H, Khan SA, Kulriya PK, Kabiraj D. Irradiation temperature dependence of shape elongation of metal nanoparticles in silica: counterevidence to ion hammering related scenario. *Quantum Beam Sci.* 7 (2023) 12. doi:10.3390/qubs7020012  
   引用：[照射誘起流動・クリープ](../../ceramics/phenomena/03-radiation-induced-flow/)
@@ -95,6 +95,8 @@ sidebar:
   引用：[電子励起効果とイオントラック](../../ceramics/phenomena/04-electronic-excitation/)
 - Ishikawa N, Taguchi T, Okubo N. Hillocks created for amorphizable and non-amorphizable ceramics irradiated with swift heavy ions: TEM study. *Nanotechnology* 28 (2017) 445708.  
   引用：[電子励起効果とイオントラック](../../ceramics/phenomena/04-electronic-excitation/)
+- Jepeal SJ, Snead L, Hartwig ZS. Intermediate energy proton irradiation: rapid, high-fidelity materials testing for fusion and fission energy systems. arXiv:2009.00048 (2020)  
+  引用：[材料照射で気を付けること](../../experiments/practice/06-cautions/)
 - Kasada R, Konishi S, Hamaguchi D, Ando M, Tanigawa H. Evaluation of strain-rate sensitivity of ion-irradiated austenitic steel using strain-rate jump nanoindentation tests. *Fusion Eng. Des.* 109–111 (2016) 1507–1510. doi:10.1016/j.fusengdes.2015.11.041  
   引用：[微小試験](../../experiments/testing/02-micro-tests/)
 - Kasada R, Takayama Y, Yabuuchi K, Kimura A. A new approach to evaluate irradiation hardening of ion-irradiated ferritic alloys by nano-indentation techniques. *Fusion Eng. Des.* 86 (2011) 2658–2661.  
@@ -231,6 +233,8 @@ sidebar:
   引用：[照射材の機械試験](../../experiments/testing/01-mechanical-tests/)
 - Wang C, Tracy CL, Ewing RC. Radiation effects in M<sub>n+1</sub>AX<sub>n</sub> phases. *Appl. Phys. Rev.* 7 (2020) 041311. doi:10.1063/5.0019284  
   引用：[MAX 相](../../ceramics/materials/08-max-phases/)
+- Wang J, Toloczko MB, Kruska K, Schreiber DK, Edwards DJ, Zhu Z, Zhang J. Carbon contamination during ion irradiation – accurate detection and characterization of its effect on microstructure of ferritic/martensitic steels. *Sci. Rep.* 7 (2017) 15813. doi:10.1038/s41598-017-15669-y  
+  引用：[材料照射で気を付けること](../../experiments/practice/06-cautions/)
 - Wang LM, Wang SX, Gong WL, Ewing RC, Weber WJ. Amorphization of ceramic materials by ion beam irradiation. *Mater. Sci. Eng. A* 253 (1998) 106–113. doi:10.1016/S0921-5093(98)00715-1  
   引用：[非晶質化](../../ceramics/phenomena/01-amorphization/)
 - Was GS. *Fundamentals of Radiation Materials Science: Metals and Alloys*. Springer (2007), Ch. 1 The Radiation Damage Event, Ch. 2 The Displacement of Atoms. ISBN 978-3-540-49471-3  
