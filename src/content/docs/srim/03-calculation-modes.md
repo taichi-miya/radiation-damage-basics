@@ -100,7 +100,7 @@ SRIM のバージョン、計算モード（K-P quick か Full cascade か）、
 
 ## 参考文献
 
-- Ziegler JF, Biersack JP, Ziegler MD. *SRIM – The Stopping and Range of Ions in Matter*. SRIM Co. (2008), Ch. 8 TRIM – Setup and Input.
+- Ziegler JF, Biersack JP, Ziegler MD. *SRIM – The Stopping and Range of Ions in Matter*. SRIM Co. (2008), Ch. 8 TRIM – Setup and Input. ISBN 978-0-9654207-1-6
 - Stoller RE, Toloczko MB, Was GS, Certain AG, Dwaraknath S, Garner FA. On the use of SRIM for computing radiation damage exposure. *Nucl. Instrum. Methods Phys. Res. B* 310 (2013) 75–80. doi:10.1016/j.nimb.2013.05.008
 - Stoller RE et al. Erratum to "On the use of SRIM for computing radiation damage exposure". *Nucl. Instrum. Methods Phys. Res. B* 459 (2019) 196–197. doi:10.1016/j.nimb.2019.08.015
 - Kinchin GH, Pease RS. The displacement of atoms in solids by radiation. *Rep. Prog. Phys.* 18 (1955) 1–51. doi:10.1088/0034-4885/18/1/301

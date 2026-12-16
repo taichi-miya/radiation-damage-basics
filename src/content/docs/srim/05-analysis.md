@@ -121,4 +121,4 @@ $$
 
 - Stoller RE, Toloczko MB, Was GS, Certain AG, Dwaraknath S, Garner FA. On the use of SRIM for computing radiation damage exposure. *Nucl. Instrum. Methods Phys. Res. B* 310 (2013) 75–80. doi:10.1016/j.nimb.2013.05.008
 - Nordlund K, Zinkle SJ, Sand AE, et al. Improving atomic displacement and replacement calculations with physically realistic damage models. *Nat. Commun.* 9 (2018) 1084. doi:10.1038/s41467-018-03415-5
-- Ziegler JF, Biersack JP, Ziegler MD. *SRIM – The Stopping and Range of Ions in Matter*. SRIM Co. (2008), Ch. 9 TRIM Output Files.
+- Ziegler JF, Biersack JP, Ziegler MD. *SRIM – The Stopping and Range of Ions in Matter*. SRIM Co. (2008), Ch. 9 TRIM Output Files. ISBN 978-0-9654207-1-6

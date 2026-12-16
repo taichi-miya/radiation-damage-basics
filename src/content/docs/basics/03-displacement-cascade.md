@@ -132,7 +132,7 @@ Nordlund らが係数を示したのは、Fe、Cu、Ni、Pd、Pt、W の 6 つ�
 
 ## 参考文献
 
-- Was GS. *Fundamentals of Radiation Materials Science: Metals and Alloys*. Springer (2007), Ch. 2 The Displacement of Atoms, Ch. 3 The Damage Cascade.
+- Was GS. *Fundamentals of Radiation Materials Science: Metals and Alloys*. Springer (2007), Ch. 2 The Displacement of Atoms, Ch. 3 The Damage Cascade. ISBN 978-3-540-49471-3
 - Kinchin GH, Pease RS. The displacement of atoms in solids by radiation. *Rep. Prog. Phys.* 18 (1955) 1–51. doi:10.1088/0034-4885/18/1/301
 - Norgett MJ, Robinson MT, Torrens IM. A proposed method of calculating displacement dose rates. *Nucl. Eng. Des.* 33 (1975) 50–54. doi:10.1016/0029-5493(75)90035-7
 - Nordlund K, Zinkle SJ, Sand AE, Granberg F, Averback RS, Stoller R, Suzudo T, Malerba L, Banhart F, Weber WJ, Willaime F, Dudarev SL, Simeone D. Improving atomic displacement and replacement calculations with physically realistic damage models. *Nat. Commun.* 9 (2018) 1084. doi:10.1038/s41467-018-03415-5

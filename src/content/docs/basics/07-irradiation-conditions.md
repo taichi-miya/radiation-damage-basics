@@ -116,4 +116,4 @@ Was が挙げる例は、沸騰水型炉の炉心のステンレス鋼（288 °C
 
 ## 参考文献
 
-- Was GS. *Fundamentals of Radiation Materials Science: Metals and Alloys*. Springer (2007), §2.4 Displacement Rates, §8.3.5 Irradiation Variable Shifts, Ch. 11 Simulation of Neutron Irradiation Effects with Ions.
+- Was GS. *Fundamentals of Radiation Materials Science: Metals and Alloys*. Springer (2007), §2.4 Displacement Rates, §8.3.5 Irradiation Variable Shifts, Ch. 11 Simulation of Neutron Irradiation Effects with Ions. ISBN 978-3-540-49471-3

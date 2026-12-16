@@ -113,6 +113,6 @@ Full cascade を選んだときは、「計算モード」のページと同じ�
 
 ## 参考文献
 
-- Ziegler JF, Biersack JP, Ziegler MD. *SRIM – The Stopping and Range of Ions in Matter*. SRIM Co. (2008), Ch. 7 TRIM Scientific Background, Ch. 8 TRIM – Setup and Input, Ch. 9 TRIM Output Files.
+- Ziegler JF, Biersack JP, Ziegler MD. *SRIM – The Stopping and Range of Ions in Matter*. SRIM Co. (2008), Ch. 7 TRIM Scientific Background, Ch. 8 TRIM – Setup and Input, Ch. 9 TRIM Output Files. ISBN 978-0-9654207-1-6
 - Vaidyanathan VS, et al. Automation and optimization of stopping and range of ions in matter simulation runtime. *Nucl. Instrum. Methods Phys. Res. B* 552 (2024) 165372. doi:10.1016/j.nimb.2024.165372
 - Miyagishi T. SRIM Studio (2026). https://github.com/taichi-miya/srim-studio （README の「並列計算の考え方と、論文での書き方」「描画を止めて高速化」）

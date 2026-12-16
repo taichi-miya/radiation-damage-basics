@@ -123,4 +123,4 @@ He は材料の中に溶けにくく、空孔の集まりに捕まると出て�
 
 ## 参考文献
 
-- Was GS. *Fundamentals of Radiation Materials Science: Metals and Alloys*. Springer (2007), Ch. 6 Radiation-Induced Segregation, Ch. 7 Dislocation Microstructure, Ch. 8 Irradiation-Induced Voids and Bubbles, Ch. 9 Phase Stability Under Irradiation.
+- Was GS. *Fundamentals of Radiation Materials Science: Metals and Alloys*. Springer (2007), Ch. 6 Radiation-Induced Segregation, Ch. 7 Dislocation Microstructure, Ch. 8 Irradiation-Induced Voids and Bubbles, Ch. 9 Phase Stability Under Irradiation. ISBN 978-3-540-49471-3

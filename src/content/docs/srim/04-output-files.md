@@ -113,6 +113,6 @@ TDATA.txt にはイオン・標的・E_d などの計算の条件が書かれて
 
 ## 参考文献
 
-- Ziegler JF, Biersack JP, Ziegler MD. *SRIM – The Stopping and Range of Ions in Matter*. SRIM Co. (2008), Ch. 8 TRIM – Setup and Input, Ch. 9 TRIM Output Files.
+- Ziegler JF, Biersack JP, Ziegler MD. *SRIM – The Stopping and Range of Ions in Matter*. SRIM Co. (2008), Ch. 8 TRIM – Setup and Input, Ch. 9 TRIM Output Files. ISBN 978-0-9654207-1-6
 - Stoller RE, Toloczko MB, Was GS, Certain AG, Dwaraknath S, Garner FA. On the use of SRIM for computing radiation damage exposure. *Nucl. Instrum. Methods Phys. Res. B* 310 (2013) 75–80. doi:10.1016/j.nimb.2013.05.008
 - Stoller RE et al. Erratum. *Nucl. Instrum. Methods Phys. Res. B* 459 (2019) 196–197. doi:10.1016/j.nimb.2019.08.015

@@ -125,7 +125,7 @@ SRIM のバージョン（例：SRIM-2013）と、TRIM が非晶質の標的・0
 
 ## 参考文献
 
-- Ziegler JF, Biersack JP, Ziegler MD. *SRIM – The Stopping and Range of Ions in Matter*. SRIM Co. (2008), Ch. 7 TRIM Scientific Background, Ch. 8 TRIM – Setup and Input, Ch. 9 TRIM Output Files.
+- Ziegler JF, Biersack JP, Ziegler MD. *SRIM – The Stopping and Range of Ions in Matter*. SRIM Co. (2008), Ch. 7 TRIM Scientific Background, Ch. 8 TRIM – Setup and Input, Ch. 9 TRIM Output Files. ISBN 978-0-9654207-1-6
 - Stoller RE, Toloczko MB, Was GS, Certain AG, Dwaraknath S, Garner FA. On the use of SRIM for computing radiation damage exposure. *Nucl. Instrum. Methods Phys. Res. B* 310 (2013) 75–80. doi:10.1016/j.nimb.2013.05.008
 - Nordlund K, Zinkle SJ, Sand AE, et al. Improving atomic displacement and replacement calculations with physically realistic damage models. *Nat. Commun.* 9 (2018) 1084. doi:10.1038/s41467-018-03415-5
 - Chauhan R, Pena M, Jiang W, et al. A study of electronic-stopping deficiencies in SRIM using high-energy nickel ion implantation into pure nickel and pure iron. *J. Nucl. Mater.* 633 (2026) 157044. doi:10.1016/j.jnucmat.2026.157044

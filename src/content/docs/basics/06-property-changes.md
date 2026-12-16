@@ -112,4 +112,4 @@ Zr のように結晶の向きによって性質が違う（異方性のある�
 
 ## 参考文献
 
-- Was GS. *Fundamentals of Radiation Materials Science: Metals and Alloys*. Springer (2007), Introduction, Ch. 12 Irradiation Hardening and Deformation, Ch. 13 Fracture and Embrittlement, Ch. 14 Irradiation Creep and Growth.
+- Was GS. *Fundamentals of Radiation Materials Science: Metals and Alloys*. Springer (2007), Introduction, Ch. 12 Irradiation Hardening and Deformation, Ch. 13 Fracture and Embrittlement, Ch. 14 Irradiation Creep and Growth. ISBN 978-3-540-49471-3

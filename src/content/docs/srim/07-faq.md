@@ -102,5 +102,5 @@ SRIM Studio に固有のエラーと対処は、[SRIM Studio の README](https:/
 
 - SRIM ReadMe (English-2011). SRIM-2013 に同梱。
 - Ziegler JF. SRIM Setup（`_SRIM Setup Message.pdf`）. SRIM-2013 に同梱。
-- Ziegler JF, Biersack JP, Ziegler MD. *SRIM – The Stopping and Range of Ions in Matter*. SRIM Co. (2008), Ch. 8 TRIM – Setup and Input, Ch. 9 TRIM Output Files.
+- Ziegler JF, Biersack JP, Ziegler MD. *SRIM – The Stopping and Range of Ions in Matter*. SRIM Co. (2008), Ch. 8 TRIM – Setup and Input, Ch. 9 TRIM Output Files. ISBN 978-0-9654207-1-6
 - Miyagishi T. SRIM Studio (2026). https://github.com/taichi-miya/srim-studio （README の「よくあるエラー」、docs/notes_trim_behavior.md）

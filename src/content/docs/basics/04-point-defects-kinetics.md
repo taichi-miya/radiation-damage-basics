@@ -172,5 +172,5 @@ $$
 
 ## 参考文献
 
-- Was GS. *Fundamentals of Radiation Materials Science: Metals and Alloys*. Springer (2007), Ch. 4 Point Defect Formation and Diffusion, Ch. 5 Radiation-Enhanced Diffusion and Defect Reaction Rate Theory.
+- Was GS. *Fundamentals of Radiation Materials Science: Metals and Alloys*. Springer (2007), Ch. 4 Point Defect Formation and Diffusion, Ch. 5 Radiation-Enhanced Diffusion and Defect Reaction Rate Theory. ISBN 978-3-540-49471-3
 - 石野栞. 『照射損傷』（原子力工学シリーズ 8）. 東京大学出版会 (1979), 7.2 節 純金属における照射損傷の回復段階, 8.1 節 イオン結晶の照射損傷, 8.2 節 半導体の照射損傷.

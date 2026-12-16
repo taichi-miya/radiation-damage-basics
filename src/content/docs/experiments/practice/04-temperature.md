@@ -86,4 +86,4 @@ Crespillo らは、この見かけの上昇は熱ではなく主に電気的な�
 ## 参考文献
 
 - Crespillo ML, Graham JT, Zhang Y, Weber WJ. Temperature measurements during high flux ion beam irradiations. *Rev. Sci. Instrum.* 87 (2016) 024902. doi:10.1063/1.4941720
-- Was GS. *Fundamentals of Radiation Materials Science: Metals and Alloys*. Springer (2007), §11.3, §11.5.
+- Was GS. *Fundamentals of Radiation Materials Science: Metals and Alloys*. Springer (2007), §11.3, §11.5. ISBN 978-3-540-49471-3

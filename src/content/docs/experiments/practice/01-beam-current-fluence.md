@@ -96,5 +96,5 @@ $$
 ## 参考文献
 
 - Toyama S, Shibanuma N, Matsumoto T, Otsuka Y, Nakatsuma A, Maruta K, Miwa M, Kada W, Matsuyama S. Calibration of an electrostatic accelerator for single-event-effects tests. *Nucl. Instrum. Methods Phys. Res. B* 572 (2026) 166006. doi:10.1016/j.nimb.2026.166006
-- Was GS. *Fundamentals of Radiation Materials Science: Metals and Alloys*. Springer (2007), §11.2, §11.4.
-- Hellborg R (Ed.). *Electrostatic Accelerators: Fundamentals and Applications*. Springer (2005), Ch. 1 Accelerators – an Introduction.
+- Was GS. *Fundamentals of Radiation Materials Science: Metals and Alloys*. Springer (2007), §11.2, §11.4. ISBN 978-3-540-49471-3
+- Hellborg R (Ed.). *Electrostatic Accelerators: Fundamentals and Applications*. Springer (2005), Ch. 1 Accelerators – an Introduction. ISBN 978-3-540-23983-3

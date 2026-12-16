@@ -149,7 +149,7 @@ $$
 
 ## 参考文献
 
-- Hellborg R (Ed.). *Electrostatic Accelerators: Fundamentals and Applications*. Springer (2005), Preface, Ch. 1 Accelerators – an Introduction.
-- Was GS. *Fundamentals of Radiation Materials Science: Metals and Alloys*. Springer (2007), §10.1 Ion Irradiation Techniques, §11.4–11.5.
-- Matsuyama S, et al. Upgrading of the 4.5 MV Dynamitron accelerator at Tohoku University for microbeam and nanobeam applications. *Nucl. Instrum. Methods Phys. Res. B* 267 (2009) 2060–2064.
+- Hellborg R (Ed.). *Electrostatic Accelerators: Fundamentals and Applications*. Springer (2005), Preface, Ch. 1 Accelerators – an Introduction. ISBN 978-3-540-23983-3
+- Was GS. *Fundamentals of Radiation Materials Science: Metals and Alloys*. Springer (2007), §10.1 Ion Irradiation Techniques, §11.4–11.5. ISBN 978-3-540-49471-3
+- Matsuyama S, et al. Upgrading of the 4.5 MV Dynamitron accelerator at Tohoku University for microbeam and nanobeam applications. *Nucl. Instrum. Methods Phys. Res. B* 267 (2009) 2060–2064. doi:10.1016/j.nimb.2009.03.028
 - Maruta K, et al. Development of a multimodal ion-beam-analysis system for the 1-MV tandem Pelletron accelerator installed at Tohoku University. *Nucl. Instrum. Methods Phys. Res. B* 554 (2024) 165414. doi:10.1016/j.nimb.2024.165414

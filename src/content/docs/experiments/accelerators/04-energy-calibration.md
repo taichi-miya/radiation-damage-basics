@@ -89,5 +89,5 @@ $$
 ## 参考文献
 
 - Toyama S, Shibanuma N, Matsumoto T, Otsuka Y, Nakatsuma A, Maruta K, Miwa M, Kada W, Matsuyama S. Calibration of an electrostatic accelerator for single-event-effects tests. *Nucl. Instrum. Methods Phys. Res. B* 572 (2026) 166006. doi:10.1016/j.nimb.2026.166006
-- Hellborg R (Ed.). *Electrostatic Accelerators: Fundamentals and Applications*. Springer (2005), Ch. 1 Accelerators – an Introduction.
+- Hellborg R (Ed.). *Electrostatic Accelerators: Fundamentals and Applications*. Springer (2005), Ch. 1 Accelerators – an Introduction. ISBN 978-3-540-23983-3
 - Maruta K, et al. Development of a multimodal ion-beam-analysis system for the 1-MV tandem Pelletron accelerator installed at Tohoku University. *Nucl. Instrum. Methods Phys. Res. B* 554 (2024) 165414. doi:10.1016/j.nimb.2024.165414
