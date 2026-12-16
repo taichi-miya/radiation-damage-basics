@@ -1,4 +1,4 @@
-"""第Ⅰ部「阻止能」の数値例：ZBL の換算エネルギーと核的阻止能、LSS の電子的阻止能（Was 2007, Eq. 1.149-1.151, 1.170）。"""
+"""第Ⅰ部「阻止能」の数値例：ZBL の換算エネルギーと核的阻止能、LSS の電子的阻止能（Was 2007, Eq. 1.149-1.151, 1.170-1.171）。"""
 import math
 
 
@@ -20,5 +20,5 @@ def se_lss(z1, z2, m1, e_kev):
 if __name__ == "__main__":
     for name, z1, m1, z2, m2 in [("Si->Si", 14, 28.09, 14, 28.09), ("Fe->Fe", 26, 55.85, 26, 55.85), ("He->Si", 2, 4.003, 14, 28.09), ("Au->Si", 79, 197.0, 14, 28.09)]:
         e1 = 1 / eps(z1, z2, m1, m2, 1)
-        cross = next((e for e in [x * 0.5 for x in range(1, 20000)] if se_lss(z1, z2, m1, e) > sn_zbl(z1, z2, m1, m2, e)), None)
+        cross = next((e for e in [x * 0.1 for x in range(1, 100000)] if se_lss(z1, z2, m1, e) > sn_zbl(z1, z2, m1, m2, e)), None)
         print(f"{name}: eps=1 at {e1:.1f} keV; Sn=Se(LSS) near {cross} keV")
