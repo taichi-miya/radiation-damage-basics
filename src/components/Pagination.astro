@@ -1,0 +1,46 @@
+---
+// 前へ・次へ：「Previous」「Next」を小さく薄く、ページの題名を主にする（Starlight の Pagination を差し替え）
+import { Icon } from '@astrojs/starlight/components';
+const { dir, pagination } = Astro.locals.starlightRoute;
+const { prev, next } = pagination;
+const isRtl = dir === 'rtl';
+---
+
+<div class="pagination-links print:hidden" dir={dir}>
+	{prev && (
+		<a href={prev.href} rel="prev">
+			<Icon name={isRtl ? 'right-arrow' : 'left-arrow'} size="1.25rem" />
+			<span><span class="rd-pg-label">Previous</span><span class="link-title">{prev.label}</span></span>
+		</a>
+	)}
+	{next && (
+		<a href={next.href} rel="next">
+			<Icon name={isRtl ? 'left-arrow' : 'right-arrow'} size="1.25rem" />
+			<span><span class="rd-pg-label">Next</span><span class="link-title">{next.label}</span></span>
+		</a>
+	)}
+</div>
+
+<style>
+	.pagination-links {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+		gap: 1rem;
+	}
+	a {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		width: 100%;
+		padding: 0.3rem 0;
+		color: var(--sl-color-gray-2);
+		text-decoration: none;
+	}
+	a > span { display: flex; flex-direction: column; gap: 0.1rem; }
+	[rel='next'] { justify-content: end; flex-direction: row-reverse; text-align: end; }
+	[rel='next'] > span { align-items: flex-end; }
+	.rd-pg-label { font-size: 0.75rem; letter-spacing: 0.02em; color: var(--sl-color-gray-3); }
+	.link-title { font-size: 1rem; color: var(--sl-color-white); line-height: 1.5; }
+	a:hover .link-title { color: var(--sl-color-text-accent); }
+	a :global(svg) { flex-shrink: 0; color: var(--sl-color-gray-3); }
+</style>

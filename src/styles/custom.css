@@ -235,3 +235,7 @@ starlight-toc a { padding-block: 0.4rem; }
 }
 .sl-markdown-content figcaption .rd-fig-num { font-weight: 600; color: var(--sl-color-gray-2); margin-inline-end: 0.5em; }
 .sl-markdown-content figcaption .rd-fig-source { display: block; margin-top: 0.2rem; font-size: var(--sl-text-xs); color: var(--sl-color-gray-3); }
+
+/* 参考文献の DOI・ISBN のリンク：本文の色のまま、細い下線だけ */
+ol.rd-refs a { color: inherit; text-decoration-color: var(--sl-color-gray-4); text-underline-offset: 0.2em; overflow-wrap: anywhere; }
+ol.rd-refs a:hover { color: var(--sl-color-text-accent); text-decoration-color: currentColor; }

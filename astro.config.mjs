@@ -20,6 +20,7 @@ export default defineConfig({
 				Header: './src/components/Header.astro',
 				SiteTitle: './src/components/SiteTitle.astro',
 				ThemeSelect: './src/components/ThemeSelect.astro',
+				Pagination: './src/components/Pagination.astro',
 			},
 			customCss: ['katex/dist/katex.min.css', '@fontsource/noto-sans-jp/400.css', '@fontsource/noto-sans-jp/700.css', './src/styles/custom.css'],
 			// 目次は、今いるページの部だけを開いておく（collapsed: true でも現在の部は Starlight が開く）。はじめには1ページなので開いたまま

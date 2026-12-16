@@ -81,7 +81,76 @@ function findParent(node, target) {
 	return null;
 }
 
-export default function rehypeCitations() {
+// 参考文献の一覧の「doi:10.…」を doi.org へのリンクに、「ISBN 978-…」を Amazon の書籍ページへのリンクにする。
+// amazonTag（アソシエイトのトラッキング ID）を渡すと、Amazon のリンクに tag を付ける。
+const DOI_RE = /doi:\s*(10\.\d{4,9}\/[^\s<>"'、。]+)/gi;
+const ISBN_RE = /ISBN[:：]?\s*((?:97[89][-\s]?)?(?:\d[-\s]?){9}[\dXx])/g;
+
+function trimDoi(d) {
+	d = d.replace(/[.,;:]+$/, '');
+	while (d.endsWith(')') && (d.match(/\(/g) || []).length < (d.match(/\)/g) || []).length) d = d.slice(0, -1);
+	return d;
+}
+function isbn10(raw) {
+	const s = raw.replace(/[^\dXx]/g, '').toUpperCase();
+	if (s.length === 10) return s;
+	if (s.length !== 13 || !s.startsWith('978')) return null;
+	const body = s.slice(3, 12);
+	const sum = [...body].reduce((a, c, i) => a + Number(c) * (10 - i), 0);
+	const chk = (11 - (sum % 11)) % 11;
+	return body + (chk === 10 ? 'X' : String(chk));
+}
+function linkify(li, amazonTag) {
+	const walk = (node) => {
+		const kids = node.children;
+		if (!kids) return;
+		// 組み立ての途中で「doi」「:10」「.1016/…」のように細切れになった文字列をつなぐ
+		for (let i = kids.length - 1; i > 0; i--) {
+			if (kids[i].type === 'text' && kids[i - 1].type === 'text') {
+				kids[i - 1] = { type: 'text', value: kids[i - 1].value + kids[i].value };
+				kids.splice(i, 1);
+			}
+		}
+		for (let i = 0; i < kids.length; i++) {
+			const c = kids[i];
+			if (c.type === 'element') { if (c.tagName !== 'a') walk(c); continue; }
+			if (c.type !== 'text') continue;
+			const hits = [];
+			for (const m of c.value.matchAll(DOI_RE)) {
+				const doi = trimDoi(m[1]);
+				hits.push({ start: m.index, end: m.index + m[0].length - (m[1].length - doi.length), href: `https://doi.org/${doi}` });
+			}
+			for (const m of c.value.matchAll(ISBN_RE)) {
+				const id = isbn10(m[1]);
+				if (!id) continue;
+				const href = `https://www.amazon.co.jp/dp/${id}${amazonTag ? `?tag=${encodeURIComponent(amazonTag)}` : ''}`;
+				hits.push({ start: m.index, end: m.index + m[0].length, href, sponsored: Boolean(amazonTag) });
+			}
+			if (!hits.length) continue;
+			hits.sort((a, b) => a.start - b.start);
+			const parts = [];
+			let last = 0;
+			for (const h of hits) {
+				if (h.start < last) continue;
+				if (h.start > last) parts.push({ type: 'text', value: c.value.slice(last, h.start) });
+				parts.push({
+					type: 'element',
+					tagName: 'a',
+					properties: { href: h.href, rel: h.sponsored ? ['sponsored', 'noopener'] : ['noopener'] },
+					children: [{ type: 'text', value: c.value.slice(h.start, h.end) }],
+				});
+				last = h.end;
+			}
+			if (last < c.value.length) parts.push({ type: 'text', value: c.value.slice(last) });
+			kids.splice(i, 1, ...parts);
+			i += parts.length - 1;
+		}
+	};
+	walk(li);
+}
+
+export default function rehypeCitations(options = {}) {
+	const amazonTag = options.amazonTag || '';
 	return (tree, file) => {
 		const found = locateList(tree);
 		if (!found) return;
@@ -203,6 +272,7 @@ export default function rehypeCitations() {
 			});
 		}
 
+		for (const r of refs) linkify(r.li, amazonTag);
 		list.tagName = 'ol';
 		list.properties = { ...(list.properties || {}), className: [...cls(list), 'rd-refs'] };
 		const sorted = [...refs].sort((a, b) => a.num - b.num);
