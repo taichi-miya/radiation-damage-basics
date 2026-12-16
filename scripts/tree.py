@@ -48,6 +48,25 @@ TREE = [
     ("ceramics/applications", [
         ("01-applications", "用途（核融合・核分裂・宇宙・半導体）"),
     ]),
+    ("experiments/accelerators", [
+        ("01-accelerator-types", "加速器の種類（静電・タンデム・サイクロトロン・線形）"),
+        ("02-ion-sources", "イオン源"),
+        ("03-beam-transport", "ビームの輸送と制御（電磁石・レンズ・走査）"),
+        ("04-energy-calibration", "エネルギーの校正"),
+    ]),
+    ("experiments/practice", [
+        ("01-beam-current-fluence", "電流と照射量の測り方"),
+        ("02-vacuum-flanges", "真空とフランジ（規格と締め方）"),
+        ("03-heating", "試料の加熱"),
+        ("04-temperature", "温度の測り方"),
+        ("05-windows", "窓材料"),
+        ("06-cautions", "材料照射で気を付けること"),
+    ]),
+    ("experiments/facilities", [
+        ("01-japan-accelerators", "日本国内の加速器施設"),
+        ("02-neutron-irradiation", "中性子照射の方法"),
+        ("03-research-reactors", "材料照射に使う研究用原子炉（常陽・JMTR・HFIR・BR2 など）"),
+    ]),
     ("appendix", [
         ("01-glossary", "用語集（日英対訳）"),
         ("02-symbols", "記号表"),
