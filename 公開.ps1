@@ -1,4 +1,4 @@
-# 手元で直したページを検査して公開する。使い方: .\公開.ps1 "直した内容のひとこと"
+﻿# 手元で直したページを検査して公開する。使い方: .\公開.ps1 "直した内容のひとこと"
 param([string]$msg = "Edit pages")
 Set-Location $PSScriptRoot
 git pull -q
