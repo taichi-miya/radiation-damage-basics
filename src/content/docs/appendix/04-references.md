@@ -13,7 +13,7 @@ sidebar:
 
 このページはスクリプト（scripts/build_references.py）で各ページから作っています。
 
-全 130 件。
+全 138 件。
 
 - Amekura H, Khan SA, Kulriya PK, Kabiraj D. Irradiation temperature dependence of shape elongation of metal nanoparticles in silica: counterevidence to ion hammering related scenario. *Quantum Beam Sci.* 7 (2023) 12. doi:10.3390/qubs7020012  
   引用：[照射誘起流動・クリープ](../../ceramics/phenomena/03-radiation-induced-flow/)
@@ -23,6 +23,14 @@ sidebar:
   引用：[照射誘起流動・クリープ](../../ceramics/phenomena/03-radiation-induced-flow/)
 - Ast J, Ghidelli M, Durst K, Göken M, Sebastiani M, Korsunsky AM. A review of experimental approaches to fracture toughness evaluation at the micro-scale. *Mater. Des.* 173 (2019) 107762. doi:10.1016/j.matdes.2019.107762  
   引用：[微小試験](../../experiments/testing/02-micro-tests/)
+- ASTM E261, Standard Practice for Determining Neutron Fluence, Fluence Rate, and Spectra by Radioactivation Techniques.  
+  引用：[中性子照射の方法](../../experiments/facilities/02-neutron-irradiation/)
+- ASTM E262, Standard Test Method for Determining Thermal Neutron Reaction Rates and Thermal Neutron Fluence Rates by Radioactivation Techniques.  
+  引用：[中性子照射の方法](../../experiments/facilities/02-neutron-irradiation/)
+- ASTM E263, Standard Test Method for Measuring Fast-Neutron Reaction Rates by Radioactivation of Iron.  
+  引用：[中性子照射の方法](../../experiments/facilities/02-neutron-irradiation/)
+- ASTM E264, Standard Test Method for Measuring Fast-Neutron Reaction Rates by Radioactivation of Nickel.  
+  引用：[中性子照射の方法](../../experiments/facilities/02-neutron-irradiation/)
 - Barry AL, Lehmann B, Fritsch D, Bräunig D. Energy dependence of electron damage and displacement threshold energy in 6H silicon carbide. *IEEE Trans. Nucl. Sci.* 38 (1991) 1111–1115. doi:10.1109/23.124082  
   引用：[放射線と物質の相互作用](../../basics/01-interaction/)
 - Benyagoub A, Löffler S, Rammensee M, Klaumünzer S, Saemann-Ischenko G. Plastic deformation in SiO₂ induced by heavy-ion irradiation. *Nucl. Instrum. Methods Phys. Res. B* 65 (1992) 228–231. doi:10.1016/0168-583X(92)95039-T  
@@ -39,6 +47,8 @@ sidebar:
   引用：[照射誘起流動・クリープ](../../ceramics/phenomena/03-radiation-induced-flow/)
 - Camara O, Tunes MA, Greaves G, Mir AH, Donnelly S, Hinks JA. Understanding amorphization mechanisms using ion irradiation in situ a TEM and 3D damage reconstruction. *Ultramicroscopy* 207 (2019) 112838. doi:10.1016/j.ultramic.2019.112838  
   引用：[非晶質化](../../ceramics/phenomena/01-amorphization/)
+- Campbell AA, Porter WD, Katoh Y, Snead LL. Method for analyzing passive silicon carbide thermometry with a continuous dilatometer to determine irradiation temperature. *Nucl. Instrum. Methods Phys. Res. B* 370 (2016). doi:10.1016/j.nimb.2016.01.005  
+  引用：[中性子照射の方法](../../experiments/facilities/02-neutron-irradiation/)
 - Charatsidou E, Wylie A, Wikström N, Giamouridou M, Moeykens R, Frost RJW, Jossou E, Short MP, Olsson P. Thermal diffusivity of ion-irradiated uranium mononitride. *J. Nucl. Mater.* 634 (2026) 157121. doi:10.1016/j.jnucmat.2026.157121  
   引用：[熱伝導の低下](../../ceramics/phenomena/05-thermal-conductivity/)、[窒化物（Si₃N₄・AlN・UN）](../../ceramics/materials/07-nitrides/)
 - Chauhan R, Pena M, Jiang W, et al. A study of electronic-stopping deficiencies in SRIM using high-energy nickel ion implantation into pure nickel and pure iron. *J. Nucl. Mater.* 633 (2026) 157044. doi:10.1016/j.jnucmat.2026.157044  
@@ -67,6 +77,8 @@ sidebar:
   引用：[エネルギーの校正](../../experiments/accelerators/04-energy-calibration/)、[電流と照射量の測り方](../../experiments/practice/01-beam-current-fluence/)
 - Hellborg R (Ed.). *Electrostatic Accelerators: Fundamentals and Applications*. Springer (2005), Preface, Ch. 1 Accelerators – an Introduction. ISBN 978-3-540-23983-3  
   引用：[加速器の種類](../../experiments/accelerators/01-accelerator-types/)
+- Holzer BJ. Introduction to transverse beam dynamics. In: Proceedings of the CAS-CERN Accelerator School: Advanced Accelerator Physics (2013). arXiv:1404.0923  
+  引用：[ビームの輸送と制御](../../experiments/accelerators/03-beam-transport/)
 - IAEA. CRP success story: Towards the standardization of small specimen test techniques for fusion applications (F13017) (2022). https://www.iaea.org/node/102702  
   引用：[照射材の機械試験](../../experiments/testing/01-mechanical-tests/)
 - Ishikawa N, Fukuda S, Nakajima T, Ogawa H, Fujimura Y, Taguchi T. Ion tracks and nanohillocks created in natural zirconia irradiated with swift heavy ions. *Materials* 17 (2024) 547. doi:10.3390/ma17030547  
@@ -123,6 +135,10 @@ sidebar:
   引用：[照射誘起流動・クリープ](../../ceramics/phenomena/03-radiation-induced-flow/)
 - McHargue CJ, Farlow GC, Begun GM, Williams JM, White CW, Appleton BR, Sklad PS, Angelini P. Damage accumulation in ceramics during ion implantation. ORNL report CONF-8510168 (1985).  
   引用：[Al₂O₃（アルミナ・サファイア）](../../ceramics/materials/02-al2o3/)
+- Middleton R. *A Negative-Ion Cookbook*. Department of Physics, University of Pennsylvania (1989, revised 1990).  
+  引用：[イオン源](../../experiments/accelerators/02-ion-sources/)、[ビームの輸送と制御](../../experiments/accelerators/03-beam-transport/)
+- Middleton R. *Nucl. Instrum. Methods* 214 (1983) 139（Middleton 1989 による引用）.  
+  引用：[イオン源](../../experiments/accelerators/02-ion-sources/)
 - Miyagishi T. SRIM Studio (2026). https://github.com/taichi-miya/srim-studio （docs/notes_trim_behavior.md）  
   引用：[SRIM のインストールと使い方入門](../../srim/00-install/)
 - Miyagishi T. SRIM Studio (2026). https://github.com/taichi-miya/srim-studio （README の「よくあるエラー」、docs/notes_trim_behavior.md）  
@@ -157,7 +173,7 @@ sidebar:
   引用：[SiO₂（石英とシリカガラス）](../../ceramics/materials/05-sio2/)
 - Ren X, Du T, Peng H, Jensen LR, Biscio CAN, Fajstrup L, Bauchy M, Smedskjaer MM. Irradiation-induced toughening of calcium aluminoborosilicate glasses. *Mater. Today Commun.* 31 (2022) 103649. doi:10.1016/j.mtcomm.2022.103649  
   引用：[機械特性の変化](../../ceramics/phenomena/06-mechanical/)
-- Rueanngoen A. Neutron irradiation induced damage of silicon nitride-related ceramics and their recovery behavior. 東京工業大学 博士論文（要約）(2014).  
+- Rueanngoen A. Neutron irradiation induced damage of silicon nitride-related ceramics and their recovery behavior. 東京工業大学 博士論文（要約）, 甲第9469号 (2014).  
   引用：[窒化物（Si₃N₄・AlN・UN）](../../ceramics/materials/07-nitrides/)
 - Shamatova A, Abdullaev A, Tkhorzhevskiy I, O'Connell J, Sekerbayev K, Kuznetsov A, Weber WJ, Zhang Y, Wang Y, Utegulov Z. Thermal transport resilience in radiation-tolerant nano-engineered SiC. *J. Materiomics* (2026) 101358. doi:10.1016/j.jmat.2026.101358  
   引用：[熱伝導の低下](../../ceramics/phenomena/05-thermal-conductivity/)

@@ -1,0 +1,109 @@
+---
+title: 窒化物（Si₃N₄・AlN・UN）｜結晶構造で変わる膨らみ方
+description: 核融合炉の絶縁体や窓、燃料として調べられている窒化物（Si₃N₄、SiAlON、AlN、UN）について、中性子照射での膨張と結晶構造の関係、焼鈍での回復、強度の低下、イオン照射での非晶質化と亀裂の閉口、H と He のバブル、UN の核分裂生成物と熱拡散率の順に説明します。
+status: review
+sources:
+  - 'Rueanngoen A. Neutron irradiation induced damage of silicon nitride-related ceramics and their recovery behavior. 東京工業大学 博士論文（要約）, 甲第9469号 (2014)'
+  - 'Dienst W. Reduction of the mechanical strength of Al2O3, AlN and SiC under neutron irradiation. J. Nucl. Mater. 191–194 (1992) 555–559'
+  - 'Bolse W, Peteves SD, Saris FW. Modification of engineering silicon nitride ceramics by energetic-ion bombardment. Appl. Phys. A 58 (1994) 493–502'
+  - 'Kozlovskiy AL, Shlimas DI, Kenzhina IE, Borgekov DB, Zdorovets MV. Dynamics of radiation damage in AlN ceramics under high-dose irradiation, typical for the processes of swelling and hydrogenation. Crystals 10 (2020) 546. doi:10.3390/cryst10060546'
+  - 'Charatsidou E ほか. Thermal diffusivity of ion-irradiated uranium mononitride. J. Nucl. Mater. 634 (2026) 157121. doi:10.1016/j.jnucmat.2026.157121'
+sidebar:
+  label: 窒化物
+  order: 7
+---
+
+import PaperFigure from '../../../../components/figures/PaperFigure.astro';
+
+<div class="rd-summary">
+
+<p class="rd-summary-title">このページの要点</p>
+
+窒化物のセラミックスは、核融合炉の絶縁体や窓（Si₃N₄、AlN）や、高速炉の燃料（UN）として調べられています。同じ窒化物でも、結晶構造（原子の並び方）によって照射での膨らみ方が大きく違います。
+
+- **Si₃N₄ は膨らみにくい**：Si₃N₄ の長さの伸びは SiC の約半分で、Al₂O₃ や AlN よりずっと小さい。
+- **AlN は膨らみやすい**：底面に格子間原子のループが積み重なり、c 軸の方向に大きく膨らんで、粒界に微小な亀裂ができる。
+- **強度**：中性子照射で、AlN、Al₂O₃、SiC の平均の曲げ強度は、照射前の 50〜60% まで下がった。
+- **イオン照射**：Si₃N₄ は Si イオンを多く当てると非晶質になり、体積が約 25% 増えた。表面の亀裂がふさがり、曲げ強度が上がった例もある。
+- **UN の核分裂ガス**：Kr や Xe を打ち込んだ UN は、加熱すると粒界に亀裂ができ、熱拡散率が戻らないほど下がった。
+
+</div>
+
+## 窒化物とは
+
+窒化物は、N と金属や Si などの化合物です。このページでは、次の材料を扱います。
+
+- **Si₃N₄（窒化ケイ素）と SiAlON（サイアロン）**：強く、熱衝撃に強いセラミックス。核融合炉の高周波の窓などの候補とされてきた（Rueanngoen 2014）。α 型と β 型の 2 つの結晶構造がある。SiAlON は Si₃N₄ の Si と N の一部を Al と O で置き換えたもの。
+- **AlN（窒化アルミニウム）**：熱をよく伝える絶縁体。ウルツ鉱型の六方晶で、核融合炉の高周波の窓などの候補とされた（Dienst 1992）。
+- **UN（窒化ウラン）**：岩塩型の燃料。UO₂ より U の密度が約 40% 高く、熱をよく伝える。鉛などで冷やす高速炉の燃料の候補（Charatsidou ら 2026）。
+
+中性子の照射量は n/m² で書きます（1×10²⁶ n/m² = 1×10²² n/cm²）。
+
+## 中性子照射での膨張と結晶構造
+
+Si₃N₄ の中性子照射での膨張は、小さな値です。Rueanngoen（2014）の博士論文の要約に引用された値を、次にまとめます。
+
+| 材料 | 照射温度 | 照射量 | 膨張 |
+|---|---|---|---|
+| Si₃N₄（反応焼結） | 873 K | 3.5×10²⁴ n/m²（エネルギーの記載なし） | 長さで 0.07% |
+| Si₃N₄（おもに β 型） | 1015 K | 2.8×10²⁵ n/m²（0.1 MeV 以上） | 体積で 0.3〜0.4% |
+| SiAlON | 1015 K | 2.8×10²⁵ n/m²（0.1 MeV 以上） | 体積で 0.5% |
+| Si₃N₄ | 680 K、815 K | 2.2×10²⁶ n/m²（0.1 MeV 以上） | 体積で約 1.0% |
+
+照射量がさらに多い 2.8〜4.2×10²⁶ n/m²（753〜1003 K）の照射では、Si₃N₄ の長さの伸びは SiC の約半分でした。1×10²⁶ n/m² を超える照射（775〜1039 K、最大 7.3×10²⁶ n/m²）では、α-Al₂O₃ と AlN は、β-Si₃N₄ と β-SiC より大きく膨らみ、熱拡散率も大きく下がりました（Akiyoshi と Yano の研究。Rueanngoen 2014 の要約による引用で、原典は未確認）。
+
+Al₂O₃・AlN と、Si₃N₄・SiC の違いは、格子間原子のループ（格子間原子が円板状に集まってできる転位ループ）のでき方の違いで説明されています（Rueanngoen 2014 による引用）。
+
+- **AlN**：原子が最も密に詰まった面は、c 軸に垂直な底面（(0001) 面）です。格子間原子のループが底面にいくらでも積み重なるので、c 軸の方向に大きく膨らみます。向きによって膨らみ方が違うため、粒界に微小な亀裂ができ、体積の膨張も大きくなります。Al₂O₃ の膨らみ方とよく似ています（[「Al₂O₃」](../02-al2o3/)のページ）。
+- **β-Si₃N₄**：格子間原子のループは、c 軸に平行な面に小さくできます。挿入された余分な原子の面どうしが幾何学的に干渉するため、ループが大きくなることも新しくできることも妨げられ、余った格子間原子は空孔と再結合しやすいと考えられています。
+
+Rueanngoen（2014）は、α 型と β 型の Si₃N₄ と SiAlON を、研究炉 JMTR で 563 K、8.5×10²⁴ n/m²（0.1 MeV 以上）まで照射しました。α 型の Si₃N₄ と 2 つの SiAlON の長さの伸びは同じくらいで、β 型の Si₃N₄ の約 2 倍でした。高分解能の透過電子顕微鏡では、ボイド、転位ループ、粒界の微小な亀裂は見られず、点欠陥か、点欠陥に近い小さな欠陥だけができたと考えられています。
+
+## 焼鈍での回復
+
+照射した窒化物を加熱すると、膨張が元に戻っていきます。
+
+- **少ない照射量の Si₃N₄ と SiAlON**：563 K で照射したものは照射温度より少し高い温度から縮み始め、1473 K まで加熱すると、ほぼ元の長さに戻りました。少なくとも 2 段階で回復し、低い温度側は近くにいる格子間原子と空孔の再結合、高い温度側は離れた格子間原子と空孔の再結合（格子間原子だけでなく空孔も動く）によると考えられています（Rueanngoen 2014）。
+- **多い照射量の β-Si₃N₄**：10²⁶ n/m² 台まで照射したものは、1673 K まで加熱しても膨張の大部分が残り、1773 K まで加熱しても完全には戻りませんでした。0.4〜3.7×10²⁶ n/m²（650〜900 K）で照射した β-Si₃N₄ を 1773 K で加熱すると、粒界にそってボイドか泡が見られました（Yano らの研究）。照射後に加熱した β-Si₃N₄ に、¹⁴N の核変換でできた He の泡が見られたという報告もあります（いずれも Rueanngoen 2014 による引用）。¹⁴N は速い中性子と ¹⁴N(n,α)¹¹B の反応を起こし、He ができます。
+- **AlN**：563 K で照射した AlN は照射温度よりずっと高い約 1273 K から長さが戻り始めた、と Rueanngoen（2014）の要約に書かれています（出典の番号は書かれていません）。
+
+## 強度の低下
+
+Dienst（1992）は、AlN、Al₂O₃、SiC を、おもに 400〜600 °C（670〜870 K）で中性子照射し、室温で 4 点曲げの強度を測りました。約 5×10²⁴ n/m² では大きな変化はありませんでしたが、約 1×10²⁶ n/m²（0.1 MeV 以上）で、3 つの材料とも平均の曲げ強度が照射前の 50〜60% まで下がりました。強度が下がるときは、多くの場合、強度のばらつきを表すワイブル係数が 5 より小さくなりました（ワイブル係数が小さいほど、ばらつきが大きい）。AlN では、ばらつきの変わり方が不規則で、約 5% の Al₂O₃ を含む組織のためかもしれない、と Dienst は述べています。ヤング率も下がり、AlN では 310 GPa から 210 GPa になりました。AlN の下がり方が大きいのも、2 つの相がまざった組織のためかもしれないとしています（[「Al₂O₃」](../02-al2o3/)のページ）。
+
+熱伝導率や誘電損失は点欠陥に敏感なので、少ない照射量から大きく変わります。一方、曲げ強度は、照射量が多くなって欠陥の集まりが育ってから下がる、と Dienst（1992）は述べています。
+
+## イオン照射での非晶質化と亀裂の閉口
+
+Bolse ら（1994）は、焼結助剤（Y₂O₃ と Al₂O₃）を含むホットプレスの Si₃N₄ に、0.5 MeV と 1.0 MeV の Si イオンを当てました。
+
+- **照射量が少ないとき**：結晶のまま欠陥がたまり、圧縮の応力で、硬さと破壊靱性が上がりました。
+- **切り替わり**：約 80 K の照射では、約 1×10¹⁵ ions/cm²（損傷のピークで 0.13〜0.18 dpa）を境に、硬さと破壊靱性が下がり始めました。1.0 MeV で 7×10¹⁵ ions/cm² 当てた試料では、損傷のピークの深さに、つながった非晶質の薄い層ができ始めていました。著者らは、硬さの切り替わりと非晶質の層のでき始めが一致するとみています。室温で照射すると試料が約 450 K まで温まり、照射しながら欠陥が回復するので、切り替わる照射量は 0.5 MeV で約 3 倍、1.0 MeV で 20〜30 倍に増えました。
+- **照射量が多いとき**：非晶質の層ができると、圧縮の応力がゆるみ、硬さと破壊靱性は照射前より下がりました。室温、0.5 MeV、5×10¹⁶ ions/cm² の試料では、非晶質になった部分の体積が約 25% 増えたと見積もられています。
+- **強度と亀裂**：0.5 MeV で 7×10¹⁶ ions/cm² 当てると、平均の曲げ強度が約 10% 上がり、ばらつきも小さくなりました。別に、0.5 MeV で 2×10¹⁶ ions/cm² 当てた試料では、照射前に圧子で入れた亀裂がほぼ完全にふさがっていました。非晶質になって膨らむことと、照射でできる粘性流動で、表面の亀裂がふさがったためと考えられています（[「照射誘起流動・クリープ」](../../../ceramics/phenomena/03-radiation-induced-flow/)のページ）。
+
+照射した試料を窒素の中で加熱すると、約 1300 °C で、どの照射条件でも硬さと破壊靱性は照射前の値に戻りました（Bolse ら 1994）。
+
+## H と He のバブル
+
+原子炉や核融合炉では、材料の中に H や He がたまることがあります。Kozlovskiy ら（2020）は、第 4 世代の原子炉の構造材料を想定して、多結晶の AlN に、500 keV の H イオンと 40 keV の He イオンを、1×10¹⁷〜5×10¹⁷ ions/cm² 当てました。
+
+<PaperFigure src="kozlovskiy2020_fig2.png" alt="H と He を当てた AlN の表面の電子顕微鏡写真" caption="5×10¹⁷ ions/cm² の (a) H イオン（陽子）と (b) He イオンを当てた多結晶の AlN の表面の走査電子顕微鏡写真。H では小さな球状のバブルができ、He ではバブルが大きくなって、多くが破裂して穴（クレーター）になった。目盛りは 100 nm。" source="Kozlovskiy AL ほか. Crystals 10 (2020) 546, Fig. 2. doi:10.3390/cryst10060546" changes="図をそのまま掲載" />
+
+H は約 4 µm と深くまで入り、He は 400〜500 nm と浅いところに止まります。He を当てた表面のクレーターは、表面の層がふくらみ、もろくなったことを示す、と著者らは述べています。熱伝導率は、5×10¹⁷ ions/cm² で、H では 11% 以下、He では 20% を超えて下がりました（Kozlovskiy ら 2020）。ただし、照射で変わるのはごく薄い表面の層で、熱伝導率は試料全体で測っているので、この値の読み方には注意が要ります。
+
+## UN と核分裂生成物
+
+燃料の UN では、照射損傷に加えて、核分裂でできる元素（核分裂生成物）がたまります。Charatsidou ら（2026）は、UN に、固体の核分裂生成物の Zr と Ba、気体の核分裂生成物の Kr と Xe をイオンで打ち込み、熱拡散率を表面の測定法（TGS。表面から約 1 µm を測る）で測りました。打ち込んだ層は深さ 50〜75 nm ほどと薄く、結果のくわしい読み方は[「熱伝導の低下」](../../../ceramics/phenomena/05-thermal-conductivity/)のページで扱います。
+
+Kr と Xe を打ち込んだ部分では、室温で熱拡散率が約 3 mm²/s まで下がりました（打ち込んでいない部分は約 5 mm²/s）。加熱すると、約 470 K までは打ち込んでいない部分の値に近づく向きに少し上がりましたが、470〜550 K のあいだで急に下がり、冷やしても戻りませんでした。測ったあとの表面には粒界にそった亀裂や、粒どうしの結合が切れた様子が見られました。加熱で気体の原子が粒界に集まり、外に出ていくときに、元に戻らない損傷を残したと著者らは考えています。ただし、打ち込んでいない部分にも軽い粒界の分離があり、10³ dpa を超える損傷と表面の酸化も重なっています（Charatsidou ら 2026）。
+
+<PaperFigure src="charatsidou2026_fig8.png" alt="熱拡散率を測ったあとの UN の表面の電子顕微鏡写真。気体を打ち込んだ部分に粒界の亀裂がある" caption="加熱しながら熱拡散率を測ったあとの UN の表面の走査電子顕微鏡写真。(a) Zr と Ba（固体の核分裂生成物）を打ち込んだ試料、(b) Kr と Xe（気体の核分裂生成物）を打ち込んだ試料。番号 1 は打ち込んでいない部分、2 は Zr または Kr、3 は 2 種類の両方、4 は Ba または Xe を打ち込んだ部分。(b) の 2〜4 では、粒界にそって亀裂が見える。(b) の 1 の白い楕円は、打ち込んでいない部分にも見られた軽い粒界の分離。目盛りは (a) が 10 µm、(b) が 5 µm。" source="Charatsidou E ほか. J. Nucl. Mater. 634 (2026) 157121, Fig. 8. doi:10.1016/j.jnucmat.2026.157121" changes="図をそのまま掲載" />
+
+## 参考文献
+
+- Bolse W, Peteves SD, Saris FW. Modification of engineering silicon nitride ceramics by energetic-ion bombardment. *Appl. Phys. A* 58 (1994) 493–502.
+- Charatsidou E, Wylie A, Wikström N, Giamouridou M, Moeykens R, Frost RJW, Jossou E, Short MP, Olsson P. Thermal diffusivity of ion-irradiated uranium mononitride. *J. Nucl. Mater.* 634 (2026) 157121. doi:10.1016/j.jnucmat.2026.157121
+- Dienst W. Reduction of the mechanical strength of Al₂O₃, AlN and SiC under neutron irradiation. *J. Nucl. Mater.* 191–194 (1992) 555–559.
+- Kozlovskiy AL, Shlimas DI, Kenzhina IE, Borgekov DB, Zdorovets MV. Dynamics of radiation damage in AlN ceramics under high-dose irradiation, typical for the processes of swelling and hydrogenation. *Crystals* 10 (2020) 546. doi:10.3390/cryst10060546
+- Rueanngoen A. Neutron irradiation induced damage of silicon nitride-related ceramics and their recovery behavior. 東京工業大学 博士論文（要約）, 甲第9469号 (2014).
