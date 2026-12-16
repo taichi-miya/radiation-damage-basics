@@ -1,0 +1,59 @@
+---
+// 2 種類の原子 A・B からなる化合物（2 次元の模式図）にできる点欠陥。
+// 金属の「空孔 1 種類・格子間原子 1 種類」に対し、化合物では副格子ごとに欠陥が分かれ、アンチサイト欠陥もできる。
+import Figure from './Figure.astro';
+const N = 7, S = 56, X0 = 40, Y0 = 40;
+type Site = { i: number; j: number; kind: 'A' | 'B'; state: 'ok' | 'vac' | 'anti' };
+const sites: Site[] = [];
+for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) sites.push({ i, j, kind: (i + j) % 2 ? 'B' : 'A', state: 'ok' });
+const at = (i: number, j: number) => sites.find((s) => s.i === i && s.j === j)!;
+at(1, 1).state = 'vac'; // V_A
+at(4, 1).state = 'vac'; // V_B (i+j=5 → B)
+at(5, 4).state = 'anti'; // B の位置に A（i+j=9 → B サイト）
+const px = (i: number) => X0 + i * S, py = (j: number) => Y0 + j * S;
+// 格子間原子（位置の間）
+const inter = [
+	{ x: px(2) + S / 2, y: py(4) + S / 2, kind: 'A' },
+	{ x: px(5) + S / 2, y: py(2) + S / 2, kind: 'B' },
+];
+const labels = [
+	{ x: px(1), y: py(1), t: 'A の空孔' },
+	{ x: px(4), y: py(1), t: 'B の空孔' },
+	{ x: inter[0].x, y: inter[0].y, t: 'A の格子間原子' },
+	{ x: inter[1].x, y: inter[1].y, t: 'B の格子間原子' },
+	{ x: px(5), y: py(4), t: 'アンチサイト（B の位置に A）' },
+];
+const LX = X0 + N * S + 10;
+const LY = py(1);
+---
+<Figure caption="2 種類の原子 A（大きい丸）と B（小さい丸）からなる化合物にできる点欠陥の模式図（2 次元）。金属では空孔と格子間原子が 1 種類ずつだが、化合物では A と B の副格子ごとに空孔と格子間原子があり、互いの位置に入れ替わったアンチサイト欠陥もできる。イオン結晶では、これらの欠陥が電荷を持つ。" wide>
+	<svg viewBox={`0 0 ${LX + 260} ${Y0 * 2 + (N - 1) * S}`} role="img" aria-label="化合物の点欠陥の模式図" class="rd-sub">
+		{sites.map((s) => (
+			s.state === 'vac'
+				? <rect x={px(s.i) - 13} y={py(s.j) - 13} width="26" height="26" class="vac" />
+				: <circle cx={px(s.i)} cy={py(s.j)} r={(s.state === 'anti' ? 'A' : s.kind) === 'A' ? 17 : 10} class={`${s.state === 'anti' ? 'A anti' : s.kind}`} />
+		))}
+		{inter.map((p) => <circle cx={p.x} cy={p.y} r={p.kind === 'A' ? 17 : 10} class={`${p.kind} int`} />)}
+		{labels.map((l, n) => (
+			<g>
+				<circle cx={l.x + 22} cy={l.y - 22} r="11" class="tag" />
+				<text x={l.x + 22} y={l.y - 17.5} class="tagn">{n + 1}</text>
+				<circle cx={LX + 12} cy={LY + n * 34 - 5} r="11" class="tag" />
+				<text x={LX + 12} y={LY + n * 34 - 0.5} class="tagn">{n + 1}</text>
+				<text x={LX + 32} y={LY + n * 34} class="lbl">{l.t}</text>
+			</g>
+		))}
+	</svg>
+</Figure>
+
+<style>
+	.rd-sub { font-family: inherit; }
+	.A { fill: color-mix(in srgb, var(--sl-color-gray-3) 35%, transparent); stroke: var(--sl-color-gray-2); stroke-width: 1.5; }
+	.B { fill: var(--sl-color-gray-2); stroke: var(--sl-color-gray-2); stroke-width: 1; }
+	.int { stroke: var(--sl-color-text-accent); stroke-width: 2.5; }
+	.anti { stroke: var(--sl-color-text-accent); stroke-width: 2.5; }
+	.vac { fill: none; stroke: var(--sl-color-text-accent); stroke-width: 2; stroke-dasharray: 4 3; }
+	.tag { fill: var(--sl-color-bg); stroke: var(--sl-color-text-accent); stroke-width: 1.5; }
+	.tagn { fill: var(--sl-color-text-accent); font-size: 13px; font-weight: 700; text-anchor: middle; }
+	.lbl { fill: var(--sl-color-white); font-size: 15px; }
+</style>
