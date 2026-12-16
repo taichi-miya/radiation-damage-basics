@@ -1,0 +1,60 @@
+---
+// 熱欠陥抵抗：1/K_irr = 1/K_0 + 1/K_defect（Vasudeva ら 2026, Eq. 4 を書き直したもの）。
+// 同じ欠陥（同じ熱欠陥抵抗）でも、もとの熱伝導率 K_0 が高い材料ほど、割合で大きく下がる。
+import Figure from './Figure.astro';
+---
+<Figure caption="熱欠陥抵抗の考え方。熱の流れにくさ（熱抵抗 1/K）は、欠陥がないときの熱抵抗に、欠陥による熱抵抗 1/K<sub>defect</sub> を足したものになる。照射で入った欠陥の量が同じ（熱欠陥抵抗が同じ）でも、もとの熱伝導率 K<sub>0</sub> が高い材料ほど、照射後に残る割合は小さくなる。高純度の SiC（約 380 W/(m·K)）が照射で大きく下がるのはこのためで、もとが低い材料は割合ではあまり下がらない。" source="Vasudeva ら 2026, Eq. 4 をもとに作成。K<sub>0</sub> の目盛りの 381 W/(m·K) は同じ論文が比較に使った高純度 SiC の室温の値。" wide>
+	<div class="rd-dr">
+		<label class="sl"><span>熱欠陥抵抗 1/K<sub>defect</sub>：<b data-o="rd">–</b> m·K/W</span><input type="range" data-k="rd" min="-3" max="0" step="0.01" value="-1.5" /></label>
+		<svg viewBox="0 0 640 280" class="plot" role="img" aria-label="もとの熱伝導率と照射後に残る割合">
+			<g data-o="g"></g>
+			<path data-o="c" class="c" />
+			<circle data-o="p1" r="5" class="pt" />
+			<text data-o="t1" class="lb">高純度 SiC（381）</text>
+			<text x="345" y="272" class="ax">もとの熱伝導率 K<tspan font-size="10" dy="3">0</tspan><tspan dy="-3"> [W/(m·K)]</tspan></text>
+			<text x="16" y="125" class="ax" transform="rotate(-90 16 125)">照射後に残る割合 K/K<tspan font-size="10" dy="3">0</tspan></text>
+		</svg>
+	</div>
+</Figure>
+
+<script>
+	const L = 70, R = 620, T = 10, B = 235, X0 = 0, X1 = 3; // log10 K0: 1〜1000
+	const X = (k: number) => L + ((Math.log10(k) - X0) / (X1 - X0)) * (R - L), Y = (f: number) => B - f * (B - T);
+	for (const root of document.querySelectorAll<HTMLElement>('.rd-dr')) {
+		const inp = root.querySelector<HTMLInputElement>('[data-k="rd"]')!;
+		const o = (k: string) => root.querySelector<SVGElement & HTMLElement>(`[data-o="${k}"]`)!;
+		let g = '';
+		for (const k of [1, 10, 100, 1000]) g += `<line x1="${X(k)}" x2="${X(k)}" y1="${T}" y2="${B}" class="gl"/><text x="${X(k)}" y="${B + 18}" class="tk">${k}</text>`;
+		for (const f of [0, 0.25, 0.5, 0.75, 1]) g += `<line x1="${L}" x2="${R}" y1="${Y(f)}" y2="${Y(f)}" class="gl"/><text x="${L - 6}" y="${Y(f) + 4}" class="tk end">${f}</text>`;
+		o('g').innerHTML = g;
+		const run = () => {
+			const rd = 10 ** Number(inp.value);
+			o('rd').textContent = rd.toPrecision(2);
+			const frac = (k: number) => 1 / (1 + k * rd);
+			let p = '';
+			for (let i = 0; i <= 300; i++) { const k = 10 ** (X0 + ((X1 - X0) * i) / 300); p += `${i ? 'L' : 'M'}${X(k).toFixed(1)},${Y(frac(k)).toFixed(1)}`; }
+			o('c').setAttribute('d', p);
+			const f = frac(381);
+			o('p1').setAttribute('cx', String(X(381))); o('p1').setAttribute('cy', String(Y(f)));
+			o('t1').setAttribute('x', String(X(381) - 8)); o('t1').setAttribute('y', String(Y(f) - 10));
+			o('t1').textContent = `高純度 SiC（381）：${f.toFixed(2)}`;
+		};
+		inp.addEventListener('input', run);
+		run();
+	}
+</script>
+
+<style>
+	.rd-dr { width: 100%; max-width: 44rem; font-size: var(--sl-text-sm); }
+	.sl { display: flex; flex-direction: column; gap: 0.3rem; color: var(--sl-color-gray-2); max-width: 26rem; }
+	.sl input { accent-color: var(--sl-color-text-accent); }
+	.sl b { color: var(--sl-color-white); font-variant-numeric: tabular-nums; }
+	.plot { width: 100%; height: auto; margin-top: 0.5rem; font-family: inherit; }
+	.plot :global(.gl) { stroke: var(--sl-color-gray-6); stroke-width: 1; }
+	.plot :global(.tk) { fill: var(--sl-color-gray-3); font-size: 12px; text-anchor: middle; }
+	.plot :global(.tk.end) { text-anchor: end; }
+	.ax { fill: var(--sl-color-gray-2); font-size: 13px; text-anchor: middle; }
+	.c { fill: none; stroke: var(--sl-color-text-accent); stroke-width: 2.5; }
+	.pt { fill: var(--sl-color-bg); stroke: var(--sl-color-text-accent); stroke-width: 2.5; }
+	.lb { fill: var(--sl-color-white); font-size: 12.5px; text-anchor: end; }
+</style>

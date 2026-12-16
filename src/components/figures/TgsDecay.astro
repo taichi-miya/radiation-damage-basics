@@ -1,0 +1,76 @@
+---
+// 過渡回折格子分光（TGS）のしくみ：2 本のポンプ光が干渉して、周期 Λ の縞状に表面を温める。
+// 縞の温度差は熱拡散で exp(−α q² t)（q = 2π/Λ）で消えていく。照射で熱拡散率 α が下がると、縞が消えるのが遅くなる。
+import Figure from './Figure.astro';
+---
+<Figure caption="過渡回折格子分光（TGS）のしくみ。2 本のレーザー光を重ねると、干渉で周期 Λ の明暗の縞ができ、表面が縞状に温まる（上の図）。温かい山と冷たい谷の差は、熱が山から谷へ流れることで消えていき、その速さから熱拡散率 α が求まる（下の図）。ここでは横方向の熱の流れだけを考え、温度差が exp(−αq²t)（q = 2π/Λ）で減るとした（時定数 1/(αq²)）。実際の測定では、深さ方向にも熱が逃げるので、信号の形はもう少し複雑になる。照射で欠陥が増えて α が下がると、縞が消えるのが遅くなる。点線は比べるための未照射の例。" source="TGS の考え方（Charatsidou ら 2026; Vasudeva ら 2026）をもとに単純化して作成した模式図。熱拡散率の値は例。" wide>
+	<div class="rd-tgs">
+		<div class="row">
+			<label class="sl"><span>縞の周期 Λ：<b data-o="lam">–</b> µm</span><input type="range" data-k="lam" min="2" max="12" step="0.1" value="5" /></label>
+			<label class="sl"><span>熱拡散率 α：<b data-o="a">–</b> mm²/s</span><input type="range" data-k="a" min="1" max="60" step="0.5" value="20" /></label>
+			<label class="sl"><span>時間：<b data-o="t">–</b> ns</span><input type="range" data-k="t" min="0" max="200" step="1" value="20" /></label>
+		</div>
+		<svg viewBox="0 0 640 380" class="plot" role="img" aria-label="TGS の縞の温度と時間変化">
+			<text x="70" y="18" class="ax2">表面の温度の縞（時間がたつと平らになる）</text>
+			<line x1="70" x2="620" y1="95" y2="95" class="base" />
+			<path data-o="wave" class="wave" />
+			<text x="70" y="190" class="ax2">山と谷の温度差</text>
+			<g data-o="grid"></g>
+			<path data-o="ref" class="ref" />
+			<path data-o="dec" class="dec" />
+			<circle data-o="pt" r="5" class="pt" />
+			<text x="345" y="372" class="ax">時間 [ns]</text>
+		</svg>
+		<p class="out" aria-live="polite">時定数 1/(αq²) = <b data-o="tau">–</b> ns</p>
+	</div>
+</Figure>
+
+<script>
+	const L = 70, R = 620, T = 200, B = 345, TM = 200;
+	const X = (t: number) => L + (t / TM) * (R - L), Y = (v: number) => B - v * (B - T);
+	const tau = (lamUm: number, aMm2: number) => 1 / ((aMm2 * 1e-6) * (2 * Math.PI / (lamUm * 1e-6)) ** 2) * 1e9; // ns
+	for (const root of document.querySelectorAll<HTMLElement>('.rd-tgs')) {
+		const q = (k: string) => Number(root.querySelector<HTMLInputElement>(`[data-k="${k}"]`)!.value);
+		const o = (k: string) => root.querySelector<SVGElement & HTMLElement>(`[data-o="${k}"]`)!;
+		let g = '';
+		for (let t = 0; t <= TM; t += 50) g += `<line x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${B}" class="gl"/><text x="${X(t)}" y="${B + 18}" class="tk">${t}</text>`;
+		for (const v of [0, 0.5, 1]) g += `<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" class="gl"/><text x="${L - 6}" y="${Y(v) + 4}" class="tk end">${v}</text>`;
+		o('grid').innerHTML = g;
+		const run = () => {
+			const lam = q('lam'), a = q('a'), t = q('t');
+			const tc = tau(lam, a), tr = tau(lam, 60);
+			o('lam').textContent = lam.toFixed(1); o('a').textContent = a.toFixed(1); o('t').textContent = String(t);
+			o('tau').textContent = tc.toFixed(1);
+			const amp = Math.exp(-t / tc);
+			let w = '';
+			const per = 110 * (lam / 5); // 画面上の周期
+			for (let i = 0; i <= 400; i++) { const x = L + ((R - L) * i) / 400; w += `${i ? 'L' : 'M'}${x.toFixed(1)},${(95 - 55 * amp * Math.cos((2 * Math.PI * (x - L)) / per)).toFixed(1)}`; }
+			o('wave').setAttribute('d', w);
+			const path = (tt: number) => { let d = ''; for (let i = 0; i <= 300; i++) { const s = (TM * i) / 300; d += `${i ? 'L' : 'M'}${X(s).toFixed(1)},${Y(Math.exp(-s / tt)).toFixed(1)}`; } return d; };
+			o('dec').setAttribute('d', path(tc)); o('ref').setAttribute('d', path(tr));
+			const p = o('pt'); p.setAttribute('cx', String(X(t))); p.setAttribute('cy', String(Y(amp)));
+		};
+		root.addEventListener('input', run);
+		run();
+	}
+</script>
+
+<style>
+	.rd-tgs { width: 100%; max-width: 44rem; font-size: var(--sl-text-sm); }
+	.row { display: flex; flex-wrap: wrap; gap: 0.6rem 1.25rem; }
+	.sl { flex: 1; min-width: 11rem; display: flex; flex-direction: column; gap: 0.3rem; color: var(--sl-color-gray-2); }
+	.sl input { accent-color: var(--sl-color-text-accent); }
+	.sl b, .out b { color: var(--sl-color-white); font-variant-numeric: tabular-nums; }
+	.out { margin: 0.4rem 0 0; color: var(--sl-color-gray-2); }
+	.plot { width: 100%; height: auto; margin-top: 0.5rem; font-family: inherit; }
+	.plot :global(.gl) { stroke: var(--sl-color-gray-6); stroke-width: 1; }
+	.plot :global(.tk) { fill: var(--sl-color-gray-3); font-size: 12px; text-anchor: middle; }
+	.plot :global(.tk.end) { text-anchor: end; }
+	.ax { fill: var(--sl-color-gray-2); font-size: 13px; text-anchor: middle; }
+	.ax2 { fill: var(--sl-color-gray-2); font-size: 13px; }
+	.base { stroke: var(--sl-color-gray-5); stroke-width: 1; stroke-dasharray: 3 3; }
+	.wave { fill: none; stroke: var(--sl-color-text-accent); stroke-width: 2.5; }
+	.dec { fill: none; stroke: var(--sl-color-text-accent); stroke-width: 2.5; }
+	.ref { fill: none; stroke: var(--sl-color-gray-3); stroke-width: 1.5; stroke-dasharray: 5 4; }
+	.pt { fill: var(--sl-color-bg); stroke: var(--sl-color-text-accent); stroke-width: 2.5; }
+</style>

@@ -1,0 +1,51 @@
+---
+// 照射後に残る熱拡散率（熱伝導率）の割合を、いくつかの論文の値から並べた図（自作のまとめ）。
+// SiC：Vasudeva ら 2026, Table I（6.5 MeV Si⁴⁺、in situ TGS、α_irr/α_0）。NE-SiC：Shamatova ら 2026（1.5 MeV Si⁺、室温、TDTR、κ）。
+// UN：Charatsidou ら 2026（300–330 keV の核分裂生成物のイオン注入、室温、TGS。参照領域に対する低下率）。
+import Figure from './Figure.astro';
+const rows = [
+	{ n: 'CVD SiC（300 °C、0.75 dpa）', v: 1.68 / 27.6, g: 'sic', src: 'Vasudeva ら 2026' },
+	{ n: 'CVD SiC（300 °C、0.59 dpa）', v: 2.41 / 32.5, g: 'sic', src: 'Vasudeva ら 2026' },
+	{ n: 'CVD SiC（550 °C、0.86 dpa）', v: 2.28 / 16.5, g: 'sic', src: 'Vasudeva ら 2026' },
+	{ n: 'CVD SiC（525 °C、0.90 dpa）', v: 2.85 / 20.4, g: 'sic', src: 'Vasudeva ら 2026' },
+	{ n: '積層欠陥の多い SiC 膜（室温、0.0016 dpa）', v: 16.9 / 18.0, g: 'ne', src: 'Shamatova ら 2026' },
+	{ n: '積層欠陥の多い SiC 膜（室温、約 1 dpa）', v: 4.5 / 18.0, g: 'ne', src: 'Shamatova ら 2026' },
+	{ n: 'UN に Zr を注入（室温、表面の浅い層）', v: 0.87, g: 'un', src: 'Charatsidou ら 2026' },
+	{ n: 'UN に Ba を注入（室温、表面の浅い層）', v: 0.56, g: 'un', src: 'Charatsidou ら 2026' },
+];
+const L = 320, R = 600, T = 20, H = 28;
+const x = (v: number) => L + v * (R - L);
+---
+<Figure caption="照射の後に残る熱拡散率（または熱伝導率）の割合を、論文の値から並べた図。1 なら変わらず、0.1 なら 10 分の 1 に下がったことを表す。CVD の SiC は 1 dpa もいかないうちに 1 割ほどに下がり、照射の温度が高いほど下がり方が小さい。積層欠陥を多く入れた SiC の膜は、もとの熱伝導率は低いが、照射しても下がりにくい。UN の値は核分裂生成物を表面の浅い層に打ち込んだもので、損傷のほかに不純物の化学的な効果も含み、測る深さの大部分は打ち込んでいない部分なので、下がり方は小さく見える。SiC の値は照射温度で測ったもの。材料、照射、測り方がそれぞれ違うので、細かな大小の比較はできない。" source="Vasudeva ら 2026（Table I）、Shamatova ら 2026（TDTR の値）、Charatsidou ら 2026（室温の低下率）の値から作成。" wide>
+	<svg viewBox={`0 0 640 ${T + rows.length * H + 44}`} role="img" aria-label="照射後に残る熱伝導の割合" class="rd-tr">
+		{[0, 0.25, 0.5, 0.75, 1].map((t) => (
+			<g>
+				<line x1={x(t)} x2={x(t)} y1={T - 6} y2={T + rows.length * H} class="gl" />
+				<text x={x(t)} y={T + rows.length * H + 18} class="tk">{t}</text>
+			</g>
+		))}
+		<text x={(L + R) / 2} y={T + rows.length * H + 38} class="ax">照射後 ÷ 照射前</text>
+		{rows.map((r, i) => {
+			const y = T + i * H;
+			return (
+				<g>
+					<text x={L - 8} y={y + H / 2 + 4} class="nm">{r.n}</text>
+					<rect x={L} y={y + 6} width={x(r.v) - L} height={H - 12} class={`b ${r.g}`} />
+					<text x={x(r.v) + 5} y={y + H / 2 + 4} class="val">{r.v.toFixed(2)}</text>
+				</g>
+			);
+		})}
+	</svg>
+</Figure>
+
+<style>
+	.rd-tr { font-family: inherit; }
+	.gl { stroke: var(--sl-color-gray-6); stroke-width: 1; }
+	.tk { fill: var(--sl-color-gray-3); font-size: 12px; text-anchor: middle; }
+	.ax { fill: var(--sl-color-gray-2); font-size: 13px; text-anchor: middle; }
+	.nm { fill: var(--sl-color-white); font-size: 12.5px; text-anchor: end; }
+	.val { fill: var(--sl-color-gray-2); font-size: 12px; }
+	.b.sic { fill: var(--sl-color-text-accent); }
+	.b.ne { fill: color-mix(in srgb, var(--sl-color-text-accent) 45%, transparent); }
+	.b.un { fill: var(--sl-color-gray-4); }
+</style>
