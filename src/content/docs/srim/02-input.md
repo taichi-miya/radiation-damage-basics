@@ -13,9 +13,6 @@ app_keys:
   - density
   - ed
 sidebar:
-  badge:
-    text: 確認中
-    variant: caution
   label: 入力
   order: 2
 ---

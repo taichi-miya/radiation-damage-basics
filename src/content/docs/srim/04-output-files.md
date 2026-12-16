@@ -11,9 +11,6 @@ app_keys:
   - outputs
   - vacancy
 sidebar:
-  badge:
-    text: 確認中
-    variant: caution
   label: 出力ファイル
   order: 4
 ---

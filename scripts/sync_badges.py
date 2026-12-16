@@ -1,9 +1,9 @@
-"""status に合わせて目次（サイドバー）の印をそろえる。stub=準備中、draft/review=確認中、done=印なし。何度回してもよい。"""
+"""status に合わせて目次（サイドバー）の見え方をそろえる。印（badge）は出さず、stub（執筆前）のページだけ
+sidebar.attrs に class: rd-stub を付けて文字を薄くする。確認中かどうかはページ上部の 1 行で示す。何度回してもよい。"""
 import re
 from pathlib import Path
 
 DOCS = Path(__file__).resolve().parent.parent / "src" / "content" / "docs"
-BADGE = {"stub": ("準備中", "default"), "draft": ("確認中", "caution"), "review": ("確認中", "caution")}
 
 
 def main() -> None:
@@ -16,11 +16,9 @@ def main() -> None:
         fm = m.group(1)
         st = re.search(r"^status:\s*(\w+)", fm, re.M)
         status = st.group(1) if st else "stub"
-        # 既存の badge を消す
-        fm2 = re.sub(r"^  badge:\n(?:    .*\n?)+", "", fm + "\n", flags=re.M).rstrip("\n")
-        if status in BADGE:
-            label, variant = BADGE[status]
-            block = f"  badge:\n    text: {label}\n    variant: {variant}"
+        fm2 = re.sub(r"^  (badge|attrs):\r?\n(?:    .*\r?\n?)+", "", fm + "\n", flags=re.M).rstrip("\r\n")
+        if status == "stub":
+            block = "  attrs:\n    class: rd-stub"
             if re.search(r"^sidebar:", fm2, re.M):
                 fm2 = re.sub(r"^sidebar:\s*$", "sidebar:\n" + block, fm2, count=1, flags=re.M)
             else:
@@ -28,7 +26,7 @@ def main() -> None:
         if fm2 != fm:
             p.write_text(text.replace(fm, fm2, 1), encoding="utf-8")
             changed += 1
-    print(f"{changed} ページの印を更新")
+    print(f"{changed} ページを更新")
 
 
 if __name__ == "__main__":

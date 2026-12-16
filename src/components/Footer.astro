@@ -30,9 +30,8 @@ const isSplash = Astro.locals.starlightRoute?.entry?.data?.template === 'splash'
 <style>
 	.rd-author {
 		margin-top: 3rem;
-		padding: 1.4rem 1.5rem 1.2rem;
-		border-top: 3px solid var(--sl-color-accent);
-		background: var(--sl-color-gray-7, var(--sl-color-gray-6));
+		padding: 1.2rem 0 0;
+		border-top: 1px solid var(--sl-color-hairline);
 		font-size: 0.9rem;
 		line-height: 1.8;
 		color: var(--sl-color-gray-2);
@@ -44,16 +43,14 @@ const isSplash = Astro.locals.starlightRoute?.entry?.data?.template === 'splash'
 		color: var(--sl-color-gray-3);
 	}
 	.rd-author-name {
-		font-family: var(--rd-serif);
-		font-size: 1.35rem;
+		font-size: 1.2rem;
 		font-weight: 600;
 		color: var(--sl-color-white);
 		margin-top: 0.2rem !important;
 	}
 	.rd-author-name span {
 		margin-left: 0.7rem;
-		font-family: var(--sl-font);
-		font-size: 0.85rem;
+				font-size: 0.85rem;
 		font-weight: 400;
 		color: var(--sl-color-gray-3);
 	}

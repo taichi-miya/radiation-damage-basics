@@ -12,9 +12,6 @@ app_keys:
   - dpa
   - depth_range
 sidebar:
-  badge:
-    text: 確認中
-    variant: caution
   label: dpa の計算と解析
   order: 5
 ---

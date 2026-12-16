@@ -1,156 +1,58 @@
-/* はじめての照射損傷 ― 見た目の約束
-   墨 #15171A とチェレンコフの青 #2860EA は SRIM Studio のロゴと同じ。
-   見出しは明朝（本らしさ）、本文は UD ゴシック（読みやすさ）。 */
+/* 方針：Starlight の標準の形のまま、べた塗りをやめ、区切りは細い線だけにする。 */
 
 :root {
-	--rd-ink: #15171a;
-	--rd-blue: #2860ea;
-	--rd-paper: #fbfcfd;
-	--rd-rule: #e2e6ec;
-	--rd-mute: #5b6472;
-	--sl-font: 'BIZ UDPGothic', system-ui, sans-serif;
-	--rd-serif: 'Zen Old Mincho', 'Yu Mincho', serif;
-	--sl-content-width: 44rem;
-	--sl-line-height: 1.9;
+	--sl-font: 'Noto Sans JP', system-ui, sans-serif;
 }
 
-/* 明るい表示 */
-:root[data-theme='light'] {
-	--sl-color-accent-low: #e4ecfd;
-	--sl-color-accent: #2860ea;
-	--sl-color-accent-high: #143a94;
-	--sl-color-white: #15171a;
-	--sl-color-gray-1: #262a31;
-	--sl-color-gray-2: #3a404a;
-	--sl-color-gray-3: #5b6472;
-	--sl-color-gray-4: #8a93a0;
-	--sl-color-gray-5: #c9ced6;
-	--sl-color-gray-6: #eef1f5;
-	--sl-color-gray-7: #f6f8fa;
-	--sl-color-black: #fbfcfd;
-	--sl-color-bg-nav: #fbfcfd;
-	--sl-color-bg-sidebar: #f6f8fa;
-	--sl-color-hairline: #e2e6ec;
-}
+/* 数式 */
+.katex { font-size: 1.05em; }
+.katex-display { overflow-x: auto; overflow-y: hidden; }
 
-/* 暗い表示：チェレンコフの青が光る側 */
-:root {
-	--sl-color-accent-low: #142349;
-	--sl-color-accent: #6f98ff;
-	--sl-color-accent-high: #c9d8ff;
-	--sl-color-white: #eef1f6;
-	--sl-color-gray-1: #dde2ea;
-	--sl-color-gray-2: #b9c0cc;
-	--sl-color-gray-3: #8a93a3;
-	--sl-color-gray-4: #5b6474;
-	--sl-color-gray-5: #353c48;
-	--sl-color-gray-6: #1c2129;
-	--sl-color-black: #101318;
-	--sl-color-bg-nav: #101318;
-	--sl-color-bg-sidebar: #13171d;
-}
+/* ページの題名：折り返しが多くならない大きさに */
+h1#_top { font-size: clamp(1.6rem, 2.6vw, 2.1rem); line-height: 1.4; }
 
-/* 書体 */
-h1,
-.sl-markdown-content h2,
-.sl-markdown-content h3,
-.site-title {
-	font-family: var(--rd-serif);
-	font-weight: 600;
-	letter-spacing: 0.02em;
-}
-.sl-markdown-content {
-	font-size: 1.0625rem;
-	text-align: left;
-	font-feature-settings: 'palt' 0;
-}
-.sl-markdown-content :is(p, li) {
-	line-height: 1.95;
-}
-.sl-markdown-content h2 {
-	margin-top: 3rem;
-	padding-bottom: 0.4rem;
-	border-bottom: 1px solid var(--sl-color-hairline);
-	font-size: 1.6rem;
-}
-.sl-markdown-content h3 {
-	font-size: 1.25rem;
-}
-h1#_top {
-	font-size: clamp(1.8rem, 3.2vw, 2.4rem);
-	line-height: 1.45;
-}
-
-/* ページの最初の段落の「このページの要点」：本文の入口として、左に青い線 */
-.sl-markdown-content > p:first-child {
-	padding: 0.9rem 1.1rem;
-	border-left: 3px solid var(--sl-color-accent);
-	background: var(--sl-color-accent-low);
-	border-radius: 0 6px 6px 0;
-}
-
-/* 数式は少し大きく、ブロックは横にはみ出したらスクロール */
-.katex { font-size: 1.08em; }
-.katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.4rem 0; }
-
-/* 表：罫線を細く、見出し行だけ色を付ける */
-.sl-markdown-content table {
-	font-size: 0.94rem;
-	line-height: 1.7;
-}
-.sl-markdown-content th {
-	background: var(--sl-color-gray-6);
-	font-weight: 700;
-}
-
-/* サイトの題：明朝で本の背表紙のように */
-.site-title {
-	font-size: 1.05rem;
-	color: var(--sl-color-white);
-}
-
-/* 目次：まだ書いていないページは薄く */
-.sidebar-content a:has(.sl-badge.default) {
-	opacity: 0.55;
-}
-.sidebar-content a:has(.sl-badge.default):hover,
-.sidebar-content a[aria-current='page'] {
-	opacity: 1;
-}
-.sidebar-content .sl-badge {
-	font-size: 0.68rem;
-}
-
-/* 部の見出し（第Ⅰ部 など）を明朝に */
-.sidebar-content details > summary .group-label,
-.sidebar-content .large {
-	font-family: var(--rd-serif);
-}
-
-/* キーボード操作の見える目印 */
-:focus-visible {
-	outline: 2px solid var(--sl-color-accent);
-	outline-offset: 2px;
-}
-
-/* 確認中の帯：本文より目立たせない */
+/* 確認中の帯：塗らずに、題名の上の 1 行の注記にする */
 .sl-banner {
-	background: var(--sl-color-accent-low) !important;
-	color: var(--sl-color-gray-1) !important;
-	font-size: 0.85rem;
+	background: none !important;
+	color: var(--sl-color-gray-3) !important;
+	font-size: 0.8rem;
+	text-align: start !important;
+	padding-block: 0.5rem !important;
 	border-bottom: 1px solid var(--sl-color-hairline);
 }
-.sl-banner a { color: var(--sl-color-accent); }
 
-/* 目次の印：準備中は灰色の文字だけ、確認中は細い枠 */
-.sidebar-content .sl-badge.default {
-	background: transparent;
-	border: 0;
-	color: var(--sl-color-gray-4);
-	padding-inline: 0.2rem;
+/* 目次：今いるページは塗らず、文字の色と左の線で示す */
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:hover,
+.sidebar-content a[aria-current='page']:focus {
+	background: none !important;
+	color: var(--sl-color-text-accent) !important;
+	font-weight: 600;
+	box-shadow: inset 2px 0 0 var(--sl-color-text-accent);
 }
-.sidebar-content .sl-badge.caution {
-	background: transparent;
-	border: 1px solid var(--sl-color-gray-4);
-	color: var(--sl-color-gray-2);
+/* まだ書いていないページは文字を薄く */
+.sidebar-content a.rd-stub { opacity: 0.5; }
+.sidebar-content a.rd-stub:hover { opacity: 0.85; }
+
+/* 注意・補足の枠：背景を塗らず、左の線だけ */
+.starlight-aside {
+	background: none !important;
+	border-inline-start-width: 2px;
+	padding-block: 0.4rem;
+}
+
+/* 前へ・次へ：大きな枠をやめて小さなリンクに */
+.pagination-links a {
+	border: 0 !important;
+	box-shadow: none !important;
+	padding: 0.3rem 0 !important;
+	background: none !important;
+}
+.pagination-links a .link-title { font-size: 1rem; }
+
+/* トップのボタン：塗らない */
+.hero .sl-link-button.primary {
+	background: none;
+	color: var(--sl-color-text-accent);
+	border: 1px solid var(--sl-color-text-accent);
 }

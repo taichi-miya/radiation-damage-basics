@@ -2,9 +2,8 @@
 title: 阻止能（核的・電子的）
 status: stub
 sidebar:
-  badge:
-    text: 準備中
-    variant: default
+  attrs:
+    class: rd-stub
   order: 2
 ---
 

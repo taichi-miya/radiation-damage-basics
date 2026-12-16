@@ -2,9 +2,8 @@
 title: 用語集（日英対訳）
 status: stub
 sidebar:
-  badge:
-    text: 準備中
-    variant: default
+  attrs:
+    class: rd-stub
   order: 1
 ---
 
