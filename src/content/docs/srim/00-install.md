@@ -56,14 +56,14 @@ SRIM のフォルダの中の `SRIM-Setup` に、これらと入れ方が用意�
 4. 手で入れる。先に `SRIM-Setup\MSVBvm50.exe` を実行します。次に 5 つの `.ocx` を `C:\Windows\SysWOW64`（64 ビット版の Windows）にコピーします（すでにあるファイルは上書きしない）。最後に、管理者として開いたコマンドプロンプトで、新しくコピーしたファイルだけを 32 ビット版の `C:\Windows\SysWOW64\regsvr32.exe` で登録します（例：`C:\Windows\SysWOW64\regsvr32.exe COMCTL32.OCX`）。
 
 :::caution[システムのフォルダを書き換える操作です]
-方法 1・2・4 は、管理者の権限で Windows に部品を加えて登録します。大学や研究室の PC では、管理者に相談してから行ってください。この本の著者が作った SRIM Studio は、システムを変えずに、必要な部品を自分の作業フォルダの中だけで使って TRIM を動かします（「高速化と SRIM Studio」のページ）。
+方法 1・2・4 は、管理者の権限で Windows に部品を加えて登録します。大学や研究室の PC では、管理者に相談してから行ってください。この本の著者が作った SRIM Studio は、システムを変えずに、必要な部品を自分の作業フォルダの中だけで使って TRIM を動かします（[「高速化と SRIM Studio」](../../srim/06-srim-studio/)のページ）。
 :::
 
 ## 起動の確認
 
 `SRIM.exe` を起動すると、最初の画面が開きます。ここから「Stopping/Range Tables」（阻止能と飛程の表）と「TRIM Calculation」（TRIM の計算）に進めます。
 
-ReadMe はよくある 2 つの失敗として、「Stopping and Range Tables や TRIM Setup の画面に進めない」と「化合物の表（Compound Dictionary）が開けない」を挙げています。どちらも画面の部品（TabCtl32.ocx と ComCtl32.ocx）が古いか、版が合わないのが原因です（SRIM ReadMe）。起動しないときや、エラーが出るときは「FAQ・トラブル」のページを見てください。
+ReadMe はよくある 2 つの失敗として、「Stopping and Range Tables や TRIM Setup の画面に進めない」と「化合物の表（Compound Dictionary）が開けない」を挙げています。どちらも画面の部品（TabCtl32.ocx と ComCtl32.ocx）が古いか、版が合わないのが原因です（SRIM ReadMe）。起動しないときや、エラーが出るときは[「FAQ・トラブル」](../../srim/07-faq/)のページを見てください。
 
 :::note[小数点の設定]
 TRIM は Windows の地域の設定で小数点が「.」（ピリオド）であることを前提にしています（Ziegler ら 2008, Ch. 8）。日本語の Windows は初めから「.」なので、ふつうは問題になりません。
@@ -71,14 +71,14 @@ TRIM は Windows の地域の設定で小数点が「.」（ピリオド）で�
 
 ## 最初の TRIM 計算
 
-例として、3 MeV のシリコン（Si）イオンを、厚さ 2 µm の炭化ケイ素（SiC）に当てる計算をします。入力の各欄の意味は「入力」のページで詳しく説明しています。
+例として、3 MeV のシリコン（Si）イオンを、厚さ 2 µm の炭化ケイ素（SiC）に当てる計算をします。入力の各欄の意味は[「入力」](../../srim/02-input/)のページで詳しく説明しています。
 
 1. `SRIM.exe` から「TRIM Calculation」を選び、TRIM の設定画面（TRIM Setup）を開く。
-2. 右上の計算の種類で、**Ion Distribution and Quick Calculation of Damage**（K-P quick）を選ぶ（理由は「計算モード」のページ）。
+2. 右上の計算の種類で、**Ion Distribution and Quick Calculation of Damage**（K-P quick）を選ぶ（理由は[「計算モード」](../../srim/03-calculation-modes/)のページ）。
 3. イオンの欄で、元素に Si、エネルギーに 3000（単位は keV）を入れる。質量は自動で入る。
 4. 標的の欄で、層の厚さを 2 µm（単位を選んで入れる。Å なら 20000）にし、元素に Si と C を入れて、組成比をどちらも 1 にする。
 5. 密度を確かめる。TRIM が元素から推定した値は、SiC の実際の密度と違うので、使う試料の密度（例：3.21 g/cm³）を入れる。元素と組成比を決めてから、最後に密度を確かめます。
-6. 元素ごとのはじき出しエネルギー（Disp.）を、文献から選んだ値に直す（この本の例題では Si に 35 eV、C に 21 eV を使っています。選び方は「入力」のページ）。
+6. 元素ごとのはじき出しエネルギー（Disp.）を、文献から選んだ値に直す（この本の例題では Si に 35 eV、C に 21 eV を使っています。選び方は[「入力」](../../srim/02-input/)のページ）。
 7. 計算するイオンの数を入れる（まずは 1000 個ほど）。
 8. 「**Save Input & Run TRIM**」を押す。
 
@@ -86,7 +86,7 @@ TRIM は Windows の地域の設定で小数点が「.」（ピリオド）で�
 
 ## 結果の置き場所
 
-計算が終わると、結果はテキストファイルとして書き出されます。説明書では、置き場所は SRIM のフォルダの中の `SRIM Outputs` です（Ziegler ら 2008, Ch. 9）。ただし、TRIM.exe を自動実行で直接動かしたときは、主な出力（VACANCY.txt・RANGE.txt・TDATA.txt など 8 つ）が `SRIM Outputs` ではなく TRIM.exe と同じフォルダに書き出されることが分かっています（SRIM Studio の記録）。見つからないときは、両方を確かめてください。空孔の数は VACANCY.txt、イオンの止まった位置は RANGE.txt、計算の条件は TDATA.txt です。読み方は「出力ファイルの読み方」のページで説明しています。
+計算が終わると、結果はテキストファイルとして書き出されます。説明書では、置き場所は SRIM のフォルダの中の `SRIM Outputs` です（Ziegler ら 2008, Ch. 9）。ただし、TRIM.exe を自動実行で直接動かしたときは、主な出力（VACANCY.txt・RANGE.txt・TDATA.txt など 8 つ）が `SRIM Outputs` ではなく TRIM.exe と同じフォルダに書き出されることが分かっています（SRIM Studio の記録）。見つからないときは、両方を確かめてください。空孔の数は VACANCY.txt、イオンの止まった位置は RANGE.txt、計算の条件は TDATA.txt です。読み方は[「出力ファイルの読み方」](../../srim/04-output-files/)のページで説明しています。
 
 :::tip[結果をすぐ別の場所へ移す]
 次の計算を始めると、同じ名前のファイルが上書きされます。計算が終わるたびに、条件の分かる名前のフォルダへ移しておきます。

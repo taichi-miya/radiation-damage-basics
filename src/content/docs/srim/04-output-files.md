@@ -26,7 +26,7 @@ sidebar:
 
 ## 出力ファイルの一覧
 
-説明書では、出力ファイルは SRIM のフォルダの中の `SRIM Outputs` に書き出されます（Ziegler ら 2008, Ch. 9）。TRIM.exe を自動実行で直接動かしたときは、主な 8 つのファイルが TRIM.exe と同じフォルダに出ることもあります（「インストールと最初の計算」のページ）。深さ方向の分布を表すファイルは、標的（または Viewing Window で指定した深さの範囲）を **100 等分した区間（ビン）** ごとの値が並んでいます。
+説明書では、出力ファイルは SRIM のフォルダの中の `SRIM Outputs` に書き出されます（Ziegler ら 2008, Ch. 9）。TRIM.exe を自動実行で直接動かしたときは、主な 8 つのファイルが TRIM.exe と同じフォルダに出ることもあります（[「インストールと最初の計算」](../../srim/00-install/)のページ）。深さ方向の分布を表すファイルは、標的（または Viewing Window で指定した深さの範囲）を **100 等分した区間（ビン）** ごとの値が並んでいます。
 
 | ファイル | 中身 | 単位 | 主な使い道 |
 |---|---|---|---|
@@ -81,7 +81,7 @@ $$
 置換衝突は珍しくありません。説明書の例（B イオンを W／SiO₂／Si の 3 層に当てた計算）では、はじき出しの約 13% が置換衝突でした（Ziegler ら 2008, Ch. 9）。NOVAC.txt には、この置換衝突の深さ分布が入っています。**K-P quick では置換衝突は計算されません。** K-P quick の NOVAC.txt には「There are NO Replacement Collisions calculated.」とだけ書かれます。
 
 :::caution[Full cascade の空孔数は多めに出る]
-Full cascade の VACANCY.txt の空孔数は、K-P quick より多く出ます。鉄やニッケルの計算では約 2 倍でした（Stoller ら 2013）。この本の SRIM Studio の例題（3 MeV の Si イオンを SiC に当てた計算）では、イオン 1 個あたりの空孔の総数が K-P quick で 2118 個、Full cascade で 2701 個（約 1.3 倍）でした。比は条件によって変わります。dpa を比べる目的なら K-P quick を使います（「計算モード」のページ）。
+Full cascade の VACANCY.txt の空孔数は、K-P quick より多く出ます。鉄やニッケルの計算では約 2 倍でした（Stoller ら 2013）。この本の SRIM Studio の例題（3 MeV の Si イオンを SiC に当てた計算）では、イオン 1 個あたりの空孔の総数が K-P quick で 2118 個、Full cascade で 2701 個（約 1.3 倍）でした。比は条件によって変わります。dpa を比べる目的なら K-P quick を使います（[「計算モード」](../../srim/03-calculation-modes/)のページ）。
 :::
 
 ## IONIZ.txt・PHONON.txt・E2RECOIL.txt：エネルギーの行き先

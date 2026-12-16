@@ -33,7 +33,7 @@ TRIM の設定画面（TRIM Setup）は大きく次の区画に分かれてい�
 
 | 区画 | 入れるもの |
 |---|---|
-| 計算の種類（右上） | K-P quick・Full cascade など（「計算モード」のページ） |
+| 計算の種類（右上） | K-P quick・Full cascade など（[「計算モード」](../../srim/03-calculation-modes/)のページ） |
 | イオン（Ion Data） | 元素、質量、エネルギー、入射角 |
 | 標的（Target Data） | 層ごとの元素・組成比・厚さ・密度、元素ごとの E_d・E_latt・E_surf |
 | 計算の条件 | イオンの数、データを細かく取る深さの範囲（Viewing Window） |
@@ -96,7 +96,7 @@ E_d をどう選ぶかの詳しい議論は「E_d の表」（付録）にまと
 
 （Ziegler ら 2008, Ch. 8）
 
-dpa を NRT の標準と比べる目的なら、E_latt を 0 にすることが勧められています（Stoller ら 2013、「計算モード」のページ）。スパッタリングを計算しない限り、E_surf は dpa にほとんど効きません。
+dpa を NRT の標準と比べる目的なら、E_latt を 0 にすることが勧められています（Stoller ら 2013、[「計算モード」](../../srim/03-calculation-modes/)のページ）。スパッタリングを計算しない限り、E_surf は dpa にほとんど効きません。
 
 ## 入力でよくある失敗
 
