@@ -15,6 +15,7 @@ TREE = [
         ("07-irradiation-conditions", "照射の場と条件"),
     ]),
     ("srim", [
+        ("00-install", "SRIM のインストールと最初の計算"),
         ("01-what-is-srim", "SRIM の中身（二体衝突近似の仮定と限界）"),
         ("02-input", "入力（イオン・標的・密度・E_d・E_latt・E_surf）"),
         ("03-calculation-modes", "計算モード（K-P quick と Full cascade）"),

@@ -11,6 +11,9 @@ app_keys:
   - outputs
   - vacancy
 sidebar:
+  badge:
+    text: 確認中
+    variant: caution
   label: 出力ファイル
   order: 4
 ---
@@ -25,11 +28,11 @@ sidebar:
 |---|---|---|---|
 | RANGE.txt | 止まったイオン（と反跳原子）の深さ分布 | (atoms/cm³)/(atoms/cm²) | 注入されたイオンの濃度 |
 | VACANCY.txt | 空孔の深さ分布 | vacancies/(Å·ion) | dpa |
-| NOVAC.txt | 置換衝突の深さ分布（Full cascade のみ） | 個/(Å·ion) | 原子の混ざり方 |
+| NOVAC.txt | 置換衝突の深さ分布（Full cascade のみ） | 個/(Å·ion) | 同じ元素どうしの置換衝突の数 |
 | IONIZ.txt | 電子へ渡ったエネルギーの深さ分布 | eV/(Å·ion) | 電子的な損失、損傷エネルギーの計算 |
 | PHONON.txt | 格子振動へ渡ったエネルギーの深さ分布 | eV/(Å·ion)（ファイルの表記は Phonons/(Angstrom-Ion)） | 損傷エネルギーの計算 |
 | E2RECOIL.txt | イオンから反跳原子へ渡ったエネルギー | eV/(Å·ion) | 損傷エネルギーの計算 |
-| LATERAL.txt | イオンの横方向の広がり | Å | ビームの広がり |
+| LATERAL.txt | 標的の中でイオンが散乱して横に広がる距離 | Å | マスクの端での注入の広がり（入射ビームの太さではない） |
 | BACKSCAT.txt・TRANSMIT.txt | 跳ね返った・突き抜けたイオン | — | 標的の厚さが足りるかの確認 |
 | SPUTTER.txt | スパッタされた原子 | — | スパッタリング |
 | COLLISON.txt | 衝突ごとの記録 | — | 詳しい解析（大きくなる） |
@@ -49,7 +52,7 @@ TRIM の損傷の結果は次の 2 つの前提の上で計算されています
 縦軸の単位は (atoms/cm³)/(atoms/cm²) です。これに照射量 Φ（ions/cm²）を掛けると、注入されたイオンの濃度（atoms/cm³）になります（Ziegler ら 2008, Ch. 9）。
 
 $$
-C(x)\,[\mathrm{atoms/cm^3}] = R(x)\,[\mathrm{(atoms/cm^3)/(atoms/cm^2)}] \times \Phi\,[\mathrm{atoms/cm^2}]
+C(x)\,[\mathrm{atoms/cm^3}] = R(x)\,[\mathrm{(atoms/cm^3)/(atoms/cm^2)}] \times \Phi\,[\mathrm{ions/cm^2}]
 $$
 
 ファイルの先頭には平均の飛程（projected range）、飛程のばらつき（straggling）などの統計量があります。これらは Viewing Window ではなく、標的全体について計算された値です。
@@ -79,13 +82,13 @@ Full cascade の VACANCY.txt の空孔数は、K-P quick より多く出ます�
 
 ## IONIZ.txt・PHONON.txt・E2RECOIL.txt：エネルギーの行き先
 
-イオンのエネルギーは、最終的に、電子の励起（ionization）と格子振動（phonons）などに分かれます（Ziegler ら 2008, Ch. 9）。
+イオンのエネルギーは最終的に、電子の励起（ionization）と格子振動（phonons）などに分かれます（Ziegler ら 2008, Ch. 9）。
 
 - IONIZ.txt：電子へ渡ったエネルギー。イオンが渡した分と、反跳原子が渡した分の列があります。
 - PHONON.txt：格子振動へ渡ったエネルギー。説明書の例では、フォノンの 90% 以上が反跳原子によるものでした。
 - E2RECOIL.txt：イオンから反跳原子へ渡ったエネルギーと、標的の原子が吸収したエネルギー。
 
-これらのファイルから損傷エネルギー $T_\mathrm{dam}$（原子の衝突に使われたエネルギー）を求め、NRT の式で dpa を出すこともできます。Stoller ら（2013）は、この方法を VACANCY.txt の空孔数より勧めています。ただし、どのファイルのどの列を足すかについては 2019 年に訂正が出ているので、訂正後の論文（Stoller ら 2019）に従ってください。
+これらのファイルから損傷エネルギー $T_\mathrm{dam}$（原子の衝突に使われたエネルギー）を求め、NRT の式で dpa を出すこともできます。Stoller ら（2013）は、K-P quick で計算する場合でも、VACANCY.txt の空孔数よりこの方法を勧めています。ただし、損傷エネルギーを出すエネルギーの内訳の式には 2019 年に訂正が出ています。イオンが格子振動に渡したエネルギーを二重に数えていた点と、標的を突き抜けたイオンのエネルギーを差し引く必要がある点です（Stoller ら 2019）。この方法で計算するときは、訂正後の論文に従ってください。
 
 ## TDATA.txt と計算条件の記録
 
