@@ -1,0 +1,46 @@
+---
+// Cs スパッタ負イオン源で得られた負イオンの電流の目安（Middleton の Negative Ion Cookbook の本文の値）。対数目盛。
+import Figure from './Figure.astro';
+const rows = [
+	{ n: 'Si⁻（Si の結晶や粉末）', a: 100, b: 200 },
+	{ n: 'C⁻（黒鉛）', a: 100, b: 100 },
+	{ n: 'Au⁻（金のやすり粉）', a: 100, b: 100 },
+	{ n: 'H⁻（水素化チタン）', a: 20, b: 100 },
+	{ n: 'Ni⁻（ニッケルの棒）', a: 40, b: 85 },
+	{ n: 'CN⁻（N を入れる分子のイオン）', a: 10, b: 30 },
+	{ n: 'Al⁻（アルミニウムの線）', a: 6, b: 8 },
+	{ n: 'Fe⁻（鉄の棒）', a: 5, b: 8 },
+	{ n: 'Zr⁻（ジルコニウムの棒）', a: 0.1, b: 0.2 },
+];
+const none = ['He⁻（実用にならないほど弱い）', 'N⁻、Ar⁻、Xe⁻（安定でない）'];
+const L = 250, R = 610, top = 36, rh = 24;
+const lx = (v: number) => L + ((Math.log10(v) + 2) / 5) * (R - L);
+---
+<Figure caption="Cs スパッタ型の負イオン源で、いろいろな陰極から得られた負イオンの電流の目安（対数目盛）。横棒は本文に書かれた電流の範囲（陰極を使い始めてから、電流が育って安定するまで）。C⁻ と Au⁻ は「100 µA 以上」と書かれていて、短い棒で示した。Si、C、Au、Ni などは負イオンになりやすく、数十〜数百 µA が得られる。Fe や Al は数 µA、Zr は 0.1 µA 程度と少ない。N は安定な負イオンをつくらないので、CN⁻ などの分子のイオンで取り出す。He⁻ はごく弱く、Ar は負イオンをつくらず、Xe もつくらないと考えられている。電流の値は、ある 1 台のイオン源での目安で、装置や条件で変わる。" source="Middleton R. A Negative-Ion Cookbook (1989, 1990 改訂) の本文の値から作成。">
+	<svg viewBox="0 0 640 330" class="rd-nic" role="img" aria-label="負イオンの電流の目安">
+		{[0.01, 0.1, 1, 10, 100, 1000].map((v) => (
+			<g>
+				<line x1={lx(v)} x2={lx(v)} y1={top - 6} y2={top + rows.length * rh} class="grid" />
+				<text x={lx(v)} y={top - 12} class="tk">{v}</text>
+			</g>
+		))}
+		<text x={(L + R) / 2} y="12" class="lb">負イオンの電流 [µA]（対数目盛）</text>
+		{rows.map((r, k) => (
+			<g>
+				<text x={L - 8} y={top + k * rh + 15} class="nm">{r.n}</text>
+				<rect x={lx(r.a) - (r.a === r.b ? 3 : 0)} y={top + k * rh + 6} width={Math.max(lx(r.b) - lx(r.a), 6)} height="12" class="bar" />
+			</g>
+		))}
+		{none.map((s, k) => <text x={L - 8} y={top + (rows.length + k) * rh + 21} class="nm dim">{s}</text>)}
+	</svg>
+</Figure>
+
+<style>
+	.rd-nic { width: 100%; height: auto; font-family: inherit; }
+	.grid { stroke: var(--sl-color-gray-6); stroke-width: 1; }
+	.tk { fill: var(--sl-color-gray-3); font-size: 12px; text-anchor: middle; }
+	.lb { fill: var(--sl-color-gray-2); font-size: 13px; text-anchor: middle; }
+	.nm { fill: var(--sl-color-gray-2); font-size: 12px; text-anchor: end; }
+	.nm.dim { fill: var(--sl-color-gray-3); }
+	.bar { fill: color-mix(in srgb, var(--sl-color-text-accent) 30%, transparent); stroke: var(--sl-color-text-accent); stroke-width: 1; }
+</style>
