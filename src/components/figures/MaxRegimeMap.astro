@@ -1,0 +1,85 @@
+---
+// Ti 系の MAX 相（Ti₃AlC₂、Ti₂AlC、Ti₃SiC₂）で、照射の効き方を照射温度で分けた地図（つまみで温度を選ぶ）。
+// Wang・Tracy・Ewing 2020 の本文（重イオン照射での相変化の温度依存、中性子・イオン照射での微小な亀裂の温度依存）から作成。境目はおおよそ。
+import Figure from './Figure.astro';
+const T1 = 900, L = 40, R = 620;
+const x = (t: number) => L + (t / T1) * (R - L);
+const ion = [
+	{ a: 0, b: 250, n: '六方晶 → γ 相 → fcc 相' },
+	{ a: 250, b: 500, n: '相の変化が抑えられ始める' },
+	{ a: 500, b: 900, n: '元の六方晶がおもに残る' },
+];
+const crack = [
+	{ a: 0, b: 400, n: '粒界に微小な亀裂' },
+	{ a: 400, b: 600, n: '移り変わり' },
+	{ a: 600, b: 900, n: '亀裂はほぼ見られない' },
+];
+---
+<Figure caption="Ti を含む MAX 相（Ti₃AlC₂、Ti₂AlC、Ti₃SiC₂ など）で、照射の効き方を照射温度で分けたおおよその地図。上の段はイオン照射での相の変化、下の段はイオン照射と中性子照射での微小な亀裂。つまみで温度を選ぶと、その温度で起こることを示す。境目の温度は材料、照射量、照射の種類によって違う。微小な亀裂の 400〜600 °C のあいだは、原文に記述がない。" source="Wang・Tracy・Ewing 2020 の本文をもとに作成。" wide>
+	<div class="rd-mrm">
+		<label class="sl"><span>照射温度：<b data-o="t">–</b> °C</span><input type="range" data-k="t" min="20" max="900" step="10" value="25" /></label>
+		<svg viewBox="0 0 640 190" class="fig" role="img" aria-label="MAX 相の照射温度と照射の効き方">
+			<text x={L} y="16" class="row">イオン照射での相の変化</text>
+			{ion.map((r) => (
+				<g>
+					<rect x={x(r.a)} y="24" width={x(r.b) - x(r.a)} height="34" class="band" />
+					<text x={(x(r.a) + x(r.b)) / 2} y="46" class="bt">{r.n}</text>
+				</g>
+			))}
+			<text x={L} y="84" class="row">微小な亀裂（イオン照射と中性子照射）</text>
+			{crack.map((r) => (
+				<g>
+					<rect x={x(r.a)} y="92" width={x(r.b) - x(r.a)} height="34" class="band" />
+					<text x={(x(r.a) + x(r.b)) / 2} y="114" class="bt">{r.n}</text>
+				</g>
+			))}
+			<line x1={L} x2={R} y1="140" y2="140" class="ax" />
+			{[0, 100, 200, 300, 400, 500, 600, 700, 800, 900].map((t) => (
+				<g>
+					<line x1={x(t)} x2={x(t)} y1="140" y2="145" class="ax" />
+					<text x={x(t)} y="160" class="tk">{t}</text>
+				</g>
+			))}
+			<text x={(L + R) / 2} y="180" class="tk">照射温度 [°C]</text>
+			<line data-o="cur" x1="0" x2="0" y1="20" y2="140" class="cur" />
+		</svg>
+		<p class="msg" data-o="msg"></p>
+	</div>
+</Figure>
+
+<script>
+	const L = 40, R = 620, T1 = 900;
+	const say = (t: number) => {
+		if (t < 250) return '室温付近では、M と A の原子が入れ替わって γ 相になり、照射量が増えると fcc 相に変わる。Cr 系の MAX 相は非晶質になる。イオン照射でも中性子照射でも、向きで違う膨張のため粒界に微小な亀裂ができ、強度と弾性率が下がる。';
+		if (t < 400) return '約 300 °C では、原子が動きやすくなり、相の変化がわずかに抑えられる。400 °C より低い照射では、まだ微小な亀裂ができやすい。';
+		if (t < 500) return '400〜500 °C。相の変化はまだ起こる。微小な亀裂がどうなるかは、この総説には書かれていない。';
+		return '500 °C を超えると、照射中に欠陥が動いて消えるので（動的回復）、元の六方晶がおもに残る。600〜800 °C では相の変化はほとんど起こらない。500〜600 °C を超えると、膨張が小さくなり、微小な亀裂もほぼ見られなくなる。';
+	};
+	for (const root of document.querySelectorAll<HTMLElement>('.rd-mrm')) {
+		const inp = root.querySelector<HTMLInputElement>('[data-k="t"]')!;
+		const run = () => {
+			const t = Number(inp.value), px = L + (t / T1) * (R - L);
+			root.querySelector('[data-o="t"]')!.textContent = String(t);
+			const c = root.querySelector('[data-o="cur"]')!;
+			c.setAttribute('x1', String(px)); c.setAttribute('x2', String(px));
+			root.querySelector('[data-o="msg"]')!.textContent = say(t);
+		};
+		inp.addEventListener('input', run);
+		run();
+	}
+</script>
+
+<style>
+	.rd-mrm { width: 100%; max-width: 44rem; font-size: var(--sl-text-sm); }
+	.sl { display: flex; flex-direction: column; gap: 0.3rem; color: var(--sl-color-gray-2); max-width: 22rem; }
+	.sl input { accent-color: var(--sl-color-text-accent); }
+	.sl b { color: var(--sl-color-white); font-variant-numeric: tabular-nums; }
+	.fig { width: 100%; height: auto; margin-top: 0.5rem; font-family: inherit; }
+	.row { fill: var(--sl-color-gray-3); font-size: 12px; }
+	.band { fill: color-mix(in srgb, var(--sl-color-text-accent) 8%, transparent); stroke: var(--sl-color-gray-4); stroke-width: 1; }
+	.bt { fill: var(--sl-color-white); font-size: 12px; text-anchor: middle; }
+	.ax { stroke: var(--sl-color-gray-4); stroke-width: 1; }
+	.tk { fill: var(--sl-color-gray-3); font-size: 12px; text-anchor: middle; }
+	.cur { stroke: var(--sl-color-text-accent); stroke-width: 1.5; stroke-dasharray: 4 3; }
+	.msg { margin: 0.4rem 0 0; color: var(--sl-color-gray-2); min-height: 3em; }
+</style>

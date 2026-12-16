@@ -13,7 +13,7 @@ sidebar:
 
 このページはスクリプト（scripts/build_references.py）で各ページから作っています。
 
-全 126 件。
+全 130 件。
 
 - Amekura H, Khan SA, Kulriya PK, Kabiraj D. Irradiation temperature dependence of shape elongation of metal nanoparticles in silica: counterevidence to ion hammering related scenario. *Quantum Beam Sci.* 7 (2023) 12. doi:10.3390/qubs7020012  
   引用：[照射誘起流動・クリープ](../../ceramics/phenomena/03-radiation-induced-flow/)
@@ -31,6 +31,8 @@ sidebar:
   引用：[ZrO₂・YSZ（ジルコニア）](../../ceramics/materials/04-zro2-ysz/)
 - Benyagoub A. Phase stability of the two isomorphs monoclinic zirconia and hafnia under MeV ion irradiation. *Acta Mater.* 60 (2012) 5662–5669. doi:10.1016/j.actamat.2012.06.030  
   引用：[ZrO₂・YSZ（ジルコニア）](../../ceramics/materials/04-zro2-ysz/)
+- Bolse W, Peteves SD, Saris FW. Modification of engineering silicon nitride ceramics by energetic-ion bombardment. *Appl. Phys. A* 58 (1994) 493–502.  
+  引用：[窒化物（Si₃N₄・AlN・UN）](../../ceramics/materials/07-nitrides/)
 - Brenier R, Canut B, Gea L, Ramos SMM, Thevenard P, Rankin J, Romana L, Boatner LA. Plastic flow induced by ionization processes in ion-damaged MgO. *Nucl. Instrum. Methods Phys. Res. B* 80/81 (1993) 1210–1214. doi:10.1016/0168-583X(93)90768-2  
   引用：[照射誘起流動・クリープ](../../ceramics/phenomena/03-radiation-induced-flow/)
 - Brongersma ML, Snoeks E, Polman A. Temperature dependence of MeV heavy ion irradiation-induced viscous flow in SiO₂. *Appl. Phys. Lett.* 71 (1997) 1628–1630. doi:10.1063/1.119999  
@@ -38,7 +40,7 @@ sidebar:
 - Camara O, Tunes MA, Greaves G, Mir AH, Donnelly S, Hinks JA. Understanding amorphization mechanisms using ion irradiation in situ a TEM and 3D damage reconstruction. *Ultramicroscopy* 207 (2019) 112838. doi:10.1016/j.ultramic.2019.112838  
   引用：[非晶質化](../../ceramics/phenomena/01-amorphization/)
 - Charatsidou E, Wylie A, Wikström N, Giamouridou M, Moeykens R, Frost RJW, Jossou E, Short MP, Olsson P. Thermal diffusivity of ion-irradiated uranium mononitride. *J. Nucl. Mater.* 634 (2026) 157121. doi:10.1016/j.jnucmat.2026.157121  
-  引用：[熱伝導の低下](../../ceramics/phenomena/05-thermal-conductivity/)
+  引用：[熱伝導の低下](../../ceramics/phenomena/05-thermal-conductivity/)、[窒化物（Si₃N₄・AlN・UN）](../../ceramics/materials/07-nitrides/)
 - Chauhan R, Pena M, Jiang W, et al. A study of electronic-stopping deficiencies in SRIM using high-energy nickel ion implantation into pure nickel and pure iron. *J. Nucl. Mater.* 633 (2026) 157044. doi:10.1016/j.jnucmat.2026.157044  
   引用：[SRIM/TRIM とは？二体衝突近似の仕組みと限界をわかりやすく解説](../../srim/01-what-is-srim/)
 - Clinard FW Jr, Hurley GF, Hobbs LW, Rohr DL, Youngman RA. Structural performance of ceramics in a high-fluence fusion environment. LANL report LA-UR-83-2742 (1984).  
@@ -52,7 +54,7 @@ sidebar:
 - Crespillo ML, Graham JT, Zhang Y, Weber WJ. Temperature measurements during high flux ion beam irradiations. *Rev. Sci. Instrum.* 87 (2016) 024902. doi:10.1063/1.4941720  
   引用：[温度の測り方](../../experiments/practice/04-temperature/)
 - Dienst W. Reduction of the mechanical strength of Al₂O₃, AlN and SiC under neutron irradiation. *J. Nucl. Mater.* 191–194 (1992) 555–559.  
-  引用：[Al₂O₃（アルミナ・サファイア）](../../ceramics/materials/02-al2o3/)
+  引用：[Al₂O₃（アルミナ・サファイア）](../../ceramics/materials/02-al2o3/)、[窒化物（Si₃N₄・AlN・UN）](../../ceramics/materials/07-nitrides/)
 - Ewing RC, Wang LM, Weber WJ. Amorphization of complex ceramics by heavy-particle irradiations. *MRS Proc.* 373 (1994) 347. doi:10.1557/PROC-373-347  
   引用：[非晶質化](../../ceramics/phenomena/01-amorphization/)
 - García Ferré F, Mairov A, Ceseracciu L, Serruys Y, Trocellier P, Baumier C, Kaïtasov O, Brescia R, Gastaldi D, Vena P, Beghi MG, Beck L, Sridharan K, Di Fonzo F. Radiation endurance in Al₂O₃ nanoceramics. *Sci. Rep.* 6 (2016) 33478. doi:10.1038/srep33478  
@@ -93,6 +95,8 @@ sidebar:
   引用：[SiC（炭化ケイ素）](../../ceramics/materials/01-sic/)
 - Kondo S, Katoh Y, Snead LL. Cavity swelling and dislocation evolution in SiC at very high temperatures. *J. Nucl. Mater.* 386–388 (2009) 222–226. doi:10.1016/j.jnucmat.2008.12.095  
   引用：[照射誘起膨張](../../ceramics/phenomena/02-swelling/)、[SiC（炭化ケイ素）](../../ceramics/materials/01-sic/)
+- Kozlovskiy AL, Shlimas DI, Kenzhina IE, Borgekov DB, Zdorovets MV. Dynamics of radiation damage in AlN ceramics under high-dose irradiation, typical for the processes of swelling and hydrogenation. *Crystals* 10 (2020) 546. doi:10.3390/cryst10060546  
+  引用：[窒化物（Si₃N₄・AlN・UN）](../../ceramics/materials/07-nitrides/)
 - Kurashima S, Satoh T, Saitoh Y, Yokota W. Irradiation Facilities of the Takasaki Advanced Radiation Research Institute. *Quantum Beam Sci.* 1 (2017) 2. doi:10.3390/qubs1010002  
   引用：[日本国内の加速器施設](../../experiments/facilities/01-japan-accelerators/)
 - Le Pape Y, Alsaid MHF, Giorla AB. Rock-forming minerals radiation-induced volumetric expansion – revisiting literature data. *J. Adv. Concr. Technol.* 16 (2018) 191–209. doi:10.3151/jact.16.191  
@@ -153,6 +157,8 @@ sidebar:
   引用：[SiO₂（石英とシリカガラス）](../../ceramics/materials/05-sio2/)
 - Ren X, Du T, Peng H, Jensen LR, Biscio CAN, Fajstrup L, Bauchy M, Smedskjaer MM. Irradiation-induced toughening of calcium aluminoborosilicate glasses. *Mater. Today Commun.* 31 (2022) 103649. doi:10.1016/j.mtcomm.2022.103649  
   引用：[機械特性の変化](../../ceramics/phenomena/06-mechanical/)
+- Rueanngoen A. Neutron irradiation induced damage of silicon nitride-related ceramics and their recovery behavior. 東京工業大学 博士論文（要約）(2014).  
+  引用：[窒化物（Si₃N₄・AlN・UN）](../../ceramics/materials/07-nitrides/)
 - Shamatova A, Abdullaev A, Tkhorzhevskiy I, O'Connell J, Sekerbayev K, Kuznetsov A, Weber WJ, Zhang Y, Wang Y, Utegulov Z. Thermal transport resilience in radiation-tolerant nano-engineered SiC. *J. Materiomics* (2026) 101358. doi:10.1016/j.jmat.2026.101358  
   引用：[熱伝導の低下](../../ceramics/phenomena/05-thermal-conductivity/)
 - Shin C, Jin H, Sung H, Kim DJ, Choi YS, Oh K. Evaluation of irradiation effects on fracture strength of silicon carbide using micropillar compression tests. *Exp. Mech.* 53 (2013) 687–697. doi:10.1007/s11340-012-9678-1  
@@ -193,6 +199,8 @@ sidebar:
   引用：[熱伝導の低下](../../ceramics/phenomena/05-thermal-conductivity/)
 - Wallin K. Irradiation damage effects on the fracture toughness transition curve shape for reactor pressure vessel steels. *Int. J. Pres. Ves. Piping* 55 (1993) 61–79.  
   引用：[照射材の機械試験](../../experiments/testing/01-mechanical-tests/)
+- Wang C, Tracy CL, Ewing RC. Radiation effects in M<sub>n+1</sub>AX<sub>n</sub> phases. *Appl. Phys. Rev.* 7 (2020) 041311. doi:10.1063/5.0019284  
+  引用：[MAX 相](../../ceramics/materials/08-max-phases/)
 - Wang LM, Wang SX, Gong WL, Ewing RC, Weber WJ. Amorphization of ceramic materials by ion beam irradiation. *Mater. Sci. Eng. A* 253 (1998) 106–113. doi:10.1016/S0921-5093(98)00715-1  
   引用：[非晶質化](../../ceramics/phenomena/01-amorphization/)
 - Was GS. *Fundamentals of Radiation Materials Science: Metals and Alloys*. Springer (2007), Ch. 1 The Radiation Damage Event, Ch. 2 The Displacement of Atoms. ISBN 978-3-540-49471-3  
