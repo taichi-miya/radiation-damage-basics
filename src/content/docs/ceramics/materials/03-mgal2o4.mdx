@@ -1,0 +1,106 @@
+---
+title: MgAl₂O₄（スピネル）｜照射でほとんど膨らまない酸化物
+description: 核融合炉の絶縁体や窓の材料として調べられたスピネル（MgAl₂O₄）について、結晶の席と反転度、中性子照射でほとんど膨らまず強くなること、照射で Mg と Al が入れ替わること、点欠陥がよく再結合する理由、低温のイオン照射での相の変化と非晶質化、照射の種類の違いの順に説明します。
+status: review
+sources:
+  - 'Clinard FW Jr, Hurley GF, Hobbs LW, Rohr DL, Youngman RA. Structural performance of ceramics in a high-fluence fusion environment. LANL report LA-UR-83-2742 (1984)'
+  - 'Yu N, Maggiore CJ, Sickafus KE, Nastasi M, Garner FA, Hollenberg GW, Bradt RC. Ion beam analysis of MgAl2O4 spinel irradiated with fast neutrons to 50–250 dpa. LANL report (1995). OSTI 192463'
+  - 'Uberuaga BP, Tang M, Jiang C, Valdez JA, Smith R, Wang Y, Sickafus KE. Opposite correlations between cation disordering and amorphization resistance in spinels versus pyrochlores. Nat. Commun. 6 (2015) 8750. doi:10.1038/ncomms9750'
+  - 'Sickafus KE, Yu N, Devanathan R, Nastasi M. The irradiation damage response of MgO·3Al2O3 spinel single crystal under high-fluence ion-irradiation. Nucl. Instrum. Methods Phys. Res. B 106 (1995) 573–578. doi:10.1016/0168-583X(95)00772-5'
+  - 'Zinkle SJ. Effect of irradiation spectrum on the microstructural evolution in ceramic insulators. Fusion Materials Semiannual Progress Report (1995) 331–345'
+  - 'Yasuda K, Kinoshita C, Ohmura M, Abe H. Production and stability of dislocation loops in an MgO–Al2O3 system under concurrent irradiation with ions and electrons. Nucl. Instrum. Methods Phys. Res. B 166–167 (2000) 107–114. doi:10.1016/S0168-583X(99)00738-7'
+sidebar:
+  label: MgAl₂O₄
+  order: 3
+---
+
+import PaperFigure from '../../../../components/figures/PaperFigure.astro';
+import SpinelSites from '../../../../components/figures/SpinelSites.astro';
+import SpinelClinard from '../../../../components/figures/SpinelClinard.astro';
+
+<div class="rd-summary">
+
+<p class="rd-summary-title">このページの要点</p>
+
+MgAl₂O₄（スピネル）は中性子照射でほとんど膨らまない酸化物として知られ、核融合炉の絶縁体や窓の材料として調べられてきました。結晶の中に空いたすき間が多く、はじき出された原子が元の空孔に戻りやすい（再結合しやすい）ことが、照射に強い理由と考えられています。
+
+- **膨らまない**：同じ条件で照射した Al₂O₃ が 3% 以上膨らんだのに対し、スピネルの体積はほとんど変わらず、曲げ強度はむしろ上がった。
+- **残る損傷は陽イオンの乱れ**：250 dpa まで中性子照射しても寸法は変わらなかったが、Mg と Al がほぼでたらめに席を入れ替えていた。
+- **ループが吸い込み口になりにくい**：転位ループはできて大きくもなるが、格子間原子を吸い込み続ける転位の網に変わりにくく、ボイドも育ちにくい。
+- **低温では変わる**：極低温の重イオン照射では、別の結晶の形を経て非晶質になることがある。ただし、同じ形の Ga や In の化合物よりは非晶質になりにくい。
+
+</div>
+
+## スピネルとは
+
+スピネルはマグネシウム（Mg）、アルミニウム（Al）、酸素（O）からなる酸化物で、組成は MgAl₂O₄（MgO と Al₂O₃ が 1 対 1）です。同じ結晶の形をもつ化合物をまとめてスピネルと呼ぶこともあります。O のイオンが立方最密に並び、そのすき間に陽イオンが入ります。
+
+スピネルの結晶には、陽イオンが入れるすき間がたくさんありますが、実際に陽イオンが入っているのはその一部です。単位格子には O が 32 個あり、O 4 個に囲まれた四面体のすき間が 64 個、O 6 個に囲まれた八面体のすき間が 32 個あります。陽イオンが入っているのは、四面体のすき間の 8 個（A の席）と、八面体のすき間の 16 個（B の席）だけです。
+
+<SpinelSites />
+
+A の席に Mg、B の席に Al が入った形を正スピネルと呼びます。A の席に入った Al の割合を反転度 $i$ と呼び、正スピネルでは $i = 0$ です。天然のスピネルの $i$ はほぼ 0、人工のスピネルでは約 0.2 です（Uberuaga ら 2015）。Mg と Al が席をまったくでたらめに選ぶと $i = 2/3$、A の席がすべて Al になると $i = 1$（逆スピネル）です。
+
+原子力では、スピネルは核融合炉の絶縁体として考えられてきました。磁場を測るコイル、高周波で加熱する装置の窓などです（Clinard ら 1984; Zinkle 1995）。
+
+## 中性子照射でほとんど膨らまない
+
+Clinard ら（1984）は高速炉 EBR-II でスピネルと Al₂O₃ を同じ条件（高速中性子 2.2×10²⁶ n/m²。1 dpa ≈ 10²⁵ n/m² の目安で約 20 dpa）で中性子照射し、体積と曲げ強度の変化を比べました。
+
+<SpinelClinard />
+
+Al₂O₃ の体積は 3.3〜3.5% 増えましたが、スピネルの体積は ±0.4% の範囲でしか変わりませんでした。Al₂O₃ の強度はばらつきが大きく、大きな変化はなかったとされています。スピネルの曲げ強度はどの試料でも上がり、単結晶では 680 K の照射で 92%、815 K で 75% 上がりました。多結晶の強度の上がり方は単結晶より小さく、結晶粒の境目の損傷が強さを下げる方向に働いた可能性がある、と Clinard らは述べています。強度が上がるしくみは、まだはっきりしていません（[「機械特性の変化」](../../../ceramics/phenomena/06-mechanical/)のページ）。
+
+ただし、膨らまないのは単結晶の話です。多結晶のスピネルでは、1100 K の照射で結晶粒の境目の近くに直径約 5 nm のボイドが並び、約 1% 膨らみました。430 K の照射でも、細かい欠陥のために 0.6% 膨らんだ例があります（Clinard ら 1984）。
+
+さらに多く照射しても、スピネルはほとんど膨らみません。高速実験炉 FFTF で 400 °C と 750 °C、50〜250 dpa まで照射したスピネルの単結晶は、色が濃くなったものの、寸法、形、機械的・弾性的な性質に測れるほどの変化はありませんでした（Garner らと Black らの結果。Yu ら 1995 による引用）。750 °C、56〜217 dpa の照射でできたボイドはごくわずか（直径 8 nm 未満）で、体積の増え方は 0.07% でした（Kinoshita らの結果。Yu ら 1995 による引用）。
+
+## 残る損傷は陽イオンの乱れ
+
+膨らまないからといって、スピネルが照射で何も変わらないわけではありません。Yu ら（1995）は FFTF で照射したスピネルの単結晶を、He イオンのラザフォード後方散乱とチャネリング（結晶の並びにそってイオンを通す方法）や、チャネリングと X 線の放出を組み合わせた方法で調べました。
+
+- **損傷の飽和**：400 °C の照射では、結晶の乱れは 50 dpa で飽和していました。
+- **転位**：チャネリングを乱している広がった欠陥は、おもに転位でした。
+- **陽イオンの入れ替わり**：Mg と Al が席を入れ替え、並びがでたらめになる方向に変わっていました。
+
+中性子の散乱で調べた研究（Sickafus らの結果）でも、照射したスピネルでは Mg と Al が四面体と八面体の席にほぼでたらめに入っていました。照射したスピネルに残るいちばん大きな損傷は、この陽イオンの乱れと考えられています（Yu ら 1995）。上の図のつまみで $i$ を大きくした状態に近づくということです。ただし、Al の原子核の NMR で調べた研究は、でたらめではなく、Al が A の席と B の席にほぼ同じ数ずつ入る逆スピネルに近い並びを示していて、どちらが正しいかは当時は分かっていませんでした（Yu ら 1995 による引用）。
+
+## 照射に強い理由
+
+スピネルが照射に強い理由は、点欠陥がよく再結合することだと考えられています。スピネルの結晶には空いたすき間がたくさんあるので、格子間原子が動きやすく、空孔と出会って消えやすいと考えられています（Sickafus ら 1995）。Zinkle（1989）の解析では、35 dpa までの照射で転位ループとして残った格子間原子は、はじき出された原子の 0.03〜0.12% だけでした（Yu ら 1995 による引用）。
+
+点欠陥が動きやすいと、転位ループやボイドも育ちやすくなりそうです。スピネルでも転位ループはでき、1100 K の照射ではミクロンの大きさまで育ちました（Clinard ら 1984）。しかし、照射でできる格子間原子のループ（フランクループ）は積層欠陥をもち、その積層欠陥が消えて自由に動けるループに変わる（アンフォールトする）しくみがありません。そのため、ループは格子間原子を吸い込み続ける転位の網になりにくく、空孔が余ってボイドになることも少ないと考えられています（Clinard らの考え。Yu ら 1995 と Sickafus ら 1995 による引用）。Al₂O₃ では、高い温度でループが転位の網になり、余った空孔がボイドになります（[「Al₂O₃」](../02-al2o3/)のページ）。
+
+## 低温のイオン照射での変化
+
+スピネルも、点欠陥が動きにくい極低温でイオン照射すると変わります。極低温のイオン照射では、スピネルは 2 段階で変わると報告されています（Yu ら 1995 による引用）。
+
+1. 普通のスピネルから、別の形の結晶（準安定な結晶の相）に変わる。このとき弾性率は上がる。
+2. その結晶の相から非晶質に変わる。このとき弾性率は大きく下がる。
+
+温度の高いイオン照射では、こうした相の変化は起こりません（Yu ら 1995 による引用）。
+
+Sickafus ら（1995）は 100 K で 400 keV の Xe イオンを 1×10¹⁶ ions/cm²（損傷のピークで 25 dpa）当てて、組成の違う 2 つのスピネルを比べました。MgAl₂O₄ では、表面に近い層が非晶質になり、その下の層は準安定な結晶の相になっていました。Al₂O₃ を多く含む MgO·3Al₂O₃ では、照射した層は非晶質にならず、元のスピネルとは対称性の違う準安定な結晶の相（第 1 段階）で止まっていました。
+
+Uberuaga ら（2015）はスピネルの形をもつ 3 つの化合物（MgAl₂O₄、MgGa₂O₄、MgIn₂O₄）に、100 K で 600 keV の Kr イオンを 1×10¹⁶ ions/cm²（15〜20 dpa）当てて比べました。この条件では、MgAl₂O₄ は非晶質になりませんでした。上の Xe の実験とはイオンの種類も違い、Xe の実験では注入した Xe が数 at.% たまっています。
+
+<PaperFigure src="uberuaga2015_fig2.jpg" alt="3 種類のスピネルの断面の電子顕微鏡写真と回折像" caption="100 K で 600 keV の Kr イオンを 1×10¹⁶ ions/cm² 当てた (a) MgAl₂O₄、(b) MgGa₂O₄、(c) MgIn₂O₄ の断面の電子顕微鏡写真と、矢印の位置の電子線の回折像。MgAl₂O₄ の照射した層（Irradiated layer）は、回折像に斑点が並び、結晶のままだった。MgGa₂O₄ は一部が非晶質になり、MgIn₂O₄ は損傷のいちばん大きな深さで完全に非晶質になった（回折像が輪になる）。目盛りは 200 nm。" source="Uberuaga BP ほか. Nat. Commun. 6 (2015) 8750, Fig. 2. doi:10.1038/ncomms9750" changes="図をそのまま掲載" />
+
+MgAl₂O₄ は結晶のまま、MgGa₂O₄ は一部が非晶質に、MgIn₂O₄ は大きく非晶質になりました。Uberuaga らは、照射で乱れたスピネルは欠陥の多い岩塩型（NaCl 型）に近い構造に変わろうとすると考えました。計算では、その構造になるのに要するエネルギーは MgAl₂O₄ がいちばん大きく、MgIn₂O₄ がいちばん小さくなりました。このエネルギーが高いほど、空いた席を通って元の並びに戻ろうとする力が強く働くので、非晶質になりにくい、というのが Uberuaga らの提案です。陽イオンの空いた席を増やすと（MgO·3Al₂O₃ のように組成をずらすなど）、元に戻りやすくなるとも述べていて、上の MgO·3Al₂O₃ の結果とも合います。同じように陽イオンが入れ替わるパイロクロア（A₂B₂O₇）では逆に、乱れやすい化合物ほど非晶質になりにくいので、注意が要ります（[「非晶質化」](../../../ceramics/phenomena/01-amorphization/)のページ）。
+
+## 照射の種類で変わる欠陥
+
+スピネルの欠陥のでき方は照射の種類で大きく変わります。Zinkle（1995）は、650 °C の照射では、電子的阻止能と核的阻止能の比が約 10 より大きいと、スピネルで転位ループができにくくなることを示しました。Al₂O₃ では、この比が約 1000 より大きくならないとループは抑えられません。スピネルは電子の励起の影響を Al₂O₃ よりずっと受けやすい材料です。
+
+650 °C で He イオンを当てて電子の励起を全体に加えながら重イオンを当てた実験では、電子的阻止能と核的阻止能の比の平均が 100 を超えるほど強く励起しないと、スピネルの欠陥のでき方は変わりませんでした。室温では、比が約 160 でも変わりませんでした（Zinkle 1995）。電子顕微鏡の中で 300 keV の O イオンと 200 keV の電子線を同時に当てた実験でも、870 K でスピネルの転位ループができ始めるのが遅れました。1070 K の α-Al₂O₃ では、はっきりした違いはありませんでした（Yasuda ら 2000）。
+
+軽いイオンや電子線の照射は、スピネルでは中性子照射と違う欠陥をつくるので、結果を中性子照射の代わりに使うときは注意が要ります（Zinkle 1995; [「セラミックスに特有の論点」](../../../ceramics/01-ceramics-specific/)のページ）。
+
+## 参考文献
+
+- Clinard FW Jr, Hurley GF, Hobbs LW, Rohr DL, Youngman RA. Structural performance of ceramics in a high-fluence fusion environment. LANL report LA-UR-83-2742 (1984).
+- Sickafus KE, Yu N, Devanathan R, Nastasi M. The irradiation damage response of MgO·3Al₂O₃ spinel single crystal under high-fluence ion-irradiation. *Nucl. Instrum. Methods Phys. Res. B* 106 (1995) 573–578. doi:10.1016/0168-583X(95)00772-5
+- Uberuaga BP, Tang M, Jiang C, Valdez JA, Smith R, Wang Y, Sickafus KE. Opposite correlations between cation disordering and amorphization resistance in spinels versus pyrochlores. *Nat. Commun.* 6 (2015) 8750. doi:10.1038/ncomms9750
+- Yasuda K, Kinoshita C, Ohmura M, Abe H. Production and stability of dislocation loops in an MgO–Al₂O₃ system under concurrent irradiation with ions and electrons. *Nucl. Instrum. Methods Phys. Res. B* 166–167 (2000) 107–114. doi:10.1016/S0168-583X(99)00738-7
+- Yu N, Maggiore CJ, Sickafus KE, Nastasi M, Garner FA, Hollenberg GW, Bradt RC. Ion beam analysis of MgAl₂O₄ spinel irradiated with fast neutrons to 50–250 dpa. LANL report (1995). J. Nucl. Mater. に投稿された原稿。OSTI 192463.
+- Zinkle SJ. Effect of irradiation spectrum on the microstructural evolution in ceramic insulators. Fusion Materials Semiannual Progress Report (1995) 331–345.

@@ -1,0 +1,49 @@
+---
+// ZrO₂ の 3 つの結晶の形と温度の範囲（Sickafus ら 1999 の本文）、Y を加えた安定化ジルコニア、照射での単斜晶からの変化。
+import Figure from './Figure.astro';
+const L = 60, R = 600;
+const x = (t: number) => L + (t / 3000) * (R - L);
+const phases = [
+	{ a: 0, b: 1420, n: '単斜晶（m）' },
+	{ a: 1440, b: 2640, n: '正方晶（t）' },
+	{ a: 2640, b: 2950, n: '立方晶' },
+];
+---
+<Figure caption="純粋な ZrO₂ は、温度によって 3 つの結晶の形をとる。室温では単斜晶（m）で、約 1420 K より高いと正方晶（t）、約 2640 K より高いと立方晶（c、ホタル石型）になり、2950 K で融ける。Y₂O₃ などを加えると、立方晶が室温まで安定になる（安定化ジルコニア）。安定化した立方晶の帯は模式的に描いたもので、融ける温度は組成で変わる。" source="Sickafus ら 1999 の本文の値をもとに作成。" wide>
+	<svg viewBox="0 0 640 210" class="rd-zp" role="img" aria-label="ZrO2 の結晶の形と温度">
+		<text x={L + 40} y="22" class="row">純粋な ZrO₂（加熱したとき）</text>
+		{phases.map((p) => (
+			<g>
+				<rect x={x(p.a)} y="32" width={x(p.b) - x(p.a)} height="34" class="band" />
+				<text x={(x(p.a) + x(p.b)) / 2} y="54" class="bt">{p.n}</text>
+			</g>
+		))}
+		<rect x={x(2950)} y="32" width={x(3000) - x(2950)} height="34" class="liq" />
+		<text x={L + 40} y="96" class="row">Y₂O₃ などで安定化した ZrO₂</text>
+		<rect x={x(0)} y="106" width={x(2950) - x(0)} height="34" class="band" />
+		<text x={x(1475)} y="128" class="bt">立方晶（c）</text>
+		<line x1={L} x2={R} y1="160" y2="160" class="ax" />
+		{[0, 500, 1000, 1500, 2000, 2500, 3000].map((t) => (
+			<g>
+				<line x1={x(t)} x2={x(t)} y1="160" y2="165" class="ax" />
+				<text x={x(t)} y="179" class="tk">{t}</text>
+			</g>
+		))}
+		<text x={(L + R) / 2} y="200" class="lb">温度 [K]</text>
+		<line x1={x(293)} x2={x(293)} y1="28" y2="150" class="rt" />
+		<text x={x(293) + 4} y="152" class="rtt">室温</text>
+	</svg>
+</Figure>
+
+<style>
+	.rd-zp { width: 100%; height: auto; font-family: inherit; }
+	.row { fill: var(--sl-color-gray-3); font-size: 12px; }
+	.band { fill: color-mix(in srgb, var(--sl-color-text-accent) 8%, transparent); stroke: var(--sl-color-gray-4); stroke-width: 1; }
+	.liq { fill: none; stroke: var(--sl-color-gray-5); stroke-dasharray: 3 3; }
+	.bt { fill: var(--sl-color-white); font-size: 12.5px; text-anchor: middle; }
+	.ax { stroke: var(--sl-color-gray-3); stroke-width: 1; }
+	.tk { fill: var(--sl-color-gray-3); font-size: 12px; text-anchor: middle; }
+	.lb { fill: var(--sl-color-gray-2); font-size: 13px; text-anchor: middle; }
+	.rt { stroke: var(--sl-color-text-accent); stroke-width: 1; stroke-dasharray: 4 3; }
+	.rtt { fill: var(--sl-color-text-accent); font-size: 11.5px; }
+</style>

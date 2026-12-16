@@ -1,0 +1,58 @@
+---
+// 同じ条件で中性子照射した MgAl₂O₄ と Al₂O₃ の体積変化と曲げ強度の変化（Clinard ら 1984 の Table 1。2.2×10²⁶ n/m²、680 K と 815 K）。
+import Figure from './Figure.astro';
+const rows = [
+	{ n: 'MgAl₂O₄ 単結晶', v: [0.05, -0.11], s: [92, 75] },
+	{ n: 'MgAl₂O₄ 多結晶（1）', v: [-0.19, -0.35], s: [38, 34] },
+	{ n: 'MgAl₂O₄ 多結晶（2）', v: [-0.39, -0.31], s: [39, 22] },
+	{ n: 'Al₂O₃ 単結晶（1）', v: [3.54, 3.37], s: [6, 22] },
+	{ n: 'Al₂O₃ 単結晶（2）', v: [3.52, 3.28], s: [9, -5] },
+];
+const top = 40, rh = 34, lw = 150;
+const P1 = { a: 170, b: 380, lo: -1, hi: 4 };
+const P2 = { a: 410, b: 620, lo: -20, hi: 100 };
+const px = (P: typeof P1, v: number) => P.a + ((v - P.lo) / (P.hi - P.lo)) * (P.b - P.a);
+const ry = (k: number) => top + k * rh + rh / 2;
+const bottom = top + rows.length * rh;
+const sq = (cx: number, cy: number) => `M${cx - 5},${cy - 5}h10v10h-10Z`;
+---
+<Figure caption="同じ条件で中性子照射した MgAl₂O₄（スピネル）と Al₂O₃ の、体積の変化（左）と曲げ強度の変化（右）。高速炉 EBR-II で高速中性子を約 2.2×10²⁶ n/m²（0.1 MeV 以上）当てた。丸は 680 K、四角は 815 K の照射。Al₂O₃ は体積が 3% 以上増えたが（強度はばらつきが大きく、大きな変化はなかったとされる）、MgAl₂O₄ の体積はほとんど変わらず、多結晶ではわずかに減った。MgAl₂O₄ の曲げ強度はどれも上がり、単結晶では 680 K の照射で 92% 上がった。" source="Clinard ら 1984 の Table 1 の値から作成。" wide>
+	<svg viewBox="0 0 640 260" class="rd-spc" role="img" aria-label="スピネルとアルミナの体積変化と強度変化">
+		<text x={(P1.a + P1.b) / 2} y="22" class="hd">体積の変化 [%]</text>
+		<text x={(P2.a + P2.b) / 2} y="22" class="hd">曲げ強度の変化 [%]</text>
+		{rows.map((r, k) => <text x={lw + 8} y={ry(k) + 4} class="nm">{r.n}</text>)}
+		{[P1, P2].map((P) => (
+			<g>
+				<line x1={P.a} x2={P.b} y1={bottom} y2={bottom} class="ax" />
+				<line x1={px(P, 0)} x2={px(P, 0)} y1={top} y2={bottom} class="zero" />
+			</g>
+		))}
+		{[-1, 0, 1, 2, 3, 4].map((v) => <text x={px(P1, v)} y={bottom + 16} class="tk">{v}</text>)}
+		{[-20, 0, 20, 40, 60, 80, 100].map((v) => <text x={px(P2, v)} y={bottom + 16} class="tk">{v}</text>)}
+		{rows.map((r, k) => (
+			<g>
+				<line x1={P1.a} x2={P1.b} y1={ry(k)} y2={ry(k)} class="guide" />
+				<line x1={P2.a} x2={P2.b} y1={ry(k)} y2={ry(k)} class="guide" />
+				<circle cx={px(P1, r.v[0])} cy={ry(k)} r="5" class="m" />
+				<path d={sq(px(P1, r.v[1]), ry(k))} class="m f" />
+				<circle cx={px(P2, r.s[0])} cy={ry(k)} r="5" class="m" />
+				<path d={sq(px(P2, r.s[1]), ry(k))} class="m f" />
+			</g>
+		))}
+		<circle cx="420" cy={bottom + 38} r="5" class="m" /><text x="431" y={bottom + 42} class="lg">680 K</text>
+		<path d={sq(500, bottom + 38)} class="m f" /><text x="511" y={bottom + 42} class="lg">815 K</text>
+	</svg>
+</Figure>
+
+<style>
+	.rd-spc { width: 100%; height: auto; font-family: inherit; }
+	.hd { fill: var(--sl-color-gray-2); font-size: 13px; text-anchor: middle; }
+	.nm { fill: var(--sl-color-gray-2); font-size: 12px; text-anchor: end; }
+	.ax { stroke: var(--sl-color-gray-3); stroke-width: 1; }
+	.zero { stroke: var(--sl-color-gray-4); stroke-width: 1; stroke-dasharray: 4 4; }
+	.guide { stroke: var(--sl-color-gray-6); stroke-width: 1; }
+	.tk { fill: var(--sl-color-gray-3); font-size: 12px; text-anchor: middle; }
+	.lg { fill: var(--sl-color-gray-2); font-size: 12px; }
+	.m { stroke: var(--sl-color-text-accent); stroke-width: 1.5; fill: none; }
+	.m.f { fill: color-mix(in srgb, var(--sl-color-text-accent) 45%, transparent); }
+</style>

@@ -1,0 +1,73 @@
+---
+// スピネル（MgAl₂O₄）の単位格子にある陽イオンの席と、反転度 i で Mg と Al が入れ替わる様子（つまみで i を選ぶ）。
+// 単位格子は O 32 個、四面体のすき間 64 個（うち 8 個に陽イオン）、八面体のすき間 32 個（うち 16 個に陽イオン）。
+import Figure from './Figure.astro';
+const cell = 13, gap = 3;
+const grid = (n: number, cols: number, x0: number, y0: number) =>
+	Array.from({ length: n }, (_, k) => ({ x: x0 + (k % cols) * (cell + gap), y: y0 + Math.floor(k / cols) * (cell + gap) }));
+const tet = grid(64, 16, 40, 52);
+const oct = grid(32, 16, 40, 172);
+---
+<Figure caption="スピネル（MgAl₂O₄）の単位格子にある陽イオンの席。単位格子には O が 32 個あり、そのすき間は、O 4 個に囲まれた四面体のすき間が 64 個、O 6 個に囲まれた八面体のすき間が 32 個ある。陽イオンが入るのは、四面体のすき間の 8 個（A の席）と八面体のすき間の 16 個（B の席）だけで、残りは空いている（点線の四角）。正スピネルでは A の席に Mg、B の席に Al が入る。A の席に入った Al の割合を反転度 i と呼ぶ。つまみで i を変えると、Mg と Al が入れ替わる。照射すると i が大きくなる。Mg と Al がまったくでたらめに席を選ぶと i = 2/3（つまみの 5 と 6 のあいだ）になる。" source="Uberuaga ら 2015 などの記述をもとに作成した模式図。席の並びは実際の結晶の配置ではない。" wide>
+	<div class="rd-sps">
+		<label class="sl"><span>反転度 i：<b data-o="i">–</b>（A の席 8 個のうち Al：<b data-o="n">–</b> 個）</span><input type="range" data-k="i" min="0" max="8" step="1" value="0" /></label>
+		<svg viewBox="0 0 640 260" class="fig" role="img" aria-label="スピネルの陽イオンの席と反転度">
+			<text x="40" y="40" class="row">四面体のすき間 64 個（うち 8 個が A の席）</text>
+			{tet.map((p, k) => (
+				k % 8 === 0
+					? <rect x={p.x} y={p.y} width={cell} height={cell} class="site a" data-a={k / 8} />
+					: <rect x={p.x} y={p.y} width={cell} height={cell} class="empty" />
+			))}
+			<text x="40" y="160" class="row">八面体のすき間 32 個（うち 16 個が B の席）</text>
+			{oct.map((p, k) => (
+				k % 2 === 0
+					? <rect x={p.x} y={p.y} width={cell} height={cell} class="site b" data-b={k / 2} />
+					: <rect x={p.x} y={p.y} width={cell} height={cell} class="empty" />
+			))}
+			<rect x="340" y="214" width={cell} height={cell} class="site mg" /><text x="358" y="225" class="lg">Mg</text>
+			<rect x="400" y="214" width={cell} height={cell} class="site al" /><text x="418" y="225" class="lg">Al</text>
+			<rect x="460" y="214" width={cell} height={cell} class="empty" /><text x="478" y="225" class="lg">空いたすき間</text>
+		</svg>
+		<p class="msg" data-o="msg"></p>
+	</div>
+</Figure>
+
+<script>
+	for (const root of document.querySelectorAll<HTMLElement>('.rd-sps')) {
+		const inp = root.querySelector<HTMLInputElement>('[data-k="i"]')!;
+		const run = () => {
+			const n = Number(inp.value);
+			root.querySelector('[data-o="i"]')!.textContent = (n / 8).toFixed(3).replace(/0+$/, '').replace(/\.$/, '');
+			root.querySelector('[data-o="n"]')!.textContent = String(n);
+			root.querySelectorAll<SVGRectElement>('[data-a]').forEach((r) => {
+				const k = Number(r.dataset.a);
+				r.classList.toggle('al', k < n); r.classList.toggle('mg', k >= n);
+			});
+			root.querySelectorAll<SVGRectElement>('[data-b]').forEach((r) => {
+				const k = Number(r.dataset.b);
+				r.classList.toggle('mg', k < n); r.classList.toggle('al', k >= n);
+			});
+			root.querySelector('[data-o="msg"]')!.textContent =
+				n === 0 ? '正スピネル：A の席はすべて Mg、B の席はすべて Al。'
+				: n === 8 ? '逆スピネル（i = 1）：A の席はすべて Al、B の席の半分が Mg。'
+				: `A の席の ${n} 個が Al に、B の席の ${n} 個が Mg に入れ替わっている。`;
+		};
+		inp.addEventListener('input', run);
+		run();
+	}
+</script>
+
+<style>
+	.rd-sps { width: 100%; max-width: 44rem; font-size: var(--sl-text-sm); }
+	.sl { display: flex; flex-direction: column; gap: 0.3rem; color: var(--sl-color-gray-2); }
+	.sl input { accent-color: var(--sl-color-text-accent); max-width: 22rem; }
+	.sl b { color: var(--sl-color-white); font-variant-numeric: tabular-nums; }
+	.fig { width: 100%; height: auto; margin-top: 0.5rem; font-family: inherit; }
+	.row { fill: var(--sl-color-gray-3); font-size: 12px; }
+	.lg { fill: var(--sl-color-gray-2); font-size: 12px; }
+	.empty { fill: none; stroke: var(--sl-color-gray-5); stroke-width: 1; stroke-dasharray: 2 2; }
+	.site { stroke-width: 1.2; }
+	.mg { fill: none; stroke: var(--sl-color-text-accent); }
+	.al { fill: var(--sl-color-gray-3); stroke: var(--sl-color-gray-3); }
+	.msg { margin: 0.4rem 0 0; color: var(--sl-color-gray-2); }
+</style>

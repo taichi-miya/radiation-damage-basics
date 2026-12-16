@@ -1,0 +1,109 @@
+---
+title: ZrO₂・YSZ（ジルコニア）｜非晶質にならない酸化物
+description: 不活性母材燃料や被覆管の酸化膜として原子力に関わるジルコニア（ZrO₂）と Y 安定化ジルコニア（YSZ）について、3 つの結晶の形と安定化、はじき出しエネルギー、イオン照射で非晶質にならず損傷が 3 段階でたまること、単斜晶が照射で正方晶や立方晶に変わること、中性子照射での膨張、照射した範囲の外での欠陥の成長、高速重イオンのトラックの順に説明します。
+status: review
+sources:
+  - 'Sickafus KE, Matzke Hj, Hartmann Th, Yasuda K, Valdez JA, Chodak P III, Nastasi M, Verrall RA. Radiation damage effects in zirconia. J. Nucl. Mater. 274 (1999) 66–77. doi:10.1016/S0022-3115(99)00041-0'
+  - 'Costantini J-M, Beuneu F. Threshold displacement energy in yttria-stabilized zirconia. Phys. Status Solidi C 4 (2007) 1258–1263. doi:10.1002/pssc.200673752'
+  - 'Liu J ほか. In-situ TEM study of irradiation-induced damage mechanisms in monoclinic-ZrO2. Acta Mater. 199 (2020) 429–442. doi:10.1016/j.actamat.2020.08.064'
+  - 'Benyagoub A. Phase stability of the two isomorphs monoclinic zirconia and hafnia under MeV ion irradiation. Acta Mater. 60 (2012) 5662–5669. doi:10.1016/j.actamat.2012.06.030'
+  - 'Benyagoub A. Mechanism of the monoclinic-to-tetragonal phase transition induced in zirconia and hafnia by swift heavy ions. Phys. Rev. B 72 (2005) 094114. doi:10.1103/PhysRevB.72.094114'
+  - 'Yu N, Sickafus KE, Kodali P, Nastasi M. In situ observation of defect growth beyond the irradiated region in yttria-stabilized zirconia induced by 400 keV xenon ion-beam at −90 and 30 °C. LANL report (1996)'
+  - 'Ishikawa N, Fukuda S, Nakajima T, Ogawa H, Fujimura Y, Taguchi T. Ion tracks and nanohillocks created in natural zirconia irradiated with swift heavy ions. Materials 17 (2024) 547. doi:10.3390/ma17030547'
+sidebar:
+  label: ZrO₂・YSZ
+  order: 4
+---
+
+import ZirconiaPhases from '../../../../components/figures/ZirconiaPhases.astro';
+import ZirconiaStages from '../../../../components/figures/ZirconiaStages.astro';
+import YszSwelling from '../../../../components/figures/YszSwelling.astro';
+
+<div class="rd-summary">
+
+<p class="rd-summary-title">このページの要点</p>
+
+ジルコニア（ZrO₂）は照射で非晶質にならない酸化物の代表です。原子力では、プルトニウムなどを燃やす燃料の母材や、ジルコニウム合金の被覆管の表面にできる酸化膜として関わります。
+
+- **非晶質にならない**：Y などで安定化したジルコニアは 20 K という極低温のイオン照射でも、100 dpa ほどまで照射しても非晶質にならない。純粋な ZrO₂ も 680 dpa まで非晶質にならなかった。
+- **損傷は 3 段階でたまる**：小さな欠陥の集まりができ、約 3〜10 dpa で転位がつながって乱れが急に増え、そのあと飽和する。
+- **単斜晶は形が変わる**：室温で安定な単斜晶の ZrO₂ はイオン照射で正方晶や立方晶に変わる。被覆管の酸化膜をイオンで照射しても、同じ変化が起きた。
+- **中くらいの温度で膨らむ**：中性子照射した安定化ジルコニアは 875 K で 1.76% 膨らんだが、640 K と 1025 K ではほとんど膨らまなかった。
+
+</div>
+
+## ジルコニアとは
+
+ジルコニアはジルコニウム（Zr）の酸化物 ZrO₂ です。純粋な ZrO₂ は温度によって 3 つの結晶の形をとります。室温では単斜晶（m）で、温度を上げると正方晶（t）、さらに立方晶（c）になります。立方晶はホタル石（CaF₂）と同じ形で、単斜晶と正方晶はそれをゆがめた形です（Sickafus ら 1999）。
+
+<ZirconiaPhases />
+
+Y₂O₃ や CaO を加えると、立方晶が室温まで安定になります。これを安定化ジルコニアと呼び、Y₂O₃ を加えたものを Y 安定化ジルコニア（YSZ）と呼びます。Y₂O₃ が少ないと正方晶が多く残る部分安定化ジルコニアになりますが、このページの YSZ は完全に立方晶にしたもの（完全安定化ジルコニア）を指します。
+
+原子力でのジルコニアの使い道や関わりには、次のようなものがあります。
+
+- **不活性母材燃料**：ウランを含まない母材にプルトニウムやマイナーアクチノイドを入れて燃やす燃料。ジルコニアはアクチノイドを結晶に取り込みやすく、化学的に安定で、照射に強いので、母材の候補になっている（Sickafus ら 1999）。
+- **被覆管の酸化膜**：軽水炉の燃料被覆管に使うジルコニウム合金は、水で腐食すると表面に ZrO₂ の膜をつくる。この膜はおもに単斜晶で、腐食や水素の取り込みを左右する（Liu ら 2020）。
+- **放射性廃棄物を閉じ込める材料**（Liu ら 2020）。
+
+はじき出しエネルギー $E_d$ は Costantini と Beuneu（2007）が YSZ の単結晶に電子線を当てて調べました。O の空孔に電子が 1 つ捕まった色中心（F⁺ 中心）は、電子のエネルギーが約 1.0 MeV より高いとでき始めました。ここから、O がはじき出されたとすれば約 120 eV、Zr（や Y）がはじき出されたとすれば約 80 eV と見積もっています。2 つはどちらか一方の解釈です。よく使われる 40 eV という値には根拠がない、とも述べています（[「セラミックスに特有の論点」](../../../ceramics/01-ceramics-specific/)のページ）。SRIM でジルコニアの損傷を計算するときに、この 2 つの値を両方使った研究もあります（Liu ら 2020）。一方、このページで紹介する Sickafus ら（1999）や Yu ら（1996）は、すべての元素で 40 eV として dpa を出しています。研究によって dpa の基準が違うので、数字をそのまま比べるときは注意が要ります。
+
+## 非晶質にならない
+
+安定化ジルコニアは照射で非晶質にならない材料です。Sickafus ら（1999）は、Y で安定化したもの、Ca で安定化したもの、Y に Er を加えたものの 3 種類のジルコニアの単結晶に、340〜400 keV の Xe イオン（170〜300 K）や 72 MeV の I イオン（300〜1170 K）を当てました。どの条件でも非晶質になりませんでした。それまでの研究でも、20 K で 1.5 MeV の Xe イオンを 25 dpa まで当てても、極低温や室温で少なくとも 100 dpa まで当てても、非晶質になっていません（Sickafus ら 1999 による引用）。照射に強いスピネル（MgAl₂O₄）が低温の Xe イオン照射で非晶質になった照射量より、ずっと多い量です（[「MgAl₂O₄」](../03-mgal2o4/)のページ）。
+
+非晶質にはなりませんが、損傷はたまっていきます。Sickafus ら（1999）は He イオンのチャネリングで、結晶の乱れが照射量とともに増える様子を調べ、3 つの段階に分けました。
+
+<ZirconiaStages />
+
+1. **小さな欠陥の集まり**：直径 5 nm 未満の欠陥の集まりがばらばらにでき、乱れはゆっくり増える。
+2. **つながり**：約 3〜10 dpa で、転位や欠陥の集まりがつながり、乱れが急に増える。
+3. **飽和**：乱れは飽和するか、ゆっくりとしか増えなくなる。電子顕微鏡では、重なり合った転位がたくさん見える。
+
+第 2 段階が始まる照射量は、Y や Er で安定化したものでは約 3 dpa、Ca で安定化したものでは少し遅く 5〜9 dpa でした。ただし、Ca で安定化したものの dpa も Y で安定化したものの密度で計算しているので、この違いは計算のせいかもしれない、と著者は断っています。どの安定化の元素でも、段階の進み方は大きくは変わりませんでした（Sickafus ら 1999）。
+
+## 単斜晶は照射で形が変わる
+
+純粋な ZrO₂（単斜晶）は非晶質にはならないものの、照射で結晶の形が変わります。Sickafus ら（1999）は単斜晶の ZrO₂ の多結晶に、120 K で 340 keV の Xe イオンを当てました。約 2 dpa でより対称性の高い正方晶か立方晶に変わり始め、2〜20 dpa のあいだに変わり終えました。立方晶になったと仮定すると、密度は約 5% 上がったことになります。680 dpa に相当する量まで当てても、非晶質にはなりませんでした。
+
+被覆管の酸化膜をイオンで照射しても、同じ変化が起きました。Liu ら（2020）はジルコニウム合金（Zr-2.5Nb）を水で腐食させてできた単斜晶の酸化膜に、電子顕微鏡の中で室温で 700 keV の Kr イオンを当てながら観察しました。3 dpa で単斜晶の回折の強い斑点が弱くなり、10 dpa では単斜晶の斑点がすべて消えて、立方晶になりました。照射でできた欠陥の集まりのひずみが、立方晶を安定にしていると考えられています。照射量が増えると、ボイドができ、結晶粒も大きくなりました。ただし原子炉の中では照射の速さがイオン照射より 4 桁ほど遅く、被覆管の外側の酸化膜は、ふつうは単斜晶とわずかな正方晶のままだと Liu らは述べています。
+
+何に変わるのか、なぜ変わるのかについては、論文によって説明が分かれています。
+
+- **Sickafus ら（1999）**：正方晶か立方晶かは決められないとしています。照射でできた点欠陥が対称性の高い相を安定にする、と考えています。
+- **Liu ら（2020）**：先行研究のいう正方晶ではなく立方晶だとし、欠陥の集まりやボイドのひずみが安定にすると考えています。
+- **Benyagoub（2012）**：ZrO₂ と、同じ単斜晶の形をもつ HfO₂ の粉末を固めた試料に、室温で 5 MeV の I イオンを当てて比べました。ZrO₂ は約 17 dpa で約 90% が正方晶に変わりましたが、HfO₂ は 19 dpa まで当てても変わりませんでした。正方晶への変化は O の空孔がある濃度までたまると起こり、HfO₂ では O の空孔が動きやすく濃度が上がらないため変わらない、と考えています。
+
+高速重イオン（数百 MeV）を当てたときは、ZrO₂ も HfO₂ も正方晶に変わります。電子的阻止能にしきい値（ZrO₂ で約 11〜12 keV/nm、HfO₂ で約 18〜20 keV/nm）があり、イオンの通り道が一瞬熱くなる熱スパイクによると考えられています（Benyagoub 2005）。
+
+## 中性子照射での膨張
+
+中性子照射した YSZ（立方晶）の体積は照射温度によって違う変わり方をしました（Clinard ら 1977。Sickafus ら 1999 による引用）。
+
+<YszSwelling />
+
+875 K では 1.76% 膨らみましたが、640 K では 0.21% 以下で、1025 K では膨らみませんでした。データは 3 点だけで照射量もそろっていませんが、875 K 付近に膨張の山があるように見えます。中くらいの温度で膨らむので、燃料のペレットとして使うときに気をつける必要がある、と Sickafus ら（1999）は述べています（[「照射誘起膨張」](../../../ceramics/phenomena/02-swelling/)のページ）。
+
+## 照射した範囲の外で欠陥が育つ
+
+YSZ では、点欠陥がよく動くので、照射した範囲の外まで欠陥が広がることがあります。Yu ら（1996）は YSZ の単結晶に室温と −90 °C で 400 keV の Xe イオンを当てながら、He イオンのチャネリングで乱れを調べました。
+
+- **表面の層**：表面から約 60 nm までは、損傷のピーク（深さ約 50 nm）を含むのに、欠陥のほとんどない層が残りました。表面で欠陥が消えることや、電子の励起で拡散が速くなることが理由として挙げられています。
+- **深い層**：その下の層では、結晶の乱れが、結晶の並びがまったくない場合の約 70% で飽和しました。
+- **照射した範囲の外**：乱れた層は深さ約 160 nm まで広がり、Xe イオンが届く深さ（110 nm 未満）を超えていました。
+
+照射した範囲でできた点欠陥が深いほうへ拡散して、より安定な欠陥に育ったと考えられています。この実験では Xe が約 4 at.% まで注入されていて、点欠陥を奥へ動かした力として、欠陥の濃度の差のほかに、注入した Xe による圧縮のひずみも候補に挙げられています。SRIM で計算した損傷の深さだけを見ていると、こうした広がりを見落とします。
+
+## 高速重イオンのトラック
+
+高速重イオンを当てると、ジルコニアにもイオントラックができます。Ishikawa ら（2024）は天然の単斜晶のジルコニアに 340 MeV の Au イオンを当てて電子顕微鏡で調べました。トラックは非晶質ではなく、結晶のままひずんだ領域として見え、断面は円ではなく、一辺が最大約 10 nm の長方形でした。一度融けた部分が結晶の向きにそって固まり直したためと考えられています（[「電子励起効果とイオントラック」](../../../ceramics/phenomena/04-electronic-excitation/)のページ）。
+
+## 参考文献
+
+- Benyagoub A. Mechanism of the monoclinic-to-tetragonal phase transition induced in zirconia and hafnia by swift heavy ions. *Phys. Rev. B* 72 (2005) 094114. doi:10.1103/PhysRevB.72.094114
+- Benyagoub A. Phase stability of the two isomorphs monoclinic zirconia and hafnia under MeV ion irradiation. *Acta Mater.* 60 (2012) 5662–5669. doi:10.1016/j.actamat.2012.06.030
+- Costantini J-M, Beuneu F. Threshold displacement energy in yttria-stabilized zirconia. *Phys. Status Solidi C* 4 (2007) 1258–1263. doi:10.1002/pssc.200673752
+- Ishikawa N, Fukuda S, Nakajima T, Ogawa H, Fujimura Y, Taguchi T. Ion tracks and nanohillocks created in natural zirconia irradiated with swift heavy ions. *Materials* 17 (2024) 547. doi:10.3390/ma17030547
+- Liu J, Mir AH, He G, Danaie M, Hinks J, Donnelly S, Nordin H, Lozano-Perez S, Grovenor CRM. In-situ TEM study of irradiation-induced damage mechanisms in monoclinic-ZrO₂. *Acta Mater.* 199 (2020) 429–442. doi:10.1016/j.actamat.2020.08.064
+- Sickafus KE, Matzke Hj, Hartmann Th, Yasuda K, Valdez JA, Chodak P III, Nastasi M, Verrall RA. Radiation damage effects in zirconia. *J. Nucl. Mater.* 274 (1999) 66–77. doi:10.1016/S0022-3115(99)00041-0
+- Yu N, Sickafus KE, Kodali P, Nastasi M. In situ observation of defect growth beyond the irradiated region in yttria-stabilized zirconia induced by 400 keV xenon ion-beam at −90 and 30 °C. LANL report (1996).
