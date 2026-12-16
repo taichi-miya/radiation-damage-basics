@@ -1,0 +1,58 @@
+---
+// イオンビームミキシングの機構の分類。温度依存・化学的性質の効き方・SRIM で扱えるかを並べる。
+// 機構の分け方は Was 2007（§10.2.3–10.2.4）と Nordlund ら 1998 による。
+import Figure from './Figure.astro';
+const rows = [
+	{ n: '反跳ミキシング', d: 1, t: 'よらない', c: 'ほとんど効かない', s: '入る' },
+	{ n: 'カスケードミキシング', d: 1, t: 'よらない', c: 'ほとんど効かない', s: '入る' },
+	{ n: '熱スパイクミキシング', d: 0, t: 'ほとんどよらない', c: '効く（混合熱・凝集エネルギー）', s: '入らない' },
+	{ n: '照射促進拡散（RED）', d: 0, t: 'アレニウス型で増える', c: '効く', s: '入らない' },
+];
+const Y0 = 62, H = 40;
+---
+<Figure caption="イオンビームミキシングの機構の分類。弾道的ミキシングは、衝突による運動量の受け渡しだけで原子が動く混合で、反跳ミキシングとカスケードミキシングに分かれる。熱スパイクミキシングは物質の化学的な性質（混合熱や凝集エネルギー）の影響を受け、照射促進拡散（RED）はさらに温度とともに増える。右の 3 列は、照射温度への依存、物質の化学的な性質の効き方、SRIM の計算に入るかどうか。" source="Was 2007（§10.2.3–10.2.4）と Nordlund ら 1998 をもとに作成。SRIM の列は SRIM の計算の前提（二体衝突の近似、0 K の標的）による。" wide>
+	<svg viewBox="0 0 770 230" class="rd-imt" role="img" aria-label="イオンビームミキシングの機構の分類">
+		<text x="415" y="22" class="hd">照射温度</text>
+		<text x="565" y="22" class="hd">化学的な性質</text>
+		<text x="720" y="22" class="hd">SRIM</text>
+		<rect x="6" y={Y0 + 2 * H - 28} width="150" height="30" rx="3" class="root" />
+		<text x="81" y={Y0 + 2 * H - 8} class="rt">イオンビームミキシング</text>
+		<line x1="156" x2="168" y1={Y0 + 2 * H - 13} y2={Y0 + 2 * H - 13} class="ln" />
+		<line x1="168" x2="168" y1={Y0 + 0.5 * H - 13} y2={Y0 + 3 * H - 13} class="ln" />
+		<line x1="168" x2="178" y1={Y0 + 0.5 * H - 13} y2={Y0 + 0.5 * H - 13} class="ln" />
+		<text x="182" y={Y0 + 0.5 * H - 9} class="mid">弾道的</text>
+		<line x1="226" x2="236" y1={Y0 + 0.5 * H - 13} y2={Y0 + 0.5 * H - 13} class="ln" />
+		<line x1="236" x2="236" y1={Y0 - 13} y2={Y0 + H - 13} class="ln" />
+		{rows.map((r, i) => {
+			const y = Y0 + i * H;
+			const x0 = r.d ? 236 : 168;
+			return (
+				<g>
+					<line x1={x0} x2={x0 + 10} y1={y - 13} y2={y - 13} class="ln" />
+					<text x={x0 + 14} y={y - 9} class="nm">{r.n}</text>
+					<text x="415" y={y - 9} class="v">{r.t}</text>
+					<text x="565" y={y - 9} class="v">{r.c}</text>
+					<text x="720" y={y - 9} class={`v ${r.s === '入る' ? 'yes' : ''}`}>{r.s}</text>
+					{i < rows.length - 1 && <line x1="170" x2="762" y1={y + 7} y2={y + 7} class="sep" />}
+				</g>
+			);
+		})}
+		<path d={`M296,${Y0 - 30} v${3 * H - 8}`} class="br" />
+		<text x="12" y="218" class="note">照射中にだけ起こり、温度によらない（athermal）のは、反跳・カスケード・熱スパイクの 3 つ。</text>
+	</svg>
+</Figure>
+
+<style>
+	.rd-imt { width: 100%; height: auto; font-family: inherit; }
+	.hd { fill: var(--sl-color-gray-3); font-size: 12px; text-anchor: middle; }
+	.root { fill: color-mix(in srgb, var(--sl-color-text-accent) 8%, transparent); stroke: var(--sl-color-text-accent); stroke-width: 1; }
+	.rt { fill: var(--sl-color-white); font-size: 12.5px; text-anchor: middle; }
+	.ln { stroke: var(--sl-color-gray-3); stroke-width: 1; fill: none; }
+	.mid { fill: var(--sl-color-text-accent); font-size: 12.5px; }
+	.nm { fill: var(--sl-color-white); font-size: 12.5px; }
+	.v { fill: var(--sl-color-gray-2); font-size: 12px; text-anchor: middle; }
+	.v.yes { fill: var(--sl-color-text-accent); }
+	.sep { stroke: var(--sl-color-gray-6); stroke-width: 1; }
+	.br { stroke: none; }
+	.note { fill: var(--sl-color-gray-3); font-size: 12px; }
+</style>

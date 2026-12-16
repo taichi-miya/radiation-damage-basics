@@ -3,7 +3,8 @@ title: はじき出しとカスケード｜E_d・NRT・dpa と、残る欠陥の
 description: 原子がはじき出される条件（はじき出しエネルギー E_d）、はじき出し数を見積もる Kinchin–Pease と NRT の式、dpa の意味、カスケードの 4 つの段階と、金属のカスケードで残る欠陥が NRT の 1〜3 割程度にとどまる理由がわかります。
 status: review
 sources:
-  - 'Was GS. Fundamentals of Radiation Materials Science: Metals and Alloys. Springer (2007), Ch. 2–3. ISBN 978-3-540-49471-3'
+  - 'Was GS. Fundamentals of Radiation Materials Science: Metals and Alloys. Springer (2007), Ch. 2–3, 10. ISBN 978-3-540-49471-3'
+  - 'Nordlund K, Ghaly M, Averback RS. Mechanisms of ion beam mixing in metals and semiconductors. J. Appl. Phys. 83 (1998) 1238–1246. doi:10.1063/1.366821'
   - 'Kinchin GH, Pease RS. Rep. Prog. Phys. 18 (1955) 1–51. doi:10.1088/0034-4885/18/1/301'
   - 'Norgett MJ, Robinson MT, Torrens IM. Nucl. Eng. Des. 33 (1975) 50–54. doi:10.1016/0029-5493(75)90035-7'
   - 'Nordlund K et al. Nat. Commun. 9 (2018) 1084. doi:10.1038/s41467-018-03415-5'
@@ -13,6 +14,8 @@ sidebar:
 ---
 
 import DisplacementCurve from '../../../components/figures/DisplacementCurve.astro';
+import IonMixingTree from '../../../components/figures/IonMixingTree.astro';
+import MixingArrhenius from '../../../components/figures/MixingArrhenius.astro';
 
 <div class="rd-summary">
 
@@ -24,6 +27,7 @@ import DisplacementCurve from '../../../components/figures/DisplacementCurve.ast
 - **dpa**：その数を原子 1 個あたりにした値。「はじき出された回数」の目安で、照射後に残る欠陥の数ではない。
 - **カスケード**：エネルギーの大きい PKA は、原子が密にはじき出されたカスケードをつくり、その中で空孔と格子間原子の多くがすぐに再結合する。
 - **残る欠陥**：金属のエネルギーの大きいカスケードでは、NRT の値の 1〜3 割程度。
+- **イオンビームミキシング**：カスケードで原子が動くので、物質の境目が混ざる。衝突だけによる弾道的ミキシング、熱スパイク、照射促進拡散の 3 つの機構がある。
 
 </div>
 
@@ -136,9 +140,60 @@ $$
 
 Nordlund らが係数を示したのは、Fe、Cu、Ni、Pd、Pt、W の 6 つの金属です。セラミックスでは、元素ごとに $E_d$ が違い、欠陥が電荷を持ち、副格子の違う欠陥どうしは再結合しにくいなど、金属と事情が違います。そのため、金属の生き残りの割合をそのまま当てはめることはできません。また、異なる種類の原子が互いの位置に入れ替わった欠陥（アンチサイト欠陥）がたまると、結晶の秩序が失われて非晶質になることがあります。規則合金の Ni₃Al でも、MD の計算でアンチサイト欠陥が多くできることが示されています（Was 2007, §3.6）。セラミックスでは、SiC のような共有結合の強い材料や、複合酸化物の陽イオンどうしでアンチサイト欠陥ができやすく、イオン結合の強い MgO のような材料で陽イオンと陰イオンが入れ替わることは、電気的な反発が大きいのでほとんどありません。セラミックスの非晶質化は第Ⅲ部の「非晶質化」で扱います。
 
+## イオンビームミキシング
+
+カスケードの中では、多くの原子が元の位置から動きます。そのため、異なる物質の境目（界面）にイオンを当てると、境目の原子が混ざって、境目がぼやけていきます。照射によって原子が混ざる現象をまとめてイオンビームミキシング（ion beam mixing）と呼びます（Nordlund ら 1998）。多層膜を混ぜて均一にしたり、合金や化合物をつくったりする加工法の名前としても使われます（Was 2007, §10.2.4）。この名前は原因を問わず、次の機構をすべて含みます。
+
+<IonMixingTree />
+
+### 弾道的ミキシング
+
+衝突による運動量の受け渡しだけで原子が動く混合を、弾道的ミキシング（ballistic mixing）と呼びます。衝突の力学だけで決まるので、物質の化学的な性質や温度には、ほとんど左右されません。弾道的ミキシングは次の 2 つに分けられます。
+
+- **反跳ミキシング（recoil mixing）**：入射イオンが標的の原子を直接はじき飛ばして混ぜる。イオンの運動量を受け継ぐので、原子はビームの向き（前方）に、比較的遠くまで動く。ただし起こる回数は少ない。合金では軽い元素ほど深い側へ運ばれやすい。この正味の運搬を反跳注入（recoil implantation）と呼ぶ（Was 2007, §10.2.3）。そのため、反跳ミキシングでは、境目が深い側へずれるような、向きのある変化になる。
+- **カスケードミキシング（cascade mixing）**：カスケードの中で、エネルギーの低い二次、三次の反跳原子がたくさん生じて混ぜる。衝突を重ねるうちに向きがそろわなくなるので、原子は酔歩（ランダムウォーク）のように、向きによらず広がる。そのため、境目は両側へ対称にぼやける。エネルギーの大きいカスケードでは、原子の移動のほとんどがこちらになる（Was 2007, §10.2.4）。
+
+カスケードミキシングは拡散と同じ形で表せます。原子 1 個の移動距離の 2 乗平均を $R^2$、はじき出しの速さを $F$（dpa/s）とすると、実効的な拡散係数は $D^* = R^2 F/6$ です。$F$ を Kinchin–Pease の考え方で見積もると、次の式になります（Was 2007, Eq. 10.44）。
+
+$$
+D^* \approx \frac{R^2\,\phi\,(dE/dx)_n}{12\,E_d\,N}
+$$
+
+$\phi$ はイオンの束（ions/(cm²·s)）、$(dE/dx)_n$ は核的阻止能による深さあたりのエネルギー損失、$E_d$ ははじき出しエネルギー、$N$ は原子の数密度です。$D^*$ に照射の時間 $t$ を掛けると、$\phi t$（照射量）が現れます。そのため、境目の広がりの 2 乗（$4D^*t$）は照射量に比例し、広がりの幅そのものは照射量の平方根に比例します。核的阻止能の大きい重いイオンほど、同じ照射量でよく混ざります。分子動力学の計算によると、原子の移動距離の 2 乗平均は、フレンケル対 1 個あたり最近接距離の 2 乗の約 30 倍です。これは、1 dpa の照射で鋭い境目が原子面 5 枚ほど広がることに当たります（Was 2007, §10.2.4）。
+
+### 熱スパイクミキシング
+
+衝突だけで考えると同じくらい混ざるはずの組み合わせでも、実際には混ざり方が大きく違います。たとえば、Cu と Au の組み合わせは Cu と W の組み合わせより 1 桁多く混ざります。しかも、この差は照射促進拡散（後で述べる RED）が起こらない 77 K の照射でも現れます（Was 2007, §10.2.4）。
+
+この差はカスケードの熱スパイクの段階で説明されます。原子が密に動くカスケードの中心は、短い時間だけ、局所的に融けたような状態になります。その中で原子が拡散して混ざるのが、熱スパイクミキシング（thermal spike mixing）です。この中での原子の飛び移りは、どの原子と隣り合うかで有利・不利が変わるので、でたらめな酔歩ではなくなります。混合熱（$\Delta H_\mathrm{mix}$）が負で混ざりやすい組み合わせほどよく混ざり、凝集エネルギー（$\Delta H_\mathrm{coh}$）の大きさが大きく、原子が強く結合した物質ほど混ざりにくくなります。熱スパイクのモデルから導いた式で混合の速さを規格化すると、2 つの比 $\Delta H_\mathrm{mix}/\Delta H_\mathrm{coh}$ とよく相関しました（Was 2007, §10.2.4）。
+
+分子動力学の計算では、非晶質の物質は、同じ元素の結晶より 2 倍以上よく混ざりました。カスケードが冷える段階での局所的な原子の再配置が、この差の原因と考えられています（Nordlund ら 1998）。
+
+### 照射促進拡散（RED）
+
+温度が高いと、照射でできた空孔や格子間原子が動き回り、そのぶん拡散が速くなります。これを照射促進拡散（radiation-enhanced diffusion、RED）と呼びます（[「点欠陥・拡散・反応速度論」](../../basics/04-point-defects-kinetics/)のページ）。照射中の混合の速さは温度によらない弾道的な項と、温度で増える RED の項の和で表せます（Was 2007, Eq. 10.65）。
+
+$$
+D = D_\mathrm{ballistic} + D_\mathrm{rad}\exp\left(-\frac{Q}{kT}\right)
+$$
+
+$Q$ は見かけの活性化エネルギーです。温度とともにアレニウス型（$\exp(-Q/kT)$ の形）に増えることが、温度によらない弾道的ミキシングと見分ける目印になります。ただし、照射しないときの熱拡散もアレニウス型です。RED は熱拡散よりずっと小さい見かけの活性化エネルギーで、より低い温度から増え始めます。たとえば、Nb と Si の 2 層の試料に Si イオンを当てた実験では、高い温度で混合が活性化エネルギー約 0.9 eV のアレニウス型に増え、低い温度では温度によらない一定の値（弾道的ミキシング）に落ち着きました。照射しないときの熱拡散による混合の活性化エネルギーは 2.7 eV でした（Was 2007, §10.2.4）。この式は 2 つの項が入れ替わる温度のまわりを表すもので、RED がアレニウス型になるのも、ある温度の範囲だけです。2 つの項が等しくなる温度 $T_c = Q/[k \ln(D_\mathrm{rad}/D_\mathrm{ballistic})]$ を境に、どちらの機構が主になるかが入れ替わります。
+
+<MixingArrhenius />
+
+### 読むときの注意
+
+- **カスケードミキシングの範囲は文献によって違う**：狭い意味では衝突による弾道的な段階だけを指します。一方で、熱スパイクまで含めて「カスケードの中で起こる混合」全体を指す文献もあります。たとえば Was（2007）の「Cascade (Isotropic, Displacement) Mixing」の節は、混合熱や熱スパイクの効果もその中で扱っています。どちらの意味かを確かめてから読みます。
+- **「組成の混合」は決まった機構の名前ではない**：composition mixing という言葉は、多くの場合、化学的に違う元素どうしが混ざって組成の分布が変わることを指します。同位体や、少量の目印の元素（マーカー）を追って測る「原子が動いた量」と区別するために使われます。化学的に違う元素どうしでは混合熱や偏析が効くので、弾道的ミキシングだけの予測からずれやすくなります。
+- **SRIM で計算できるのは弾道的ミキシングだけ**：SRIM は二体衝突の近似で、0 K の非晶質の標的を扱います（[「SRIM の中身」](../../srim/01-what-is-srim/)のページ）。反跳とカスケードの弾道的な原子の移動は、Full cascade のモードで計算できますが、熱スパイクと RED は入っていません。また、照射で組成が変わっていく効果も入りません。
+- **セラミックスでは**：ここまでの式や相関は、おもに金属と合金で調べられたものです。セラミックスや、金属とセラミックスの境目では、副格子ごとに質量や $E_d$ が違い、電荷のつり合いや境目での化学反応も効くので、そのまま当てはまるとは限りません。
+
+弾道的ミキシングと熱スパイクミキシングは、温度によらず、照射しているあいだだけ起こる（athermal な）原子の組み替えです。この点で、照射しているあいだだけ非晶質の固体が流れる照射誘起流動（[「照射誘起流動・クリープ」](../../ceramics/phenomena/03-radiation-induced-flow/)のページ）と、考え方の近い部分があります。
+
 ## 参考文献
 
-- Was GS. *Fundamentals of Radiation Materials Science: Metals and Alloys*. Springer (2007), Ch. 2 The Displacement of Atoms, Ch. 3 The Damage Cascade. ISBN 978-3-540-49471-3
+- Was GS. *Fundamentals of Radiation Materials Science: Metals and Alloys*. Springer (2007), Ch. 2 The Displacement of Atoms, Ch. 3 The Damage Cascade, Ch. 10 Unique Effects of Ion Irradiation. ISBN 978-3-540-49471-3
 - Kinchin GH, Pease RS. The displacement of atoms in solids by radiation. *Rep. Prog. Phys.* 18 (1955) 1–51. doi:10.1088/0034-4885/18/1/301
 - Norgett MJ, Robinson MT, Torrens IM. A proposed method of calculating displacement dose rates. *Nucl. Eng. Des.* 33 (1975) 50–54. doi:10.1016/0029-5493(75)90035-7
 - Nordlund K, Zinkle SJ, Sand AE, Granberg F, Averback RS, Stoller R, Suzudo T, Malerba L, Banhart F, Weber WJ, Willaime F, Dudarev SL, Simeone D. Improving atomic displacement and replacement calculations with physically realistic damage models. *Nat. Commun.* 9 (2018) 1084. doi:10.1038/s41467-018-03415-5
+- Nordlund K, Ghaly M, Averback RS. Mechanisms of ion beam mixing in metals and semiconductors. *J. Appl. Phys.* 83 (1998) 1238–1246. doi:10.1063/1.366821

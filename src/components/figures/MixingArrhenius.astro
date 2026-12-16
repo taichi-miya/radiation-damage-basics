@@ -1,0 +1,106 @@
+---
+// 照射中の混合の速さ D = D_ballistic + D_rad exp(-Q/kT)（Was 2007, Eq. 10.65）と、
+// 2 つの項が等しくなる温度 Tc = Q / (k ln(D_rad/D_ballistic))（Eq. 10.66）。数値は例。
+import Figure from './Figure.astro';
+---
+<Figure caption="照射中の混合の速さ（実効的な拡散係数 D）を、温度の逆数に対して描いた図（アレニウスプロット）。低い温度では、温度によらない弾道的ミキシングの項（水平の線）が残り、高い温度では照射促進拡散（RED）の項（右下がりの直線）が勝つ。2 つが等しくなる温度 Tc を境に、温度依存が切り替わる。つまみで RED の見かけの活性化エネルギー Q と、2 つの項の前の係数の比を変えられる。実線が 2 つの項の合計。D は弾道の項を 1 とした相対値。" source="Was 2007, Eq. 10.65 と 10.66 から計算。数値は例。" wide>
+	<div class="rd-ma">
+		<div class="row">
+			<label class="sl"><span>RED の活性化エネルギー Q：<b data-o="q">–</b> eV</span><input type="range" data-k="q" min="0.3" max="2" step="0.05" value="0.9" /></label>
+			<label class="sl"><span>係数の比 D<sub>rad</sub>/D<sub>ballistic</sub>：10<sup><b data-o="r">–</b></sup></span><input type="range" data-k="r" min="2" max="10" step="0.5" value="6" /></label>
+		</div>
+		<p class="out" aria-live="polite" data-o="msg"></p>
+		<svg viewBox="0 0 640 300" class="fig" role="img" aria-label="混合の速さのアレニウスプロット">
+			<line x1="70" x2="610" y1="250" y2="250" class="ax" />
+			<line x1="70" x2="70" y1="20" y2="250" class="ax" />
+			<g data-o="xt"></g>
+			<g data-o="yt"></g>
+			<text x="340" y="288" class="lb">1000 / T [K⁻¹]（上の目盛りは温度 [K]）</text>
+			<text x="18" y="135" class="lb" transform="rotate(-90 18 135)">D（相対値）</text>
+			<defs><clipPath id="rdma-clip"><rect x="70" y="20" width="540" height="230" /></clipPath></defs>
+			<g clip-path="url(#rdma-clip)">
+			<path data-o="ball" class="ball" />
+			<path data-o="red" class="red" />
+			<path data-o="sum" class="sum" />
+			</g>
+			<line x1="420" x2="450" y1="60" y2="60" class="sum" /><text x="456" y="64" class="lgd">合計の D</text>
+			<line x1="420" x2="450" y1="80" y2="80" class="ball" /><text x="456" y="84" class="lgd">弾道的ミキシング</text>
+			<line x1="420" x2="450" y1="100" y2="100" class="red" /><text x="456" y="104" class="lgd">照射促進拡散（RED）</text>
+			<line data-o="tc" y1="20" y2="250" class="tc" />
+			<text data-o="tcl" y="16" class="tcl">Tc</text>
+		</svg>
+	</div>
+</Figure>
+
+<script>
+	const k = 8.617e-5, X0 = 0.5, X1 = 5, L = 70, R = 610, T = 20, B = 250, LY0 = -2, LY1 = 4;
+	const px = (x: number) => L + ((x - X0) / (X1 - X0)) * (R - L);
+	const py = (ly: number) => B - ((Math.min(Math.max(ly, LY0 - 3), LY1 + 3) - LY0) / (LY1 - LY0)) * (B - T);
+	for (const root of document.querySelectorAll<HTMLElement>('.rd-ma')) {
+		const q = (s: string) => Number(root.querySelector<HTMLInputElement>(`[data-k="${s}"]`)!.value);
+		const o = (s: string) => root.querySelector<SVGElement & HTMLElement>(`[data-o="${s}"]`)!;
+		const svgns = 'http://www.w3.org/2000/svg';
+		const tick = (g: Element, x1: number, y1: number, txt: string, anchor: string, x2: number, y2: number) => {
+			const l = document.createElementNS(svgns, 'line');
+			l.setAttribute('x1', String(x1)); l.setAttribute('y1', String(y1)); l.setAttribute('x2', String(x2)); l.setAttribute('y2', String(y2)); l.setAttribute('class', 'ax');
+			const t = document.createElementNS(svgns, 'text');
+			t.setAttribute('x', String(anchor === 'end' ? x1 - 6 : x1)); t.setAttribute('y', String(anchor === 'end' ? y1 + 4 : y1 + 16));
+			t.setAttribute('class', `tk ${anchor}`); t.textContent = txt;
+			g.append(l, t);
+		};
+		const xt = o('xt'), yt = o('yt');
+		for (let x = 1; x <= 5; x++) tick(xt, px(x), B, String(x), 'middle', px(x), B + 5);
+		for (const tk of [300, 500, 1000]) {
+			const t = document.createElementNS(svgns, 'text');
+			t.setAttribute('x', String(px(1000 / tk))); t.setAttribute('y', '14'); t.setAttribute('class', 'tk middle'); t.textContent = `${tk} K`;
+			xt.append(t);
+		}
+		for (let ly = LY0; ly <= LY1; ly++) tick(yt, L, py(ly), `10^${ly}`.replace('10^0', '1').replace('10^1', '10'), 'end', L - 5, py(ly));
+		const run = () => {
+			const Q = q('q'), lr = q('r');
+			o('q').textContent = Q.toFixed(2); o('r').textContent = lr.toFixed(1);
+			const pts = (f: (x: number) => number) => {
+				let d = '';
+				for (let i = 0; i <= 200; i++) {
+					const x = X0 + ((X1 - X0) * i) / 200;
+					d += `${i ? 'L' : 'M'}${px(x).toFixed(1)},${py(f(x)).toFixed(1)}`;
+				}
+				return d;
+			};
+			const lred = (x: number) => lr - (Q / k) * (x / 1000) / Math.LN10;
+			o('ball').setAttribute('d', pts(() => 0));
+			o('red').setAttribute('d', pts(lred));
+			o('sum').setAttribute('d', pts((x) => Math.log10(1 + 10 ** lred(x))));
+			const Tc = Q / (k * lr * Math.LN10);
+			const xc = 1000 / Tc;
+			const vis = xc >= X0 && xc <= X1;
+			o('tc').setAttribute('x1', String(px(xc))); o('tc').setAttribute('x2', String(px(xc)));
+			o('tc').style.display = vis ? '' : 'none';
+			o('tcl').setAttribute('x', String(px(xc) + 4)); o('tcl').style.display = vis ? '' : 'none';
+			o('msg').textContent = `Tc ≈ ${Math.round(Tc)} K（${Math.round(Tc - 273)} °C）。これより低い温度では弾道的ミキシングが、高い温度では RED が混合の大部分を占める。`;
+		};
+		root.addEventListener('input', run);
+		run();
+	}
+</script>
+
+<style>
+	.rd-ma { width: 100%; max-width: 44rem; font-size: var(--sl-text-sm); }
+	.row { display: flex; flex-wrap: wrap; gap: 0.6rem 1.25rem; }
+	.sl { flex: 1; min-width: 13rem; display: flex; flex-direction: column; gap: 0.3rem; color: var(--sl-color-gray-2); }
+	.sl input { accent-color: var(--sl-color-text-accent); }
+	.sl b { color: var(--sl-color-white); font-variant-numeric: tabular-nums; }
+	.out { margin: 0.5rem 0 0; color: var(--sl-color-gray-2); }
+	.fig { width: 100%; height: auto; margin-top: 0.4rem; font-family: inherit; }
+	.fig :global(.ax) { stroke: var(--sl-color-gray-3); stroke-width: 1; }
+	.fig :global(.tk) { fill: var(--sl-color-gray-3); font-size: 12px; }
+	.fig :global(.tk.middle) { text-anchor: middle; }
+	.fig :global(.tk.end) { text-anchor: end; }
+	.lb { fill: var(--sl-color-gray-2); font-size: 13px; text-anchor: middle; }
+	.ball { stroke: var(--sl-color-gray-3); stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+	.red { stroke: var(--sl-color-gray-3); stroke-width: 1.5; stroke-dasharray: 2 3; fill: none; }
+	.sum { stroke: var(--sl-color-text-accent); stroke-width: 2.5; fill: none; }
+	.tc { stroke: var(--sl-color-gray-4); stroke-width: 1; }
+	.lgd { fill: var(--sl-color-gray-2); font-size: 12px; }
+	.tcl { fill: var(--sl-color-gray-2); font-size: 12px; }
+</style>
