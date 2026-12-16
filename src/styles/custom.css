@@ -56,3 +56,13 @@ h1#_top { font-size: clamp(1.6rem, 2.6vw, 2.1rem); line-height: 1.4; }
 	color: var(--sl-color-text-accent);
 	border: 1px solid var(--sl-color-text-accent);
 }
+
+/* 右の目次（このページの見出し）：余った幅を全部取らせず、15rem に固定。空いた分は本文の左右の余白に回す */
+@media (min-width: 72rem) {
+	.right-sidebar-container { width: 15rem !important; }
+	.right-sidebar { width: 15rem !important; }
+	[data-has-sidebar][data-has-toc] .main-pane {
+		width: calc(100% - 15rem) !important;
+		--sl-content-margin-inline: auto;
+	}
+}
