@@ -19,7 +19,7 @@ sidebar:
 
 ## 出力ファイルの一覧
 
-出力ファイルは SRIM のフォルダの中の `SRIM Outputs` に書き出されます（Ziegler ら 2008, Ch. 9）。深さ方向の分布を表すファイルは、標的（または Viewing Window で指定した深さの範囲）を **100 等分した区間（ビン）** ごとの値が並んでいます。
+説明書では、出力ファイルは SRIM のフォルダの中の `SRIM Outputs` に書き出されます（Ziegler ら 2008, Ch. 9）。TRIM.exe を自動実行で直接動かしたときは、主な 8 つのファイルが TRIM.exe と同じフォルダに出ることもあります（「インストールと最初の計算」のページ）。深さ方向の分布を表すファイルは、標的（または Viewing Window で指定した深さの範囲）を **100 等分した区間（ビン）** ごとの値が並んでいます。
 
 | ファイル | 中身 | 単位 | 主な使い道 |
 |---|---|---|---|
@@ -106,6 +106,6 @@ TDATA.txt にはイオン・標的・E_d などの計算の条件が書かれて
 
 ## 参考文献
 
-- Ziegler JF, Biersack JP, Ziegler MD. *SRIM – The Stopping and Range of Ions in Matter*. SRIM Co. (2008), Ch. 8 TRIM Input and Output, Ch. 9 TRIM Output Files.
+- Ziegler JF, Biersack JP, Ziegler MD. *SRIM – The Stopping and Range of Ions in Matter*. SRIM Co. (2008), Ch. 8 TRIM – Setup and Input, Ch. 9 TRIM Output Files.
 - Stoller RE, Toloczko MB, Was GS, Certain AG, Dwaraknath S, Garner FA. On the use of SRIM for computing radiation damage exposure. *Nucl. Instrum. Methods Phys. Res. B* 310 (2013) 75–80. doi:10.1016/j.nimb.2013.05.008
 - Stoller RE et al. Erratum. *Nucl. Instrum. Methods Phys. Res. B* 459 (2019) 196–197. doi:10.1016/j.nimb.2019.08.015

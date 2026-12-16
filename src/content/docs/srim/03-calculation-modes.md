@@ -5,7 +5,7 @@ status: review
 banner:
   content: このページは確認中です（Claude が出典と照合済み・著者の確認前）。誤りに気づいたら GitHub の Issue で教えてください。
 sources:
-  - 'Ziegler JF, Biersack JP, Ziegler MD. SRIM – The Stopping and Range of Ions in Matter, SRIM Co. (2008), Ch. 8 TRIM Input and Output'
+  - 'Ziegler JF, Biersack JP, Ziegler MD. SRIM – The Stopping and Range of Ions in Matter, SRIM Co. (2008), Ch. 8 TRIM – Setup and Input'
   - 'Stoller RE et al. Nucl. Instrum. Methods Phys. Res. B 310 (2013) 75–80. doi:10.1016/j.nimb.2013.05.008'
   - 'Stoller RE et al. Erratum. Nucl. Instrum. Methods Phys. Res. B 459 (2019) 196–197. doi:10.1016/j.nimb.2019.08.015'
   - 'Norgett MJ, Robinson MT, Torrens IM. Nucl. Eng. Des. 33 (1975) 50–54. doi:10.1016/0029-5493(75)90035-7'
@@ -93,7 +93,7 @@ SRIM のバージョン、計算モード（K-P quick か Full cascade か）、
 
 ## 参考文献
 
-- Ziegler JF, Biersack JP, Ziegler MD. *SRIM – The Stopping and Range of Ions in Matter*. SRIM Co. (2008), Ch. 8 TRIM Input and Output.
+- Ziegler JF, Biersack JP, Ziegler MD. *SRIM – The Stopping and Range of Ions in Matter*. SRIM Co. (2008), Ch. 8 TRIM – Setup and Input.
 - Stoller RE, Toloczko MB, Was GS, Certain AG, Dwaraknath S, Garner FA. On the use of SRIM for computing radiation damage exposure. *Nucl. Instrum. Methods Phys. Res. B* 310 (2013) 75–80. doi:10.1016/j.nimb.2013.05.008
 - Stoller RE et al. Erratum to "On the use of SRIM for computing radiation damage exposure". *Nucl. Instrum. Methods Phys. Res. B* 459 (2019) 196–197. doi:10.1016/j.nimb.2019.08.015
 - Norgett MJ, Robinson MT, Torrens IM. A proposed method of calculating displacement dose rates. *Nucl. Eng. Des.* 33 (1975) 50–54. doi:10.1016/0029-5493(75)90035-7
