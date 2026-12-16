@@ -1,0 +1,61 @@
+---
+// 中性子照射した CVD SiC の強度（照射前に対する比）を、いくつかの研究の値から並べた図。
+// Snead ら 2007 の Table 8（Newsome、Katoh、Byun のワイブル特性強度）と Katoh ら 2011（平均強度）。
+import Figure from './Figure.astro';
+const sets = [
+	{ n: 'Newsome（曲げ、1.5〜4.6 dpa）', s: 'circle', p: [[300, 618 / 450], [500, 578 / 450], [800, 592 / 450]] },
+	{ n: 'Katoh（曲げ、6.0〜7.7 dpa）', s: 'square', p: [[300, 463 / 366], [500, 648 / 366], [800, 627 / 366]] },
+	{ n: 'Byun（管の内圧、1.9〜4.2 dpa）', s: 'tri', p: [[1020, 369 / 316], [1020, 365 / 316], [1280, 377 / 316]] },
+	{ n: 'Katoh ら 2011（曲げ、27.8 dpa、平均）', s: 'diamond', p: [[300, 506 / 514]] },
+];
+const L = 60, R = 600, B = 230, T = 20;
+const x = (t: number) => L + (t / 1400) * (R - L);
+const y = (v: number) => B - ((v - 0.6) / (1.9 - 0.6)) * (B - T);
+const mark = (s: string, cx: number, cy: number) => {
+	const r = 6;
+	if (s === 'square') return `M${cx - r + 1},${cy - r + 1}h${2 * r - 2}v${2 * r - 2}h${-(2 * r - 2)}Z`;
+	if (s === 'tri') return `M${cx},${cy - r}L${cx + r},${cy + r - 1}L${cx - r},${cy + r - 1}Z`;
+	if (s === 'diamond') return `M${cx},${cy - r}L${cx + r},${cy}L${cx},${cy + r}L${cx - r},${cy}Z`;
+	return `M${cx - r},${cy}a${r},${r} 0 1,0 ${2 * r},0a${r},${r} 0 1,0 ${-2 * r},0`;
+};
+---
+<Figure caption="中性子照射した CVD SiC の強度を、照射前に対する比で示した図。573〜1553 K（300〜1280 °C）、数 dpa の照射では、強度は下がらず、むしろ約 1.2〜1.8 倍に上がった。300 °C で 27.8 dpa まで照射しても、平均強度はほぼ変わらなかった。ただし、強度のばらつきを表すワイブル係数は、ほとんどの条件で下がった（ばらつきが大きくなる）。曲げと管の内圧では試験のしかたが違うので、細かな大小は比べられない。" source="Snead ら 2007（Table 8。Newsome、Katoh、Byun のワイブル特性強度）と Katoh ら 2011（平均強度）の値から作成。" wide>
+	<svg viewBox="0 0 640 300" class="rd-ss" role="img" aria-label="中性子照射した CVD SiC の強度の比と照射温度">
+		{[0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8].map((v) => (
+			<g>
+				<line x1={L - 5} x2={L} y1={y(v)} y2={y(v)} class="ax" />
+				<text x={L - 9} y={y(v) + 4} class="tk end">{v.toFixed(1)}</text>
+			</g>
+		))}
+		<line x1={L} x2={R} y1={y(1)} y2={y(1)} class="one" />
+		<line x1={L} x2={L} y1={T} y2={B} class="ax" />
+		<line x1={L} x2={R} y1={B} y2={B} class="ax" />
+		{[0, 200, 400, 600, 800, 1000, 1200, 1400].map((t) => (
+			<g>
+				<line x1={x(t)} x2={x(t)} y1={B} y2={B + 5} class="ax" />
+				<text x={x(t)} y={B + 19} class="tk">{t}</text>
+			</g>
+		))}
+		<text x={(L + R) / 2} y={B + 38} class="lb">照射温度 [°C]</text>
+		<text x="14" y={(T + B) / 2} class="lb" transform={`rotate(-90 14 ${(T + B) / 2})`}>照射後の強度 / 照射前の強度</text>
+		{sets.map((s) => s.p.map(([t, v]) => <path d={mark(s.s, x(t), y(v))} class={`m ${s.s}`} />))}
+		{sets.map((s, i) => (
+			<g>
+				<path d={mark(s.s, 380, 160 + i * 18)} class={`m ${s.s}`} />
+				<text x="392" y={164 + i * 18} class="lg">{s.n}</text>
+			</g>
+		))}
+	</svg>
+</Figure>
+
+<style>
+	.rd-ss { width: 100%; height: auto; font-family: inherit; }
+	.ax { stroke: var(--sl-color-gray-3); stroke-width: 1; }
+	.one { stroke: var(--sl-color-gray-4); stroke-width: 1; stroke-dasharray: 4 4; }
+	.tk { fill: var(--sl-color-gray-3); font-size: 12px; text-anchor: middle; }
+	.tk.end { text-anchor: end; }
+	.lb { fill: var(--sl-color-gray-2); font-size: 13px; text-anchor: middle; }
+	.lg { fill: var(--sl-color-gray-2); font-size: 12px; }
+	.m { stroke: var(--sl-color-text-accent); stroke-width: 1.5; fill: none; }
+	.m.square, .m.diamond { fill: color-mix(in srgb, var(--sl-color-text-accent) 45%, transparent); }
+</style>

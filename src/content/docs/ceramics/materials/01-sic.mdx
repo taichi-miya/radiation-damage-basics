@@ -1,0 +1,114 @@
+---
+title: SiC（炭化ケイ素）｜照射に強いセラミックスの代表
+description: 原子力で最もよく調べられたセラミックスの SiC について、結晶と用途、照射温度で変わる照射の効き方（非晶質化、点欠陥による膨張、ボイド膨張）、膨張と熱伝導率の飽和、強度・弾性率・照射クリープ、SiC/SiC 複合材料と繊維の歴史の順に説明します。
+status: review
+sources:
+  - 'Snead LL, Nozawa T, Katoh Y, Byun TS, Kondo S, Petti DA. Handbook of SiC properties for fuel performance modeling. J. Nucl. Mater. 371 (2007) 329–377. doi:10.1016/j.jnucmat.2007.05.016'
+  - 'Katoh Y, Snead LL. Silicon carbide and its composites for nuclear applications – Historical overview. J. Nucl. Mater. 526 (2019) 151849. doi:10.1016/j.jnucmat.2019.151849'
+  - 'Katoh Y, Nozawa T, Snead LL, Ozawa K, Tanigawa H. Stability of SiC and its composites at high neutron fluence. J. Nucl. Mater. 417 (2011) 400–405. doi:10.1016/j.jnucmat.2010.12.088'
+  - 'Kondo S, Katoh Y, Snead LL. Cavity swelling and dislocation evolution in SiC at very high temperatures. J. Nucl. Mater. 386–388 (2009) 222–226. doi:10.1016/j.jnucmat.2008.12.095'
+  - 'Parish CM, Koyanagi T, Kondo S, Katoh Y. Irradiation-induced β to α SiC transformation at low temperature. Sci. Rep. 7 (2017) 1198. doi:10.1038/s41598-017-01395-y'
+  - 'Ozawa K, Nozawa T, Katoh Y, Hinoki T, Kohyama A. Mechanical properties of advanced SiC/SiC composites after neutron irradiation. J. Nucl. Mater. 367–370 (2007) 713–718. doi:10.1016/j.jnucmat.2007.03.033'
+  - 'Kondo S, Hinoki T, Nonaka M, Ozawa K. Irradiation-induced shrinkage of highly crystalline SiC fibers. Acta Mater. 83 (2015) 1–9. doi:10.1016/j.actamat.2014.07.057'
+  - 'Nozawa T ほか. Japanese activities of the R&D on silicon carbide composites in the broader approach period and beyond. J. Nucl. Mater. 511 (2018) 582–590. doi:10.1016/j.jnucmat.2018.05.045'
+sidebar:
+  label: SiC
+  order: 1
+---
+
+import PaperFigure from '../../../../components/figures/PaperFigure.astro';
+import SicRegimeMap from '../../../../components/figures/SicRegimeMap.astro';
+import SicStrength from '../../../../components/figures/SicStrength.astro';
+
+<div class="rd-summary">
+
+<p class="rd-summary-title">このページの要点</p>
+
+SiC は原子力で使うセラミックスの中で、照射の影響が最もよく調べられた材料です。高純度の SiC は照射に強く、照射の効き方は照射温度で大きく変わります。
+
+- **温度で変わる効き方**：約 150 °C より下では非晶質になりやすく、約 150〜1000 °C では点欠陥で少し膨らんで飽和し、約 1400 °C より上ではボイドができて膨らみ続ける。
+- **飽和**：約 150〜1000 °C では、膨張と熱伝導率の低下は数 dpa で飽和し、30〜40 dpa まで照射しても変わらない。
+- **強度**：高純度の SiC の強度は、照射で下がらず、むしろ上がることが多い。弾性率は膨張に比例して少し下がる。
+- **純度が大事**：焼結の助剤や余分な Si を含む SiC は、照射で大きく劣化する。
+- **複合材料**：SiC の繊維で強くした SiC/SiC 複合材料は、繊維を高純度の結晶にした第 3 世代から、照射に強くなった。
+
+</div>
+
+## SiC とは
+
+SiC はケイ素（Si）と炭素（C）が 1 対 1 で強く共有結合した化合物です。Si と C がそれぞれ 4 つの相手と結合した四面体が基本の単位で、その積み重なり方の違う多くの結晶構造（ポリタイプ）があります。立方晶の 3C 型を β-SiC、それ以外の 4H 型や 6H 型などをまとめて α-SiC と呼びます。原子力では、向きによって性質が変わらない 3C 型を、化学気相成長（CVD）で高い純度につくって使うのがふつうです（Snead ら 2007）。
+
+SiC は高温でも強く、熱をよく伝える材料です。原子力では、次のような使い道が考えられています。
+
+- **TRISO 燃料粒子**：高温ガス炉の燃料粒子を包む、厚さ約 35 µm の SiC の層。核分裂でできるガスを閉じ込める小さな圧力容器の役目をする（Snead ら 2007; Katoh・Snead 2019）。
+- **軽水炉の燃料被覆管**：事故に強い燃料（事故耐性燃料）の被覆管。福島第一原子力発電所の事故のあと、開発が本格化した（Katoh・Snead 2019）。
+- **核融合炉のブランケット**：液体の Pb-Li の流路に入れる部品（流路インサート）や、構造材料（Nozawa ら 2018）。
+
+SiC は化合物なので、Si と C の 2 つの副格子があり、はじき出しエネルギー $E_d$ も Si と C で違います。C の $E_d$ は 6H 型の SiC への電子線の実験から 21.8 eV と測られています（「はじき出しとカスケード」のページ）。
+
+## 照射温度で変わる照射の効き方
+
+SiC の照射の効き方は照射温度で大きく変わります。点欠陥が動けるかどうかが温度で決まるためです。照射したあとに温めて欠陥が消える（回復する）温度から、SiC の点欠陥は、C の格子間原子が約 150 °C、Si の格子間原子が約 300〜350 °C、Si の空孔が約 750〜900 °C、C の空孔が約 1400 °C より上で動き出すと考えられています（Katoh・Snead 2019）。
+
+<SicRegimeMap />
+
+- **約 150 °C より下**：点欠陥がほとんど動けず、照射量が増えると非晶質になります。非晶質の SiC は 10% 以上も膨らみます（Snead ら 2007）。境目の温度は照射速度で変わり、損傷速度の低い中性子照射では、より低くなります。
+- **約 150〜1000 °C**：格子間原子は動けますが、空孔は動きにくい（C の空孔は動けない）温度です。電子顕微鏡では、格子間原子が集まった小さな欠陥の集まり（ブラックスポット）が見えます。膨張の多くは、見えないほど小さな点欠陥や欠陥の集まりが格子をひずませることによります。この膨張は数 dpa で飽和し、照射温度が高いほど小さくなります。たとえば 200 °C の膨張は 800 °C の約 5 倍です（Snead ら 2007）。
+- **約 1000〜1400 °C**：格子間原子の集まりがフランクループ（Si と C の原子の層が 1 対よけいにはさまった転位のループ）に育ちます。空孔も集まり始め、膨張は飽和しなくなります（Snead ら 2007; Katoh・Snead 2019）。
+- **約 1400 °C より上**：空孔がよく動き、ボイドができて膨らみ続けます。Kondo ら（2009）は高純度の CVD SiC を 1050〜1460 °C で最大 9.6 dpa まで中性子照射しました。1300 °C まではボイドによる膨張は 0.01% 未満でしたが、1400 °C を超えると目に見えて増え、1460 °C、9.6 dpa で 0.25% になりました。
+
+<PaperFigure src="parish2017_fig1.jpg" alt="中性子照射した SiC の電子顕微鏡写真。三角形のフランクループと、多角形のボイドが写っている" caption="約 1440 °C で 9 dpa まで中性子照射した 3C 型の SiC の走査透過電子顕微鏡（STEM）写真。(a) 明視野像、(b)(c) 暗視野像、(d) 電子線の回折像。黄色の矢印はフランクループ、赤い矢印は多面体のボイド、青い矢印は別の相（α-SiC になり始めた部分）を指す。目盛りは 50 nm。" source="Parish CM, Koyanagi T, Kondo S, Katoh Y. Sci. Rep. 7 (2017) 1198, Fig. 1. doi:10.1038/s41598-017-01395-y" changes="図をそのまま掲載" />
+
+Parish ら（2017）は、この写真の試料で、3C 型が六方晶の α-SiC に変わり始めていることも見つけました。ふつうは 2000 °C 以上でしか起こらない変化で、フランクループがそのきっかけになっていると考えられています。
+
+## 膨張と熱伝導率の飽和
+
+約 150〜1000 °C の膨張と熱伝導率の低下は、どちらも点欠陥がたまって起こるので、似た照射量で飽和します。高純度の SiC の熱伝導率は、室温で 300 W/(m·K) を超えることがあります（Snead ら 2007）。これが、300 °C と 650 °C で約 28 dpa まで照射すると、室温で測ってそれぞれ約 9.4 と 12.7 W/(m·K) まで下がりました（Katoh ら 2011）。ただし、熱伝導率はもともと温度が高いほど低いので、高温で使うときの下がり方は、室温で測ったときほど大きくはありません。膨張と熱伝導率の低下のしくみは、「照射誘起膨張」と「熱伝導の低下」のページで扱います。
+
+数 dpa での飽和が本当の飽和かどうかは、長いあいだ確かめられていませんでした。Katoh ら（2011）は、CVD SiC を 300 °C と 650 °C で約 28 dpa、SiC/SiC 複合材料を 800 °C で約 41 dpa まで中性子照射しました。膨張、熱伝導率、弾性率は、数 dpa で飽和したあと、それ以上変わりませんでした。
+
+## 強度・弾性率・照射クリープ
+
+高純度の CVD SiC の強度は、中性子照射で下がりません。300〜1280 °C、数 dpa の照射では、むしろ 1.2〜1.8 倍（管の内圧の試験では約 1.2 倍）に上がりました（Snead ら 2007）。300 °C で 27.8 dpa まで照射しても、平均の曲げ強度は 514 MPa から 506 MPa で、ほとんど変わりませんでした（Katoh ら 2011）。
+
+<SicStrength />
+
+ただし、強度のばらつきは大きくなることが多く、ばらつきを表すワイブル係数は、ほとんどの条件で下がりました（Snead ら 2007）。脆い材料の設計では平均の強度だけでなく、弱いほうの強度の分布も大事です。
+
+弾性率は、点欠陥による膨張にともなって下がります。Snead ら（2007）は、点欠陥で膨らむ温度（約 1000 °C より下で、非晶質にならない温度）の照射について、体積の膨張率を $\Delta V/V_0$（比で表す）として、室温の弾性率を $E = E_0 (1 - 6.974\, \Delta V/V_0)$ と表しました（$E_0$ = 460 GPa）。膨張が 1%（$\Delta V/V_0 = 0.01$）なら、弾性率は約 7% 下がります。
+
+照射クリープ（照射中に応力の向きにゆっくり変形すること。「特性の変化」のページ）は、SiC では小さいです。CVD SiC の定常の照射クリープの係数は、約 600〜950 °C で $(2.7 \pm 2.6) \times 10^{-7}$、約 1080 °C で $(1.5 \pm 0.8) \times 10^{-6}$ (MPa·dpa)⁻¹ と、ばらつきの大きな暫定の値が見積もられています（Snead ら 2007）。照射のはじめには、これより大きな一時的なクリープが出ます。応力のもとでは、点欠陥による膨張が向きによって違ってくるためと考えられています（Katoh・Snead 2019）。
+
+### 純度の大切さ
+
+以上は高純度の CVD SiC の話です。焼結でつくる SiC は、照射で大きく劣化することがあります（Snead ら 2007）。
+
+- **ホウ素を助剤にした焼結 SiC**：ホウ素 10 が中性子を吸って He をつくり、結晶粒の境目に He の泡ができる。
+- **反応焼結 SiC**：余分に残った単体の Si と SiC で膨らみ方が違い、粒の境目が壊れる。
+
+## SiC/SiC 複合材料
+
+SiC だけでできた材料は脆く、小さな傷から一気に割れます。そこで、SiC の繊維を SiC の母材の中に入れて、割れにくくした SiC/SiC 複合材料が開発されました。繊維と母材のあいだには、薄い炭素（PyC）などの層を入れます。割れが繊維にぶつかると、この層ではがれて向きを変え、繊維が抜けながら力を受け持つので、一気には壊れません。
+
+連続した SiC の繊維は、東北大学金属材料研究所の矢島聖使らが、ポリカルボシランという高分子から発明しました（Katoh・Snead 2019）。照射に強い複合材料になるまでには、繊維の改良が必要でした（Katoh・Snead 2019）。
+
+- **第 1 世代（Nicalon）**：酸素を多く含む非晶質に近い繊維。照射で縮み、繊維と母材がはがれて、強度が落ちた。
+- **第 2 世代（Hi-Nicalon）**：酸素を減らしたが、炭素が多く、照射で縮んで、やはりはがれた。
+- **第 3 世代（Hi-Nicalon Type-S、Tyranno-SA3）**：結晶性が高く、ほぼ 1 対 1 の組成。300〜800 °C、約 8 dpa までの照射で劣化しなかった。Hi-Nicalon Type-S の複合材料は、800 °C で約 41 dpa まで照射しても強度を保った（Katoh ら 2011）。同じ第 3 世代でも、ホウ素で焼結した繊維（Sylramic）は、ホウ素のために 5 dpa より低い照射量で劣化した。
+
+日本の高速実験炉「常陽」で 750 °C、12 dpa まで照射した第 3 世代の複合材料でも、引張の強度は下がりませんでした。ただし、弾性率は 15〜20% 下がり、繊維と母材のあいだがすべりやすくなりました（Ozawa ら 2007）。繊維と母材のあいだの炭素の層も、照射で寸法が変わります。
+
+それでも、課題は残っています。300〜800 °C で約 70〜100 dpa まで中性子照射すると、Hi-Nicalon Type-S の複合材料の強度が下がりました（Katoh・Snead 2019）。Kondo ら（2015）は 300 °C で 100 dpa を超えるまで Si イオンを当て、Hi-Nicalon Type-S の繊維が縮むことを見つけました。結晶粒の境目にあった炭素が照射で粒の中に入り込んだためと考えられています。Tyranno-SA3 の繊維は母材と同じように約 2.5% 膨らみ、母材との寸法の差は生じませんでした。
+
+日本では焼結で緻密な複合材料をつくる NITE 法なども開発されました。NITE 法の SiC は焼結でつくるのに粒の境目に助剤がほとんど残らないので、照射に強い例外とされています（Katoh・Snead 2019）。この方法も含めて、核融合炉のブランケットでの使い方が調べられています（Nozawa ら 2018）。
+
+## 参考文献
+
+- Katoh Y, Nozawa T, Snead LL, Ozawa K, Tanigawa H. Stability of SiC and its composites at high neutron fluence. *J. Nucl. Mater.* 417 (2011) 400–405. doi:10.1016/j.jnucmat.2010.12.088
+- Katoh Y, Snead LL. Silicon carbide and its composites for nuclear applications – Historical overview. *J. Nucl. Mater.* 526 (2019) 151849. doi:10.1016/j.jnucmat.2019.151849
+- Kondo S, Katoh Y, Snead LL. Cavity swelling and dislocation evolution in SiC at very high temperatures. *J. Nucl. Mater.* 386–388 (2009) 222–226. doi:10.1016/j.jnucmat.2008.12.095
+- Kondo S, Hinoki T, Nonaka M, Ozawa K. Irradiation-induced shrinkage of highly crystalline SiC fibers. *Acta Mater.* 83 (2015) 1–9. doi:10.1016/j.actamat.2014.07.057
+- Nozawa T ほか. Japanese activities of the R&D on silicon carbide composites in the broader approach period and beyond. *J. Nucl. Mater.* 511 (2018) 582–590. doi:10.1016/j.jnucmat.2018.05.045
+- Ozawa K, Nozawa T, Katoh Y, Hinoki T, Kohyama A. Mechanical properties of advanced SiC/SiC composites after neutron irradiation. *J. Nucl. Mater.* 367–370 (2007) 713–718. doi:10.1016/j.jnucmat.2007.03.033
+- Parish CM, Koyanagi T, Kondo S, Katoh Y. Irradiation-induced β to α SiC transformation at low temperature. *Sci. Rep.* 7 (2017) 1198. doi:10.1038/s41598-017-01395-y
+- Snead LL, Nozawa T, Katoh Y, Byun TS, Kondo S, Petti DA. Handbook of SiC properties for fuel performance modeling. *J. Nucl. Mater.* 371 (2007) 329–377. doi:10.1016/j.jnucmat.2007.05.016
